@@ -80,7 +80,7 @@ export const Route = createFileRoute("/work/$slug")({
 function CaseStudy() {
   const { project: p } = Route.useLoaderData() as { project: Project };
   return (
-    <article className="relative">
+    <article className="relative overflow-x-clip">
       <div className="aurora-bg opacity-50" />
       <div className="relative mx-auto max-w-4xl px-6 py-20">
         <Link to="/work" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
