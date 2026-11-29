@@ -2,7 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { NAV, SITE } from "@/lib/site";
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
-import { Menu } from "lucide-react";
+import { Menu, Search } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetDescription, SheetClose } from "@/components/ui/sheet";
 import { MSLogo } from "@/components/ui/ms-logo";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
@@ -92,7 +92,10 @@ export function Nav({ onOpenCommand }: { onOpenCommand: () => void }) {
                   <Menu className="h-5 w-5" />
                 </button>
               </SheetTrigger>
-              <SheetContent side="right" className="glass border-hairline sm:max-w-xs flex flex-col justify-between">
+              <SheetContent
+                side="right"
+                className="border-l border-hairline bg-background/95 backdrop-blur-2xl sm:max-w-xs flex flex-col justify-between"
+              >
                 <div>
                   <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
                   <SheetDescription className="sr-only">Access links to different pages</SheetDescription>
@@ -115,6 +118,16 @@ export function Nav({ onOpenCommand }: { onOpenCommand: () => void }) {
                         </SheetClose>
                       );
                     })}
+                    <SheetClose asChild>
+                      <button
+                        type="button"
+                        onClick={onOpenCommand}
+                        className="mt-2 flex items-center gap-3 text-base font-sans px-4 py-3 rounded-2xl border border-hairline bg-secondary/40 text-muted-foreground hover:text-foreground hover:bg-secondary transition-all"
+                      >
+                        <Search className="h-4 w-4" />
+                        <span>Search &amp; quick links</span>
+                      </button>
+                    </SheetClose>
                   </nav>
                 </div>
                 <div className="pb-8">

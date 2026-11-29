@@ -53,6 +53,37 @@ function stripHtml(s: string | undefined | null) {
     .trim();
 }
 
+function truncateAtWord(text: string, maxLen = 220) {
+  if (text.length <= maxLen) return text;
+  const cut = text.slice(0, maxLen);
+  const lastSpace = cut.lastIndexOf(" ");
+  return (lastSpace > maxLen * 0.6 ? cut.slice(0, lastSpace) : cut).trim() + "…";
+}
+
+const TAG_CORRECTIONS: Record<string, string> = {
+  artificalintelligence: "artificial-intelligence",
+  "artifical-intellegence": "artificial-intelligence",
+  "artificial-intellegence": "artificial-intelligence",
+  "startupş": "startups",
+  startup: "startups",
+};
+
+function normalizeCategories(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return [];
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const item of raw) {
+    if (typeof item !== "string") continue;
+    const cleaned = item.trim().toLowerCase();
+    const mapped = TAG_CORRECTIONS[cleaned] ?? cleaned;
+    if (mapped && !seen.has(mapped)) {
+      seen.add(mapped);
+      out.push(mapped);
+    }
+  }
+  return out;
+}
+
 export const fetchMediumPosts = createServerFn({ method: "GET" }).handler(
   async (): Promise<MediumPost[]> => {
     const url =
@@ -72,13 +103,25 @@ export const fetchMediumPosts = createServerFn({ method: "GET" }).handler(
         return STATIC_POSTS;
       }
 
-      return json.items.slice(0, 9).map((item: any) => ({
-        title: item.title,
-        link: item.link,
-        pubDate: item.pubDate,
-        description: stripHtml(item.description || item.content).slice(0, 220),
-        categories: item.categories || [],
-      }));
+type MediumRssItem = {
+  title: string;
+  link: string;
+  pubDate: string;
+  description?: string;
+  content?: string;
+  categories?: unknown;
+};
+
+      return json.items.slice(0, 9).map((item: MediumRssItem) => {
+        const categories = normalizeCategories(item.categories);
+        return {
+          title: item.title.replace(/&amp;/g, "&"),
+          link: item.link,
+          pubDate: item.pubDate,
+          description: truncateAtWord(stripHtml(item.description || item.content), 220),
+          categories,
+        };
+      });
     } catch (e) {
       console.error("fetchMediumPosts error, falling back to static posts:", e);
       return STATIC_POSTS;

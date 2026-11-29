@@ -58,13 +58,13 @@ const AUDIENCES: ReadonlyArray<{
   },
   {
     who: "For founders",
-    line: "Solo, end to end: an AI LMS, a financial SaaS, and a doc-intelligence platform running five agents across four AI providers.",
+    line: "Solo, end to end: an NL-to-API router with RLS, an early-warning ML product, and a five-agent doc-intelligence platform.",
     action: "See the work",
     to: "/work",
   },
   {
     who: "For engineers",
-    line: "7 PRs merged into OmniRoute, a 90k★ AI gateway. Trade-offs and eval harnesses written down.",
+    line: "7 PRs merged into OmniRoute, a 91k★ AI gateway. Trade-offs and eval harnesses written down.",
     action: "GitHub",
     href: SITE.socials.github,
     external: true,

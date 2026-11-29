@@ -8,7 +8,8 @@ export function TextRoll({ text, className = "" }: { text: string; className?: s
       whileHover="hover"
       className={`relative inline-flex overflow-hidden ${className}`}
     >
-      <span className="inline-flex">
+      <span className="sr-only">{text}</span>
+      <span className="inline-flex" aria-hidden="true">
         {text.split("").map((char, i) => (
           <motion.span
             key={i}

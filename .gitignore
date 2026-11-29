@@ -38,3 +38,8 @@ dist-ssr
 
 # Vercel
 .vercel
+
+# Local scratch / context files — never commit
+RESUME_CONTEXT.md
+api_body.json
+build_full.log

@@ -2,9 +2,9 @@ export const SITE = {
   name: "Milan Soni",
   title: "Milan Soni — AI Engineer & Full Stack Developer",
   description:
-    "AI Engineer and Full Stack Developer building production RAG pipelines, multi-agent orchestration systems, and multi-provider LLM infrastructure. Shipped code to a 90k★ open-source AI gateway (7 PRs merged, 21,000+ tests), rebuilt solo the Ministry of Coal document-intelligence platform a team of us won SIH 2023 National with (44,000+ teams), this time with retrieval quality gated in CI, and shipped it on pgvector with routing across 3 LLM providers + Gemini embeddings. Scopus-indexed researcher. B.Tech CSE '26.",
+    "AI Engineer and Full Stack Developer building production RAG pipelines, multi-agent orchestration systems, and multi-provider LLM infrastructure. Shipped code to the 91k★ open-source OmniRoute AI gateway (7 PRs merged, 21,000+ tests), rebuilt solo the Ministry of Coal document-intelligence platform a team of us won SIH 2023 National with (44,000+ teams), this time with retrieval quality gated in CI, and shipped it on pgvector with routing across 3 LLM providers + Gemini embeddings. Scopus-indexed researcher. B.Tech CSE '26.",
   email: "milansoni96946@gmail.com",
-  location: "Churu (Rajasthan)",
+  location: "Churu, Rajasthan · Open to Relocation & Remote",
   socials: {
     github: "https://github.com/Iammilansoni",
     linkedin: "https://www.linkedin.com/in/sonimilan/",
@@ -60,7 +60,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "miningniti",
     name: "MiningNiti",
-    tag: "🏆 SIH 2023 National Winner (Ministry of Coal) · Independent solo rebuild, June 2025 → present",
+    tag: "🏆 SIH 2023 National Winner · Solo Rebuild (2025–26)",
     blurb:
       "AI-Powered Document Intelligence for the Mining Industry — transforming thousands of fragmented PDFs into an instantly queryable, citation-backed source of truth.",
     description:
@@ -94,7 +94,7 @@ export const PROJECTS: Project[] = [
       "Fallback routed around free-tier quota limits: Groq caps around 8K tokens/minute and Mistral quotas can exhaust per-request, so Entity Extractor and Summarizer run primary on NVIDIA NIM (nemotron-3.5-super-vl-120b-a12b with thinking disabled for fast JSON) with Groq fallback, while Classifier, Safety Analyzer, and Compliance Auditor automatically fail over to NVIDIA NIM / Groq when quota-limited.",
     ],
     results:
-      "Two builds, two years apart. The Smart India Hackathon 2023 entry — a team prototype against the Ministry of Coal problem statement — won the National Finale and was recognised by Coal India Limited & CMPDI. This is not that codebase: it is an independent, ground-up rebuild started June 2025 and developed solo since, and none of the 2023 code carried over. Retrieval is scored on every CI run against a labelled golden set of 12 queries over a 130-chunk mining corpus: Hit Rate@5 1.000 (floor 0.90), MRR 1.000 (floor 0.75), Recall@5 0.958 (floor 0.85), nDCG@5 0.968 (floor 0.75) — the gate blocks the build. 321 unit tests (262 pytest unit + 59 pillar unittest) and 18 retrieval-metric checks pass offline out of 380 collected tests across unit, PostgreSQL integration, and LLM-eval suites, spanning 11 API routers and 37 endpoints — all on pgvector rather than a managed vector database.",
+      "Two builds, two years apart. The Smart India Hackathon 2023 entry — a team prototype against the Ministry of Coal problem statement — won the National Finale and was recognised by Coal India Limited & CMPDI. This is not that codebase: it is an independent, ground-up rebuild started June 2025 and developed solo since, and none of the 2023 code carried over. Retrieval is scored on every CI run against a labelled golden set of 12 queries over a 130-chunk mining corpus: Hit Rate@5 1.000 (floor 0.90), MRR 1.000 (floor 0.75), Recall@5 0.958 (floor 0.85), nDCG@5 0.968 (floor 0.75) — the gate blocks the build. 321 unit tests (262 pytest unit + 59 pillar unittest), 27 PostgreSQL integration tests, and 27 CI retrieval-eval tests pass cleanly across 380 collected backend tests (plus 5 live-API opt-in evals), spanning 11 API routers and 37 endpoints — all on pgvector rather than a managed vector database.",
     limits: [
       "Database access is synchronous inside async endpoints, so a query blocks the event loop and throughput per worker is bounded.",
       "The background queue is an in-process asyncio.Queue: queued work does not scale across replicas (startup Postgres advisory locks recover interrupted rows on restart).",
@@ -193,15 +193,17 @@ export const PROJECTS: Project[] = [
     ],
     results:
       "Raised top-1 API routing accuracy from 59% to 80% (97% top-3) on a 180-query CI gate after ablating a degrading reranker; cut ungrounded parameter values from 55 to 1 per 100 requests (98% precision); verified multi-tenant isolation across 43 RLS endpoints and 229 pytest tests (197 unit, 32 PostgreSQL integration) across 20+ providers.",
-    githubUrl: "https://github.com/Iammilansoni/NLPFT-2",
+    githubUrl: "https://github.com/Iammilansoni/NLPForge",
+    demoNote:
+      "Full stack runs locally via docker compose up (Ollama + PostgreSQL/pgvector, zero API keys required); architecture, CI gates, and 13 product screenshots are documented in the repository.",
     heroImage: "/nlpforge-ui.png",
   },
   {
     slug: "finsageai360",
     name: "FinSageAI360",
-    tag: "AI Financial Intelligence Platform",
+    tag: "Enterprise Internship · Private Codebase (OBG Outsourcing)",
     blurb:
-      "Real-time financial intelligence dashboard built at OBG Outsourcing.",
+      "Real-time financial intelligence dashboard built during my Full Stack Developer Internship at OBG Outsourcing.",
     description:
       "A multi-tenant SaaS that ingests accounting feeds, normalises them, and surfaces AI-generated cashflow, risk, and anomaly insights.",
     metrics: [
@@ -222,38 +224,8 @@ export const PROJECTS: Project[] = [
     ],
     results:
       "Delivered multi-tenant RBAC ledger isolation and automated financial close validation checks replacing manual spreadsheet checks.",
-  },
-  {
-    slug: "smartlearnx",
-    name: "SmartLearnX",
-    tag: "Freelance Project",
-    blurb:
-      "A full-stack AI-assisted LMS integrating dropout risk scoring, performance forecasting, BERT quiz generation, and a spaCy student support assistant.",
-    description:
-      "An adaptive educational ecosystem integrating ML/NLP microservices with a Node.js and React web application for course recommendations, student risk tracking, and automated quiz assistance.",
-    metrics: [
-      { value: "FastAPI", label: "ML Microservice" },
-      { value: "NLP", label: "BERT + spaCy Pipeline" },
-      { value: "Docker", label: "Nginx Container Stack" },
-    ],
-    tech: ["React", "TypeScript", "Node.js", "FastAPI", "MongoDB", "Redis", "Docker", "Machine Learning"],
-    problem:
-      "Conventional LMS platforms provide static learning content, limited personalization, and minimal automated study assistance.",
-    solution:
-      "Implemented an adaptive LMS with a FastAPI microservice running Logistic Regression dropout risk scoring and Random Forest performance forecasting alongside a React/Node.js web application.",
-    architecture: [
-      "Frontend: React and TypeScript SPA with analytics dashboards.",
-      "Backend: Node.js and Express server with a Python FastAPI ML microservice.",
-      "Database & Queue: MongoDB for primary data, Redis and BullMQ for caching and background jobs.",
-      "AI Layer: Quiz generation via BERT and a student Q&A chatbot built with spaCy.",
-      "Infrastructure: Docker containerization and Nginx reverse proxy.",
-    ],
-    tradeoffs: [
-      "Microservices vs Monolith: Split Python ML/NLP inference into a dedicated FastAPI microservice so heavy NLP calls never block the Node.js API.",
-      "Interpretable Baselines First: Used Logistic Regression and Random Forest models for fast, low-resource inference behind FastAPI.",
-    ],
-    results:
-      "Shipped end-to-end across React, Node.js, FastAPI, MongoDB, Redis/BullMQ, Docker, and Nginx with automated BERT quiz generation and spaCy chatbot workflows.",
+    demoNote:
+      "Proprietary software built during my Full Stack Developer Internship at OBG Outsourcing Pvt. Ltd. — source code and internal deployment remain private to the company.",
   },
 ];
 
@@ -267,16 +239,6 @@ export const EXPERIENCE = [
     highlights: [
       "Built an internal two-stage semantic template search pipeline (Ollama embeddings → Redis HNSW → FlashRank cross-encoder reranking) for an enterprise LLM API-testing platform",
       "Shipped async FastAPI microservices + Next.js/TypeScript dashboards integrating 8 LLM providers, Docker Compose (6 services, 18 Alembic migrations), and CI/CD pipelines",
-    ],
-  },
-  {
-    company: "Freelance Client",
-    role: "AI & Full Stack Developer",
-    period: "Jul 2025 – Aug 2025",
-    location: "Remote",
-    highlights: [
-      "Built SmartLearnX, an AI-assisted LMS, with Logistic Regression dropout risk scoring and Random Forest performance forecasting deployed in a FastAPI microservice alongside a React/Node.js frontend",
-      "Integrated BERT quiz generation and a spaCy chatbot assistant backed by MongoDB, Redis/BullMQ, and Docker/Nginx",
     ],
   },
   {
@@ -305,7 +267,7 @@ export const EXPERIENCE = [
     period: "Jul 2026 – Present",
     location: "Remote",
     highlights: [
-      "Authored 7 merged PRs in the 90k★ open-source universal AI gateway (375+ providers, 21,000+ tests), including parsing Claude-format thinking blocks into observed usage telemetry (PR #13969) and enforcing Gemini-Web reasoning/tool schemas to block malformed upstream requests (PR #9397)",
+      "Authored 7 merged PRs in the 91k★ open-source universal AI gateway (375+ providers, 21,000+ tests), including parsing Claude-format thinking blocks into observed usage telemetry (PR #13969) and enforcing Gemini-Web reasoning/tool schemas to block malformed upstream requests (PR #9397)",
       "Fixed quota reset-window routing strategy prioritization under rate limits (PR #9353) and refactored MITM dynamic imports to eliminate Next.js Turbopack warnings (PR #6366)",
       "Built an accessible 'Configured Only' filter toggle mapping live /api/providers state (168 additions, 9/9 Vitest, PR #6245, v3.8.45) and integrated Claude 5 Sonnet into claude_web with regression coverage (PR #6209, v3.8.45)",
       "Audited docs across 42 locales passing docs-sync-strict CI (PR #6105, v3.8.44), plus diagnosed a strict-provider system-message ordering regression (PR #6172) with a declarative systemMessageMustBeFirst Zod schema design later adopted by the maintainer into PR #6225",
@@ -331,10 +293,10 @@ export const EXPERIENCE = [
 export const STATS = [
   { value: "5", label: "AI Agents in MiningNiti" },
   { value: "4", label: "AI Providers (Free Tiers)" },
-  { value: "321", label: "Unit Tests · MiningNiti" },
+  { value: "380", label: "CI-Gated Tests · MiningNiti" },
   { value: "229", label: "Pytest Tests · NLPForge" },
-  { value: "90k+", label: "Stars · OmniRoute" },
-  { value: "3", label: "Enterprise Internships" },
+  { value: "91k+", label: "Stars · OmniRoute" },
+  { value: "3", label: "Software Internships" },
 ] as const;
 
 export const TECH_STACK = {

@@ -33,7 +33,7 @@ export function ExperienceTimeline() {
           index={5}
           kicker="Experience"
           title={<>Shipping inside real teams.</>}
-          lead="Four teams, one open-source project, and a national hackathon I helped run — with the numbers each one moved."
+          lead="Three industry internships, one open-source AI gateway, and a national hackathon I helped run — with the systems shipped at each."
         />
 
         {/* ── Roles ── */}

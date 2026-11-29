@@ -1,12 +1,12 @@
 # Milan Soni — AI Engineer & Full Stack Developer
 
-> AI Engineer and Full Stack Developer building production RAG pipelines, multi-agent orchestration systems, and multi-provider LLM infrastructure. Shipped code to a 90k★ open-source AI gateway (7 PRs merged, 21,000+ tests), built a 5-agent document intelligence platform that won SIH 2023 National (Ministry of Coal, 44,000+ teams) with retrieval quality gated in CI, and deployed $0/month production systems using free-tier AI providers. Scopus-indexed researcher. B.Tech CSE '26.
+> AI Engineer and Full Stack Developer building production RAG pipelines, multi-agent orchestration systems, and multi-provider LLM infrastructure. Shipped code to a 91k★ open-source AI gateway (7 PRs merged, 21,000+ tests), built a 5-agent document intelligence platform that won SIH 2023 National (Ministry of Coal, 44,000+ teams) with retrieval quality gated in CI, and deployed $0/month production systems using free-tier AI providers. Scopus-indexed researcher. B.Tech CSE '26.
 
 ## Profile
 
 - **Name**: Milan Soni
 - **Role**: AI Engineer & Full Stack Developer
-- **Location**: Churu, Rajasthan, India
+- **Location**: Churu, Rajasthan, India (Open to Relocation & Remote across India)
 - **Education**: B.Tech CSE, Global Institute of Technology, Jaipur (CGPA: 8.10, graduating 2026)
 - **Email**: milansoni96946@gmail.com
 - **GitHub**: https://github.com/Iammilansoni
@@ -63,14 +63,14 @@ An end-to-end early-warning system for student dropout, built from Milan's co-au
 
 ### NLPForge — Natural-Language to Validated REST API Router
 
-> Standalone Open-Source Project (GitHub: Iammilansoni/NLPFT-2)
+> Standalone Open-Source Project (GitHub: Iammilansoni/NLPForge)
 
 A natural-language to validated REST API request router matching plain-English requests into schema-validated payloads across 20+ LLM and embedding providers. Built with pgvector HNSW, rule-based + local Ollama slot extraction, and PostgreSQL Row-Level Security (RLS). Benchmark ablation proved cross-encoder reranking degraded short-command API routing, so removing it lifted top-1 accuracy from 59% to 80% (97% top-3).
 
 - **Pipeline**: pgvector HNSW retrieval → Pydantic v2 schema rules + local Ollama fallback (cutting ungrounded values from 55 to 1 per 100 requests, 98% precision) → PostgreSQL RLS tenant isolation
 - **Tech**: FastAPI, SQLAlchemy 2.0, Pydantic v2, PostgreSQL + pgvector (RLS), Celery, Redis, Next.js, Ollama, Docker, pytest
 - **Metrics**: 80% top-1 / 97% top-3 routing accuracy on 180-query CI gate, 98% precision (55 → 1 errors), 43 RLS tenancy endpoints, 229 pytest tests (197 unit + 32 PostgreSQL integration), 20+ providers
-- **GitHub**: https://github.com/Iammilansoni/NLPFT-2
+- **GitHub**: https://github.com/Iammilansoni/NLPForge
 
 ### FinSageAI360 — AI Financial Intelligence
 
@@ -81,24 +81,14 @@ A multi-tenant SaaS that ingests accounting feeds, normalises them, and provides
 - **Tech**: Next.js, Node.js, MongoDB, Prisma, JWT, RBAC
 - **Scope**: Multi-tenant RBAC ledger isolation and automated close-validation workflows
 
-### SmartLearnX — AI-Assisted LMS
-
-> Freelance Project
-
-An adaptive educational web app integrating a FastAPI ML microservice, BERT quiz generation, and a spaCy chatbot assistant.
-
-- **ML / NLP**: Logistic Regression dropout risk scoring, Random Forest performance forecasting, BERT quiz generation, spaCy chatbot
-- **Tech**: React, TypeScript, Node.js, FastAPI, MongoDB, Redis/BullMQ, Docker, Nginx
-
 ## Experience & Open Source
 
 | Role | Organization | Period | Key Impact |
 |------|--------------|--------|------------|
 | Full Stack Developer Intern | nTheta Works | Oct – Dec 2025 | Internal semantic API-template search (Redis HNSW + FlashRank), async FastAPI, 6-service Docker Compose, 18 Alembic migrations |
-| AI & Full Stack Developer | Freelance | Jul – Aug 2025 | Built SmartLearnX LMS with FastAPI ML microservice, BERT quiz generation, and spaCy chatbot |
 | Full Stack Developer Intern | OBG Outsourcing | May – Jul 2025 | Built JWT/RBAC APIs and anomaly-validation checks for multi-tenant FinSageAI360 ledgers |
 | Software Developer Intern | Om Logistics | Jun – Aug 2024 | Implemented LangChain + FAISS document search and Node.js logistics lookup APIs |
-| Open Source Contributor (Part-Time) | OmniRoute (90k★) | Jul 2026 – Present | 7 PRs shipped across 375+ providers (#13969, #9397, #9353, #6366, #6245, #6209, #6105) + strict-provider fix (#6172 -> #6225) |
+| Open Source Contributor (Part-Time) | OmniRoute (91k★) | Jul 2026 – Present | 7 PRs shipped across 375+ providers (#13969, #9397, #9353, #6366, #6245, #6209, #6105) + strict-provider fix (#6172 -> #6225) |
 | Organising Team & Sponsorship Head | CodeFiesta (national hackathon, GIT Jaipur) | 2024 – 2025 | 18+ sponsorships secured for editions 3.0 and 4.0; 2025 edition ran 200 teams from 30+ colleges through a 24-hour onsite build, 13 in the final round |
 
 ## Tech Stack

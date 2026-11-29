@@ -40,7 +40,7 @@ const ROLES = [
   "AI ENGINEER · FULL STACK · RAG SPECIALIST",
   "SIH 2023 WINNER · MINISTRY OF COAL",
   "SCOPUS-INDEXED AUTHOR · PiCET-2026 · IET",
-  "7 PRs MERGED · OMNIROUTE · 90k★",
+  "7 PRs MERGED · OMNIROUTE · 91k★",
   "5 PRODUCTION AGENTS · 4 AI PROVIDERS",
 ];
 const ROLE_INTERVAL = 3600;
@@ -60,9 +60,9 @@ const STATS = [
   // 5, not 6 — the repo has five agents; the sixth row in the old README was
   // the RAG chat pipeline, and the Orchestrator is a coordinator.
   { value: "5", label: "AI Agents Deployed" },
-  { value: "3+", label: "Enterprise Internships" },
+  { value: "3", label: "Software Internships" },
   {
-    value: "90k★",
+    value: "91k★",
     label: "Open Source · OmniRoute",
     href: "https://github.com/cheaper-inference/OmniRoute",
   },
@@ -70,15 +70,14 @@ const STATS = [
 
 const statsContainer: Variants = {
   hidden: {},
-  visible: { transition: { staggerChildren: 0.09, delayChildren: 1.2 } },
+  visible: { transition: { staggerChildren: 0.04, delayChildren: 0.05 } },
 };
 const statItem: Variants = {
-  hidden: { opacity: 0, y: 16, filter: "blur(4px)" },
+  hidden: { opacity: 0, y: 8 },
   visible: {
     opacity: 1,
     y: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.7, ease: EASE_OUT_EXPO },
+    transition: { duration: 0.35, ease: EASE_OUT_EXPO },
   },
 };
 
@@ -120,7 +119,7 @@ function HeroStack({
           )}
           <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
         </span>
-        AVAILABLE FOR 2026 ROLES
+        AVAILABLE FOR 2026 ROLES · OPEN TO RELOCATION &amp; REMOTE
       </div>
 
       {bright ? (
@@ -186,15 +185,15 @@ function HeroStack({
           }`}
         >
           Engineering{" "}
-          <em className="pr-1 font-display text-3xl italic tracking-wide text-foreground md:text-4xl">
+          <em className="pr-0.5 font-display text-3xl italic tracking-wide text-foreground md:text-4xl">
             intelligent
           </em>{" "}
           systems,{" "}
-          <em className="pr-1 font-display text-3xl italic tracking-wide text-foreground md:text-4xl">
+          <em className="font-display text-3xl italic tracking-wide text-foreground md:text-4xl">
             multi-agent AI pipelines
           </em>
           , and production{" "}
-          <em className="pr-1 font-display text-3xl italic tracking-wide text-foreground md:text-4xl">
+          <em className="font-display text-3xl italic tracking-wide text-foreground md:text-4xl">
             RAG architectures
           </em>
           .
@@ -334,9 +333,8 @@ export const Hero = memo(function Hero() {
       {/* CTAs */}
       <div className="relative z-30 mt-10 flex flex-wrap items-center justify-center gap-4">
         <motion.div
-          initial={{ opacity: 0, scale: 0.9, y: 12 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ delay: 0.9, duration: 0.7, ease: EASE_OUT_EXPO }}
+          initial={{ opacity: 1, y: 0 }}
+          animate={{ opacity: 1, y: 0 }}
         >
           <Magnetic strength={20}>
             <Link
@@ -349,9 +347,8 @@ export const Hero = memo(function Hero() {
           </Magnetic>
         </motion.div>
         <motion.div
-          initial={{ opacity: 0, scale: 0.9, y: 12 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ delay: 1, duration: 0.7, ease: EASE_OUT_EXPO }}
+          initial={{ opacity: 1, y: 0 }}
+          animate={{ opacity: 1, y: 0 }}
         >
           <Magnetic strength={20}>
             <a
@@ -367,14 +364,14 @@ export const Hero = memo(function Hero() {
       {/* Stats */}
       <motion.div
         variants={statsContainer}
-        initial="hidden"
+        initial="visible"
         animate="visible"
-        className="pointer-events-none relative z-30 mt-8 mb-6 flex flex-wrap items-center justify-center gap-6 px-6 md:gap-12"
+        className="pointer-events-none relative z-30 mt-8 mb-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-4 px-6 sm:gap-8 md:gap-12"
       >
         {STATS.map((s, i) => (
           <div key={s.label} className="flex items-center gap-6 md:gap-12">
             {i > 0 && (
-              <motion.div variants={statItem} className="h-8 w-px bg-hairline md:h-10" />
+              <motion.div variants={statItem} className="hidden h-8 w-px bg-hairline sm:block md:h-10" />
             )}
             {s.href ? (
               <motion.a

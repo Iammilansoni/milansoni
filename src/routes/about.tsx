@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Reveal } from "@/components/reveal";
 import { Magnetic } from "@/components/ui/magnetic";
 import { Portrait } from "@/components/ui/portrait";
-import { SITE, EXPERIENCE } from "@/lib/site";
+import { SITE, EXPERIENCE, TECH_STACK } from "@/lib/site";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -164,8 +164,38 @@ function About() {
           </div>
         </div>
 
+        <Reveal delay={0.2}>
+          <div className="mt-20 border-t border-hairline pt-14">
+            <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+              Core Stack
+            </p>
+            <h2 className="mt-3 font-display text-3xl text-foreground">
+              Languages, frameworks &amp; infrastructure.
+            </h2>
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {Object.entries(TECH_STACK).map(([group, items]) => (
+                <div key={group} className="rounded-2xl border border-hairline bg-card/60 p-5">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
+                    {group}
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {items.map((item) => (
+                      <span
+                        key={item}
+                        className="rounded-md border border-hairline bg-secondary/50 px-2 py-0.5 font-mono text-[11px] text-foreground/90"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+
         <Reveal delay={0.25}>
-          <div className="mt-20 flex flex-wrap items-center gap-4 border-t border-hairline pt-10">
+          <div className="mt-16 flex flex-wrap items-center gap-4 border-t border-hairline pt-10">
             <Magnetic strength={20}>
               <Link to="/contact" className="rounded-full bg-foreground px-8 py-4 text-sm font-medium text-background transition hover:opacity-90">
                 Get in touch

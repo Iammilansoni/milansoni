@@ -5,8 +5,8 @@ import { SectionHeader } from "@/components/section-header";
 import { PROJECTS, type Project } from "@/lib/site";
 
 /**
- * The three strongest case studies. FinSageAI360 and SmartLearnX still live on
- * /work — showing all five here flattened the hierarchy and buried the two that
+ * The three strongest case studies. FinSageAI360 also lives on /work —
+ * showing all here flattened the hierarchy and buried the two that
  * carry a national win and a peer-reviewed paper.
  */
 const FEATURED_SLUGS = ["miningniti", "hatf-lms-early-warning", "nlpforge-tester"] as const;

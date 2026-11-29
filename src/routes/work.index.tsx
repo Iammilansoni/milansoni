@@ -7,9 +7,9 @@ export const Route = createFileRoute("/work/")({
   head: () => ({
     meta: [
       { title: "AI & Full Stack Projects | Milan Soni" },
-      { name: "description", content: "Explore enterprise-grade AI platforms: MiningNiti (SIH 2023 Winner, 5 AI agents, CI-gated retrieval), NLPForge (NL-to-API router on pgvector & RLS, 20+ providers), HATF Early Warning, and SmartLearnX built by Milan Soni." },
+      { name: "description", content: "Explore production AI and full-stack platforms: MiningNiti (SIH 2023 Winner, 5 AI agents, CI-gated retrieval), NLPForge (NL-to-API router on pgvector & RLS, 20+ providers), HATF Early Warning, and FinSageAI360 built by Milan Soni." },
       { property: "og:title", content: "AI & Full Stack Projects | Milan Soni" },
-      { property: "og:description", content: "Explore enterprise-grade AI platforms: MiningNiti (SIH 2023 Winner, 5 AI agents, CI-gated retrieval), NLPForge (NL-to-API router on pgvector & RLS, 20+ providers), HATF Early Warning, and SmartLearnX built by Milan Soni." },
+      { property: "og:description", content: "Explore production AI and full-stack platforms: MiningNiti (SIH 2023 Winner, 5 AI agents, CI-gated retrieval), NLPForge (NL-to-API router on pgvector & RLS, 20+ providers), HATF Early Warning, and FinSageAI360 built by Milan Soni." },
       { property: "og:url", content: "https://milansoni.vercel.app/work" },
     ],
     links: [{ rel: "canonical", href: "https://milansoni.vercel.app/work" }],
@@ -35,7 +35,7 @@ function WorkIndex() {
                 className="pointer-events-none absolute -top-20 -right-20 h-60 w-60 rounded-full opacity-0 transition-opacity duration-700 group-hover:opacity-100"
                 style={{ background: "radial-gradient(closest-side, color-mix(in oklab, var(--accent) 18%, transparent), transparent 70%)" }}
               />
-              <span className="text-xs font-mono text-muted-foreground border border-hairline rounded-full px-3 py-1">{p.tag}</span>
+              <span className="inline-block text-xs font-mono text-muted-foreground border border-hairline rounded-xl sm:rounded-full px-3 py-1 leading-snug">{p.tag}</span>
               <h2 className="mt-5 font-display text-3xl">{p.name}</h2>
               <p className="mt-3 text-muted-foreground">{p.blurb}</p>
               <div className="mt-6 flex flex-wrap gap-2">

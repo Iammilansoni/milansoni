@@ -10,7 +10,7 @@
 
 - **Name**: Milan Soni
 - **Role**: AI Engineer & Full Stack Developer
-- **Location**: Churu, Rajasthan, India
+- **Location**: Churu, Rajasthan, India (Open to Relocation & Remote across India)
 - **Education**: B.Tech CSE, Global Institute of Technology, Jaipur (CGPA: 8.10, graduating 2026)
 - **Email**: milansoni96946@gmail.com
 - **GitHub**: https://github.com/Iammilansoni
@@ -128,7 +128,7 @@ A document-intelligence platform for coal mining: four AI agents analyze every u
 
 ### NLPForge — Natural-Language to Validated REST API Router
 
-> Standalone Open-Source Project (GitHub: Iammilansoni/NLPFT-2)
+> Standalone Open-Source Project (GitHub: Iammilansoni/NLPForge)
 
 An async FastAPI platform that routes plain-English instructions (e.g., "refund order 8820") to OpenAPI-defined REST endpoints across 20+ LLM and embedding providers using pgvector HNSW, rule-based + local Ollama slot extraction, and PostgreSQL Row-Level Security (RLS).
 
@@ -145,7 +145,7 @@ An async FastAPI platform that routes plain-English instructions (e.g., "refund 
 
 **Tradeoffs & Results**: Ablating the cross-encoder reranker lifted top-1 routing accuracy from 59% to 80% (97% top-3) on the 180-query CI gate. Cut invented parameter values from 55 to 1 per 100 requests (98% precision). Verified across 229 pytest tests (197 unit + 32 PostgreSQL integration).
 
-**Links**: [GitHub](https://github.com/Iammilansoni/NLPFT-2)
+**Links**: [GitHub](https://github.com/Iammilansoni/NLPForge)
 
 ---
 
@@ -169,21 +169,6 @@ A multi-tenant SaaS that ingests accounting feeds, normalises them, and provides
 
 ---
 
-### SmartLearnX — AI-Assisted LMS
-
-> Freelance Project
-
-An adaptive educational web app integrating a FastAPI ML microservice with a React and Node.js LMS for course recommendations, student risk tracking, BERT quiz generation, and a spaCy chatbot assistant.
-
-**Architecture**:
-- Frontend: React and TypeScript SPA with analytics dashboards
-- Backend: Node.js and Express server with a Python FastAPI ML microservice for Logistic Regression dropout risk scoring and Random Forest performance forecasting
-- Database & Queue: MongoDB for primary data, Redis and BullMQ for caching and background job processing
-- AI Layer: Quiz generation via BERT and a virtual chatbot assistant built with spaCy
-- Infrastructure: Docker containerization and Nginx reverse proxy
-
----
-
 ## Experience & Open Source
 
 ### nTheta Works Pvt. Ltd. — Full Stack Developer Intern (Oct – Dec 2025)
@@ -191,14 +176,6 @@ An adaptive educational web app integrating a FastAPI ML microservice with a Rea
 - Architected FastAPI microservices + Next.js / TypeScript dashboards integrating 8 LLM providers, 6-service Docker Compose stack, and 18 Alembic migrations
 - Containerized via Docker with automated CI/CD pipelines on Linux servers
 - Built an internal two-stage semantic template search pipeline (Redis Vector DB HNSW + FlashRank neural re-ranking)
-
----
-
-### Freelance Client — AI & Full Stack Developer (Jul – Aug 2025)
-
-- Built SmartLearnX, an AI-assisted LMS utilizing React, Node.js, and FastAPI microservices
-- Implemented Logistic Regression dropout risk scoring and Random Forest performance forecasting models
-- Integrated BERT quiz generation and a spaCy student chatbot assistant
 
 ---
 
@@ -218,7 +195,7 @@ An adaptive educational web app integrating a FastAPI ML microservice with a Rea
 
 ### OmniRoute — Open Source Contributor (Part-Time, Jul 2026 – Present)
 
-> OmniRoute · 90k★ · 375+ LLM providers · Open-source universal AI gateway
+> OmniRoute · 91k★ · 375+ LLM providers · Open-source universal AI gateway
 
 Contributed 7 merged PRs to the largest open-source universal AI gateway — a single OpenAI-compatible endpoint routing across 375+ LLM providers (1,400+ models) with MCP server, A2A protocol, memory system, guardrails, and 21,000+ tests.
 

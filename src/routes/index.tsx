@@ -9,6 +9,7 @@ const FeaturedProjects = lazy(() => import("@/components/sections/featured-proje
 const SystemsLab = lazy(() => import("@/components/sections/systems-lab").then(m => ({ default: m.SystemsLab })));
 const BentoGrid = lazy(() => import("@/components/sections/bento-grid").then(m => ({ default: m.BentoGrid })));
 const ExperienceTimeline = lazy(() => import("@/components/sections/experience-timeline").then(m => ({ default: m.ExperienceTimeline })));
+const TechStackSection = lazy(() => import("@/components/sections/tech-stack").then(m => ({ default: m.TechStackSection })));
 const RecentArticles = lazy(() => import("@/components/sections/recent-articles").then(m => ({ default: m.RecentArticles })));
 const CTASection = lazy(() => import("@/components/sections/cta").then(m => ({ default: m.CTASection })));
 
@@ -52,6 +53,7 @@ function Index() {
         <SystemsLab />
         <BentoGrid />
         <ExperienceTimeline />
+        <TechStackSection />
         <Intro />
         <RecentArticles />
         <CTASection />

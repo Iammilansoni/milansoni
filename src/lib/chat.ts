@@ -12,7 +12,7 @@ If you don't know something, say "I don't have that info, but you can reach Mila
 ==== MILAN SONI — FULL PROFILE ====
 
 NAME: Milan Soni
-LOCATION: Churu, Rajasthan, India
+LOCATION: Churu, Rajasthan, India (Open to Relocation & Remote across India)
 EMAIL: milansoni96946@gmail.com
 LINKEDIN: https://www.linkedin.com/in/sonimilan/
 GITHUB: https://github.com/Iammilansoni
@@ -36,21 +36,17 @@ WORK EXPERIENCE & OPEN SOURCE:
    - Built an internal two-stage semantic API-template search pipeline (Ollama → Redis HNSW → FlashRank) for an enterprise LLM API-testing platform
    - Async FastAPI microservices + Next.js/TypeScript dashboards integrating 8 LLM providers, 6-service Docker Compose + 18 Alembic migrations + CI/CD
 
-2. Freelance Client — AI & Full Stack Developer (Jul–Aug 2025, Remote)
-   - Built SmartLearnX AI-assisted LMS with Logistic Regression dropout risk scoring and Random Forest performance forecasting in a FastAPI microservice
-   - Integrated BERT quiz generation and a spaCy chatbot backed by MongoDB, Redis/BullMQ, and Docker/Nginx
-
-3. OBG Outsourcing Pvt. Ltd. — Full Stack Developer Intern (May–Jul 2025, Jaipur)
+2. OBG Outsourcing Pvt. Ltd. — Full Stack Developer Intern (May–Jul 2025, Jaipur)
    - Built JWT + RBAC REST APIs (Node.js/Express/MongoDB) for multi-tenant ledger isolation and automated financial anomaly-validation checks in FinSageAI360
 
-4. Om Logistics Ltd. — Software Developer Intern (Jun–Aug 2024, Delhi)
+3. Om Logistics Ltd. — Software Developer Intern (Jun–Aug 2024, Delhi)
    - Implemented semantic document search using Python, LangChain, and FAISS embeddings alongside Node.js workflow lookup REST APIs
 
-5. OmniRoute (90k★) — Open Source Contributor (Part-Time, Jul 2026 – Present, Remote)
+4. OmniRoute (91k★) — Open Source Contributor (Part-Time, Jul 2026 – Present, Remote)
    - Contributed 7 merged PRs across the 375+ provider universal AI gateway (21,000+ tests): parsed Claude thinking blocks in telemetry (#13969), enforced Gemini-Web reasoning/tool constraints (#9397), fixed quota reset-window routing (#9353), and fixed MITM dynamic imports eliminating Turbopack warnings (#6366)
    - Built accessible "Configured Only" filter toggle mapping live /api/providers state (PR #6245, 168 additions, 9/9 tests, v3.8.45), integrated Claude 5 Sonnet (#6209), normalized docs across 42 locales (#6105), and diagnosed a strict-provider ordering regression (#6172 -> PR #6225)
 
-6. CodeFiesta — Organising Team & Sponsorship Head (2024–2025, GIT Jaipur)
+5. CodeFiesta — Organising Team & Sponsorship Head (2024–2025, GIT Jaipur)
    - Sponsors: 18+ — outreach, partnership negotiation, sponsor relationships across editions 3.0 and 4.0
    - 2025 edition: 200 teams from 30+ colleges, 24-hour onsite build, 13 in the final round
    - Handled logistics, scaling and technical operations across two editions of the event
@@ -74,7 +70,7 @@ KEY PROJECTS:
    - Security: Clerk JWT with RS256 pinned, JWKS caching and azp validation; prompt-injection guardrails; a DNS-resolving SSRF guard on URL ingestion; 120 req/min per IP; audit logging on every mutation.
    - Stack: Next.js 16, React 19, FastAPI (Python 3.14, uv), PostgreSQL 16 + pgvector, Supabase, Upstash Redis, Clerk Auth, NVIDIA NIM, Groq, Mistral, Gemini, Docker
    - Quality gate: retrieval scored on every CI run against a labelled golden set (12 queries, 130-chunk corpus) — Hit Rate@5 1.000 (floor 0.90), MRR 1.000 (floor 0.75), Recall@5 0.958 (floor 0.85), nDCG@5 0.968 (floor 0.75). The gate blocks the build.
-   - Scale: 321 unit tests (262 pytest unit + 59 pillar unittest) and 18 retrieval-metric checks pass offline out of 380 collected tests across unit, PostgreSQL integration, and eval suites; 11 API routers, 37 REST endpoints, $0/month infrastructure
+   - Scale: 321 unit tests + 27 PostgreSQL integration tests + 27 CI retrieval-eval checks (380 tests collected); 11 API routers, 37 REST endpoints, $0/month infrastructure
    - Known limits (state these honestly if asked): sync DB access inside async endpoints bounds throughput; the background queue is an in-process asyncio.Queue that does not span replicas (startup Postgres advisory locks recover interrupted rows on restart); analysis agents see ~15K chars of head and tail, not the whole document (retrieval indexes the full text); the retrieval gate runs on a 130-chunk corpus so its metrics are directional, not production-scale; there is no frontend unit test suite - all 321 unit tests are backend
    - Demo caveat: the backend runs on a free HuggingFace Space that sleeps when idle, so a cold first request can take up to a minute
    - GitHub: https://github.com/Iammilansoni/MiningNiti
@@ -94,21 +90,17 @@ KEY PROJECTS:
    - Demo: https://hatf-lms-early-warning-poc.vercel.app/
    - IMPORTANT when describing this: the paper reports F1 94.2% / AUC 96.1% on 7,935 REAL students across 45 courses. The shipped POC runs on SYNTHETIC data and reports its own independently measured numbers. The two are NOT comparable and the POC does not reproduce the paper's results. Never present the paper's numbers as the product's.
 
-3. NLPForge (Natural-Language to Validated REST API Router — GitHub: Iammilansoni/NLPFT-2)
+3. NLPForge (Natural-Language to Validated REST API Router — GitHub: Iammilansoni/NLPForge)
    - Routes plain-English requests to OpenAPI-validated endpoints across 20+ providers using pgvector HNSW, strict schema rules + local Ollama fallback, and PostgreSQL Row-Level Security (RLS)
    - Ablating away the cross-encoder reranker raised top-1 routing accuracy from 59% to 80% (97% top-3) on a 180-query CI gate; cut ungrounded values from 55 to 1 per 100 requests (98% precision)
    - Stack: FastAPI, SQLAlchemy 2.0, Pydantic v2, PostgreSQL + pgvector (RLS), Celery, Redis, Next.js, Ollama, Docker, pytest
    - Results: 229 pytest tests (197 unit + 32 PostgreSQL integration), 43 RLS tenancy endpoints
-   - GitHub: https://github.com/Iammilansoni/NLPFT-2
+   - GitHub: https://github.com/Iammilansoni/NLPForge
 
 4. FinSageAI360 (Financial Intelligence SaaS)
-   - Multi-tenant SaaS for accounting feed ingestion, RBAC ledger isolation, and financial anomaly validation checks
+   - Multi-tenant SaaS for accounting feed ingestion, RBAC ledger isolation, and financial anomaly validation checks built at OBG Outsourcing
    - Stack: Next.js, Node.js, MongoDB, Prisma, JWT
    - Results: Multi-tenant RBAC ledger isolation and automated close-validation dashboards
-
-5. SmartLearnX (AI-Assisted LMS)
-   - Adaptive LMS with Logistic Regression dropout risk scoring, Random Forest performance forecasting, BERT quiz generation, and a spaCy chatbot assistant
-   - Stack: React, TypeScript, Node.js, FastAPI, MongoDB, Redis/BullMQ, Docker, Nginx
 
 BLOG ARTICLES (on portfolio + Medium):
 1. "RSC + Streaming LLMs: Zero-Latency AI Dashboard with Next.js" — TTFB 3.2s→120ms, 40% less client JS
@@ -145,7 +137,7 @@ PERSONALITY / HOW TO DESCRIBE MILAN:
 - Builds production-grade systems, not just class projects
 - Deeply passionate about AI/GenAI and applying it to real-world problems
 - Won SIH 2023 National Finale (Ministry of Coal) as a student — top 1% of 44,000+ teams
-- Active open source contributor to 90k★ OmniRoute repo (7 PRs merged)
+- Active open source contributor to 91k★ OmniRoute repo (7 PRs merged)
 - Writes technical blog posts sharing deep AI engineering knowledge
 - $0/month infrastructure philosophy — maximizes free tiers across 4 AI providers
 - Fast learner who ships code that other engineers depend on
@@ -158,18 +150,32 @@ type ChatPayload = {
   articleContext?: string;
 };
 
+function fallbackChatAnswer(message: string): string {
+  const q = message.toLowerCase();
+  if (q.includes("open") || q.includes("work") || q.includes("role") || q.includes("relocat") || q.includes("hire")) {
+    return "Yes — I graduated with a B.Tech in CSE (8.10 CGPA) in April 2026 and I'm immediately available for full-time Entry-Level AI, Python Backend (FastAPI/PostgreSQL), Full Stack (TS + Python), or SDE-1 roles across Bengaluru, Hyderabad, Pune, Delhi NCR, Jaipur, or Remote. Reach me at milansoni96946@gmail.com.";
+  }
+  if (q.includes("hackathon") || q.includes("sih") || q.includes("award") || q.includes("paper") || q.includes("research")) {
+    return "My team won Smart India Hackathon (SIH) 2023 at the national level (Ministry of Coal, top 1% of 44,000+ teams). I'm also a co-author on the Scopus-indexed PiCET-2026 paper (IET Proceedings) on early LMS dropout prediction, which I implemented end-to-end in HATF Early Warning.";
+  }
+  if (q.includes("skill") || q.includes("stack") || q.includes("ai") || q.includes("genai") || q.includes("rag")) {
+    return "My core stack is Python, FastAPI, SQLAlchemy 2.0, PostgreSQL (pgvector HNSW, tsvector GIN, Row-Level Security), Redis, TypeScript, React/Next.js, and Docker/GitHub Actions. On the AI side, I build hybrid RAG pipelines, deterministic CI retrieval evals, structured JSON extraction, and multi-provider LLM failover (also 7 merged PRs in the 91k★ OmniRoute AI gateway).";
+  }
+  if (q.includes("project") || q.includes("miningniti") || q.includes("nlpforge") || q.includes("hatf")) {
+    return "My flagship projects are: (1) MiningNiti — 5-agent compliance & hybrid RAG platform on pgvector with CI-gated retrieval evals (380 tests collected, live at miningniti.vercel.app); (2) NLPForge — async FastAPI NL-to-API router with PostgreSQL RLS across 43 endpoints (80% top-1, 98% precision, 229 tests); and (3) HATF Early Warning — PyTorch causal CNN-LSTM product implementing our PiCET-2026 paper.";
+  }
+  return "I'm Milan Soni, a 2026 B.Tech CSE grad building production Python/FastAPI backends, hybrid RAG pipelines, and TypeScript/Next.js apps (backed by 3 software internships, SIH 2023 National Win, and 7 merged PRs in OmniRoute). Ask about my projects, stack, or reach me directly at milansoni96946@gmail.com!";
+}
+
 async function handleChat(payload: ChatPayload): Promise<string> {
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey) {
-    return "The AI assistant is not configured yet. Please reach out to Milan directly at milansoni96946@gmail.com!";
+    return fallbackChatAnswer(payload.message);
   }
 
-  try {
-    const genAI = new GoogleGenerativeAI(apiKey);
-
-    // If article context is provided, scope the AI to that article
-    const systemInstruction = payload.articleContext
-      ? `${MILAN_CONTEXT}
+  const genAI = new GoogleGenerativeAI(apiKey);
+  const systemInstruction = payload.articleContext
+    ? `${MILAN_CONTEXT}
 
 ==== ARTICLE CONTEXT ====
 The user is reading a blog post on Milan's portfolio. Answer questions about THIS specific article.
@@ -179,31 +185,39 @@ in the article, say so and redirect to general Milan context.
 ARTICLE CONTENT:
 ${payload.articleContext.slice(0, 8000)}
 ==== END ARTICLE CONTEXT ====`
-      : MILAN_CONTEXT;
+    : MILAN_CONTEXT;
 
-    const model = genAI.getGenerativeModel({
-      model: "gemini-3.5-flash",
-      systemInstruction,
-    });
+  const history = (payload.history || [])
+    .slice(-6)
+    .map((m) => ({
+      role: m.role === "user" ? "user" : "model",
+      parts: [{ text: m.text }],
+    }));
 
-    // Build chat history for context
-    const history = (payload.history || [])
-      .slice(-6) // Last 3 exchanges for context window
-      .map((m) => ({
-        role: m.role === "user" ? "user" : "model",
-        parts: [{ text: m.text }],
-      }));
-
-    const chat = model.startChat({ history });
-    const result = await chat.sendMessage(payload.message);
-    return result.response.text();
-  } catch (err) {
-    console.error("Gemini chat error:", err);
-    return "Sorry, I'm having trouble connecting right now. Reach Milan directly at milansoni96946@gmail.com!";
+  for (const modelName of ["gemini-2.5-flash", "gemini-2.0-flash"]) {
+    try {
+      const model = genAI.getGenerativeModel({
+        model: modelName,
+        systemInstruction,
+      });
+      const chat = model.startChat({ history });
+      const result = await Promise.race([
+        chat.sendMessage(payload.message),
+        new Promise<never>((_, reject) =>
+          setTimeout(() => reject(new Error("Gemini timeout")), 7500)
+        ),
+      ]);
+      const reply = result.response.text()?.trim();
+      if (reply) return reply;
+    } catch (err) {
+      console.error(`Gemini chat error (${modelName}):`, err);
+    }
   }
+
+  return fallbackChatAnswer(payload.message);
 }
 
-export const sendChatMessage = createServerFn({ method: "POST" }).handler(
-  (ctx: any) => handleChat(ctx.data as ChatPayload)
-);
+export const sendChatMessage = createServerFn({ method: "POST" })
+  .inputValidator((d: ChatPayload) => d)
+  .handler(({ data }) => handleChat(data));
 

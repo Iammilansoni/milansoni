@@ -151,12 +151,52 @@ const STATIC_ARTICLES: Article[] = [
   },
 ];
 
+type MediumRssItem = {
+  title: string;
+  link: string;
+  pubDate: string;
+  description?: string;
+  content?: string;
+  categories?: unknown;
+};
+
 function stripHtml(s: string) {
   return s
     .replace(/<figure[\s\S]*?<\/figure>/gi, "")
     .replace(/<[^>]+>/g, "")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+function truncateAtWord(text: string, maxLen = 220) {
+  if (text.length <= maxLen) return text;
+  const cut = text.slice(0, maxLen);
+  const lastSpace = cut.lastIndexOf(" ");
+  return (lastSpace > maxLen * 0.6 ? cut.slice(0, lastSpace) : cut).trim() + "…";
+}
+
+const TAG_CORRECTIONS: Record<string, string> = {
+  artificalintelligence: "artificial-intelligence",
+  "artifical-intellegence": "artificial-intelligence",
+  "artificial-intellegence": "artificial-intelligence",
+  "startupş": "startups",
+  startup: "startups",
+};
+
+function normalizeCategories(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return [];
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const item of raw) {
+    if (typeof item !== "string") continue;
+    const cleaned = item.trim().toLowerCase();
+    const mapped = TAG_CORRECTIONS[cleaned] ?? cleaned;
+    if (mapped && !seen.has(mapped)) {
+      seen.add(mapped);
+      out.push(mapped);
+    }
+  }
+  return out;
 }
 
 export const Route = createFileRoute("/blog/")({
@@ -191,19 +231,20 @@ function BlogIndex() {
         if (!res.ok) throw new Error(`RSS fetch failed: ${res.status}`);
         const json = await res.json();
         if (json.status === "ok" && json.items?.length) {
-          const live: Article[] = json.items.map((item: any) => {
+          const live: Article[] = json.items.map((item: MediumRssItem) => {
             const slug = item.title
               .toLowerCase()
               .replace(/[^a-z0-9]+/g, "-")
               .replace(/(^-|-$)/g, "");
+            const categories = normalizeCategories(item.categories);
             return {
               slug,
               title: item.title.replace(/&amp;/g, "&"),
-              description: stripHtml(item.description || item.content || "").slice(0, 220),
+              description: truncateAtWord(stripHtml(item.description || item.content || ""), 220),
               publishedAt: item.pubDate,
               readingTime: `${Math.max(1, Math.ceil(stripHtml(item.content || "").split(/\s+/).length / 200))} min read`,
-              categories: item.categories || [],
-              tags: item.categories || [],
+              categories,
+              tags: categories,
               source: "medium" as const,
               mediumUrl: item.link.split("?")[0], // strip tracking params
             };

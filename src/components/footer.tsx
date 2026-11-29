@@ -186,7 +186,7 @@ export function Footer() {
             </a>
             <div className="flex items-center gap-2 font-mono text-xs text-muted-foreground/40">
               <MapPin className="h-3 w-3" />
-              Churu (Rajasthan)
+              {SITE.location}
             </div>
           </div>
         </div>

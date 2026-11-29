@@ -28,7 +28,7 @@
 I'm **Milan Soni**, an AI Engineer and Full Stack Developer. I ship production RAG pipelines, multi-agent orchestration systems, and multi-provider LLM infrastructure.
 
 - **SIH 2023 National Winner** — Top 1% out of 44,000+ teams, recognized by Coal India Limited & CMPDI
-- **Open Source Contributor** — 7 PRs merged to OmniRoute (90k+★), 21,000+ tests, across multiple releases
+- **Open Source Contributor** — 7 PRs merged to OmniRoute (91k+★), 21,000+ tests, across multiple releases
 - **Scopus-Indexed Researcher** — Peer-reviewed paper on hybrid attention-based temporal modeling (PICET-2026, IET Conference Proceedings)
 - **CS Graduate (2026)** — B.Tech CSE from Global Institute of Technology, Jaipur (CGPA: 8.10)
 
@@ -96,7 +96,7 @@ An Orchestrator coordinates these five; it is a coordinator, not a sixth agent.
 
 ### NLPForge — Natural-Language to Validated REST API Router
 
-> Open-Source AI Infrastructure Project (`Iammilansoni/NLPFT-2`)
+> Open-Source AI Infrastructure Project (`Iammilansoni/NLPForge`)
 
 An async FastAPI platform that routes plain-English requests to OpenAPI-validated endpoints across 20+ providers on `pgvector HNSW` + PostgreSQL Row-Level Security (RLS).
 
@@ -120,7 +120,7 @@ An async FastAPI platform that routes plain-English requests to OpenAPI-validate
 
 **Results:** 80% top-1 / 97% top-3 on 180-query CI gate, 98% precision (ungrounded values 55 → 1 per 100), 43 RLS tenancy endpoints, 229 pytest tests (197 unit + 32 PostgreSQL integration), 20+ providers.
 
-**Links:** [GitHub](https://github.com/Iammilansoni/NLPFT-2)
+**Links:** [GitHub](https://github.com/Iammilansoni/NLPForge)
 
 ---
 
@@ -136,33 +136,20 @@ A multi-tenant SaaS that ingests accounting feeds, normalises them, and provides
 
 ---
 
-### SmartLearnX — AI-Assisted LMS
-
-> Freelance Project
-
-An adaptive educational web app integrating a FastAPI ML microservice with a React and Node.js LMS for Logistic Regression dropout risk scoring, Random Forest performance forecasting, BERT quiz generation, and a spaCy chatbot assistant.
-
-**Tech:** React, TypeScript, Node.js, FastAPI, MongoDB, Redis, Docker, Machine Learning
-
-**Scope:** ML/NLP microservice architecture across React, Node.js, FastAPI, MongoDB, and Redis/BullMQ.
-
----
-
 ## Experience & Open Source
 
 | Role | Organization | Period | Key Impact |
 |------|--------------|--------|------------|
 | Full Stack Developer Intern | nTheta Works | Oct – Dec 2025 | Internal semantic API-template search (Redis HNSW + FlashRank), async FastAPI, 6-service Docker Compose, 18 Alembic migrations |
-| AI & Full Stack Developer | Freelance | Jul – Aug 2025 | Built SmartLearnX LMS with FastAPI ML microservice, BERT quiz generation, and spaCy chatbot |
 | Full Stack Developer Intern | OBG Outsourcing | May – Jul 2025 | Built JWT/RBAC APIs and automated financial anomaly-validation checks for FinSageAI360 |
 | Software Developer Intern | Om Logistics | Jun – Aug 2024 | Implemented LangChain + FAISS document search and Node.js logistics lookup APIs |
-| Open Source Contributor (Part-Time) | [OmniRoute](https://github.com/cheaper-inference/OmniRoute) (90k★) | Jul 2026 – Present | Merged logic & UI PRs across 375+ providers (#13969, #9397, #9353, #6366, #6245, #6209) + strict-provider schema design (#6172 -> #6225) |
+| Open Source Contributor (Part-Time) | [OmniRoute](https://github.com/cheaper-inference/OmniRoute) (91k★) | Jul 2026 – Present | Merged logic & UI PRs across 375+ providers (#13969, #9397, #9353, #6366, #6245, #6209) + strict-provider schema design (#6172 -> #6225) |
 
 ---
 
 ## Open Source — OmniRoute
 
-> [OmniRoute](https://github.com/cheaper-inference/OmniRoute) · 90k★ · 375+ LLM providers · Open-source universal AI gateway
+> [OmniRoute](https://github.com/cheaper-inference/OmniRoute) · 91k★ · 375+ LLM providers · Open-source universal AI gateway
 
 Contributed 7 merged PRs to the largest open-source universal AI gateway — a single OpenAI-compatible endpoint routing across 375+ LLM providers (1,400+ models) with MCP server, A2A protocol, memory system, guardrails, and 21,000+ tests.
 

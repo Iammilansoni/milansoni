@@ -48,6 +48,42 @@ const STATIC_RECENT: Article[] = [
   },
 ];
 
+const TAG_CORRECTIONS: Record<string, string> = {
+  artificalintelligence: "artificial-intelligence",
+  "artifical-intellegence": "artificial-intelligence",
+  "artificial-intellegence": "artificial-intelligence",
+  "startupş": "startups",
+  startup: "startups",
+};
+
+function cleanMediumExcerpt(raw: string, maxLen = 220) {
+  const plain = raw
+    .replace(/<figure[\s\S]*?<\/figure>/gi, "")
+    .replace(/<[^>]+>/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (plain.length <= maxLen) return plain;
+  const cut = plain.slice(0, maxLen);
+  const lastSpace = cut.lastIndexOf(" ");
+  return (lastSpace > maxLen * 0.6 ? cut.slice(0, lastSpace) : cut).trim() + "…";
+}
+
+function normalizeTags(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return [];
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const item of raw) {
+    if (typeof item !== "string") continue;
+    const cleaned = item.trim().toLowerCase();
+    const mapped = TAG_CORRECTIONS[cleaned] ?? cleaned;
+    if (mapped && !seen.has(mapped)) {
+      seen.add(mapped);
+      out.push(mapped);
+    }
+  }
+  return out;
+}
+
 export function RecentArticles() {
   const [posts, setPosts] = useState<Article[]>(STATIC_RECENT);
 
@@ -63,16 +99,25 @@ export function RecentArticles() {
         if (!res.ok) return;
         const json = await res.json();
         if (json.status === "ok" && json.items?.length) {
-          const live: Article[] = json.items.slice(0, 2).map((item: any) => {
+          type MediumRssItem = {
+            title: string;
+            link: string;
+            pubDate: string;
+            description?: string;
+            content?: string;
+            categories?: unknown;
+          };
+          const live: Article[] = json.items.slice(0, 2).map((item: MediumRssItem) => {
             const slug = item.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+            const categories = normalizeTags(item.categories);
             return {
               slug,
               title: item.title.replace(/&amp;/g, "&"),
-              description: (item.description || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim().slice(0, 220),
+              description: cleanMediumExcerpt(item.description || item.content || "", 220),
               publishedAt: item.pubDate,
               readingTime: "5 min read",
-              categories: item.categories || [],
-              tags: item.categories || [],
+              categories,
+              tags: categories,
               source: "medium" as const,
               mediumUrl: item.link.split("?")[0],
             };
@@ -91,7 +136,7 @@ export function RecentArticles() {
     <section id="articles" className="section-y relative">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeader
-          index={6}
+          index={7}
           kicker="Writing"
           title={<>Notes from building the systems.</>}
           lead="Architecture decisions, trade-offs, and the numbers behind them — written up while they were still fresh."
