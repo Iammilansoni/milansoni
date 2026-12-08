@@ -7,7 +7,7 @@
 - **Name**: Milan Soni
 - **Role**: AI Engineer & Full Stack Developer
 - **Location**: Churu, Rajasthan, India (Open to Relocation & Remote across India)
-- **Education**: B.Tech CSE, Global Institute of Technology, Jaipur (CGPA: 8.10, graduating 2026)
+- **Education**: B.Tech CSE, Global Institute of Technology, Jaipur (CGPA: 8.10, graduated May 2026 · Immediate Joiner)
 - **Email**: milansoni96946@gmail.com
 - **GitHub**: https://github.com/Iammilansoni
 - **LinkedIn**: https://www.linkedin.com/in/sonimilan/
@@ -37,7 +37,7 @@ A document-intelligence platform for coal mining: four AI agents analyze every u
 - **Agents (5)**: Classifier (Groq gpt-oss-120b ↔ NVIDIA NIM, runs first — its category feeds the rest), Safety Analyzer (Mistral magistral-small ↔ NVIDIA NIM / Groq, skipped for non-safety categories), Entity Extractor (NVIDIA NIM nemotron-3.5-super-vl-120b-a12b ↔ Groq), Summarizer (NVIDIA NIM nemotron-3.5-super-vl-120b-a12b ↔ Groq) — these three run concurrently under asyncio.gather() — plus Compliance Auditor (Groq gpt-oss-120b ↔ NVIDIA NIM) on demand. An Orchestrator coordinates them but is not itself an agent.
 - **RAG Pipeline**: 23 prompt-injection guard patterns + 1,500-char query cap → Gemini gemini-embedding-001 (768-dim) → pgvector cosine (HNSW) fused with PostgreSQL full-text ts_rank_cd over a GIN tsvector via Reciprocal Rank Fusion (k=60) → over-fetch 20 → ms-marco-MiniLM-L-6-v2 cross-encoder rerank to top 5 → generation streamed over SSE with inline [Document, Page X] citations. The lexical arm is PostgreSQL full-text search, not true BM25.
 - **Tech**: Next.js 16, React 19, FastAPI (Python 3.14, uv), PostgreSQL + pgvector, Supabase, Upstash Redis, Clerk Auth, NVIDIA NIM, Groq, Mistral, Gemini, Docker
-- **Metrics**: 5 AI agents, 4 providers, 37 REST endpoints, 321 unit tests (262 pytest unit + 59 pillar unittest) and 18 retrieval eval checks offline (380 total tests collected), $0/month infrastructure cost
+- **Metrics**: 5 AI agents, 4 providers, 38 REST endpoints, 91 core pytest tests (39 unit + 48 PostgreSQL integration + 4 retrieval metric checks, plus retrieval-eval & optional RAG suites), $0/month infrastructure cost
 - **Quality gate**: Hit Rate@5 1.000 (floor 0.90), MRR 1.000 (floor 0.75), Recall@5 0.958 (floor 0.85), nDCG@5 0.968 (floor 0.75) — 12 labelled queries over a 130-chunk corpus, run in CI.
 - **Known limits**: synchronous DB access inside async endpoints bounds per-worker throughput; the background queue is an in-process asyncio.Queue that does not survive restarts; analysis agents see ~15K chars of head and tail rather than the full document (retrieval indexes the full text).
 - **Impact**: Won SIH 2023 National Finale for the Ministry of Coal; recognized by Coal India Limited & CMPDI.
@@ -69,7 +69,7 @@ A natural-language to validated REST API request router matching plain-English r
 
 - **Pipeline**: pgvector HNSW retrieval → Pydantic v2 schema rules + local Ollama fallback (cutting ungrounded values from 55 to 1 per 100 requests, 98% precision) → PostgreSQL RLS tenant isolation
 - **Tech**: FastAPI, SQLAlchemy 2.0, Pydantic v2, PostgreSQL + pgvector (RLS), Celery, Redis, Next.js, Ollama, Docker, pytest
-- **Metrics**: 80% top-1 / 97% top-3 routing accuracy on 180-query CI gate, 98% precision (55 → 1 errors), 43 RLS tenancy endpoints, 229 pytest tests (197 unit + 32 PostgreSQL integration), 20+ providers
+- **Metrics**: 80% top-1 / 97% top-3 routing accuracy on 180-query CI gate, 98% precision (55 → 1 errors), 43 RLS tenancy endpoints, 94 pytest tests (50 unit + 28 API + 16 PostgreSQL integration), 20+ providers
 - **GitHub**: https://github.com/Iammilansoni/NLPForge
 
 ### FinSageAI360 — AI Financial Intelligence
@@ -78,7 +78,7 @@ A natural-language to validated REST API request router matching plain-English r
 
 A multi-tenant SaaS that ingests accounting feeds, normalises them, and provides JWT/RBAC ledger isolation and automated anomaly-validation checks.
 
-- **Tech**: Next.js, Node.js, MongoDB, Prisma, JWT, RBAC
+- **Tech**: React.js, Node.js, Express.js, MongoDB, JWT, RBAC
 - **Scope**: Multi-tenant RBAC ledger isolation and automated close-validation workflows
 
 ## Experience & Open Source
@@ -87,19 +87,19 @@ A multi-tenant SaaS that ingests accounting feeds, normalises them, and provides
 |------|--------------|--------|------------|
 | Full Stack Developer Intern | nTheta Works | Oct – Dec 2025 | Internal semantic API-template search (Redis HNSW + FlashRank), async FastAPI, 6-service Docker Compose, 18 Alembic migrations |
 | Full Stack Developer Intern | OBG Outsourcing | May – Jul 2025 | Built JWT/RBAC APIs and anomaly-validation checks for multi-tenant FinSageAI360 ledgers |
-| Software Developer Intern | Om Logistics | Jun – Aug 2024 | Implemented LangChain + FAISS document search and Node.js logistics lookup APIs |
+| Software Developer Intern | Om Logistics | Jul – Aug 2024 | Implemented LangChain + FAISS document search and Node.js logistics lookup APIs |
 | Open Source Contributor (Part-Time) | OmniRoute (91k★) | Jul 2026 – Present | 7 PRs shipped across 375+ providers (#13969, #9397, #9353, #6366, #6245, #6209, #6105) + strict-provider fix (#6172 -> #6225) |
 | Organising Team & Sponsorship Head | CodeFiesta (national hackathon, GIT Jaipur) | 2024 – 2025 | 18+ sponsorships secured for editions 3.0 and 4.0; 2025 edition ran 200 teams from 30+ colleges through a 24-hour onsite build, 13 in the final round |
 
 ## Tech Stack
 
-- **Languages**: JavaScript (ES6+), TypeScript, Python, C++
-- **Frontend**: React 19, Next.js 16, TanStack Start/Router/Query, Tailwind CSS v4, Framer Motion, Recharts, Radix UI / shadcn, Three.js
-- **Backend**: FastAPI 0.128, Node.js, Express.js, SQLAlchemy 2.0, Pydantic v2, JWT, Clerk Auth, RBAC, Microservices
-- **AI / ML**: LangChain, LangGraph, RAG Pipelines, Hybrid Search (Vector + Full-Text), Cross-Encoder Reranking, FlashRank, Ollama, AI Agents, pgvector
+- **Languages**: Python, SQL, TypeScript, JavaScript
+- **Backend**: FastAPI 0.128, SQLAlchemy 2.0, Pydantic v2, JWT, Clerk Auth, RBAC, Node.js, Express.js, Microservices
+- **AI / ML**: LangChain, LangGraph, Google ADK, RAG Pipelines, Hybrid Search (Vector + Full-Text), Cross-Encoder Reranking, FlashRank, Ollama, AI Agents, pgvector
 - **LLM Providers**: NVIDIA NIM (nemotron-3.5-super-vl-120b-a12b), Groq (gpt-oss-120b), Mistral (magistral-small), Google Gemini, OpenAI, Anthropic, DeepSeek, HuggingFace
-- **Databases**: PostgreSQL + pgvector, Supabase, MongoDB, Redis Stack 7.2 (HNSW), Upstash Redis, Prisma ORM
-- **Cloud / DevOps**: Vercel, Nitro, HuggingFace Spaces, Docker Compose, GitHub Actions CI/CD, Linux, Git
+- **Databases**: PostgreSQL + pgvector, Supabase, Redis Stack 7.2 (HNSW), Upstash Redis, MongoDB, Prisma ORM
+- **Cloud / DevOps**: Docker Compose, GitHub Actions CI/CD, Vercel, Nitro, HuggingFace Spaces, Linux, Git
+- **Frontend**: React 19, Next.js 16, TanStack Start/Router/Query, Tailwind CSS v4, Framer Motion, Recharts, Radix UI / shadcn, Three.js
 
 ## Blog Articles
 

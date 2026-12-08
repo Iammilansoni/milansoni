@@ -22,7 +22,7 @@ export const Route = createFileRoute("/about")({
           "@context": "https://schema.org",
           "@type": "ProfilePage",
           dateCreated: "2024-01-01T00:00:00Z",
-          dateModified: "2024-05-01T00:00:00Z",
+          dateModified: "2026-12-08T00:00:00Z",
           mainEntity: {
             "@type": "Person",
             name: SITE.name,
@@ -104,7 +104,7 @@ function About() {
               <p>
                 Since then I've shipped production systems across three internships and independent builds — an internal
                 semantic API-template search platform on FastAPI + Redis (nTheta Works), a multi-tenant financial intelligence
-                SaaS on Next.js + Node (FinSageAI360), a LangChain-powered document workflow engine for
+                SaaS on React.js + Node.js/Express (FinSageAI360), a LangChain-powered document workflow engine for
                 logistics (Om Logistics), and standalone pgvector/RLS systems (MiningNiti and NLPForge). My latest work includes deploying 5 specialized AI agents
                 across 4 AI providers (Groq, NVIDIA NIM, Mistral LLMs + Gemini embeddings) on pgvector rather than a
                 managed vector database, with retrieval quality scored against a labelled golden

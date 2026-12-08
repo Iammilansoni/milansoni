@@ -23,7 +23,7 @@ EDUCATION:
 - B.Tech in Computer Science Engineering
 - Global Institute of Technology, Jaipur
 - CGPA: 8.10 / 10
-- Graduating: 2026
+- Graduated: May 2026 (Immediate Joiner)
 
 AWARDS & RECOGNITION:
 - Smart India Hackathon (SIH) 2023 National WINNER — Top 1% out of 44,000+ teams, recognized by Coal India Limited & CMPDI
@@ -39,7 +39,7 @@ WORK EXPERIENCE & OPEN SOURCE:
 2. OBG Outsourcing Pvt. Ltd. — Full Stack Developer Intern (May–Jul 2025, Jaipur)
    - Built JWT + RBAC REST APIs (Node.js/Express/MongoDB) for multi-tenant ledger isolation and automated financial anomaly-validation checks in FinSageAI360
 
-3. Om Logistics Ltd. — Software Developer Intern (Jun–Aug 2024, Delhi)
+3. Om Logistics Ltd. — Software Developer Intern (Jul–Aug 2024, Delhi)
    - Implemented semantic document search using Python, LangChain, and FAISS embeddings alongside Node.js workflow lookup REST APIs
 
 4. OmniRoute (91k★) — Open Source Contributor (Part-Time, Jul 2026 – Present, Remote)
@@ -70,8 +70,8 @@ KEY PROJECTS:
    - Security: Clerk JWT with RS256 pinned, JWKS caching and azp validation; prompt-injection guardrails; a DNS-resolving SSRF guard on URL ingestion; 120 req/min per IP; audit logging on every mutation.
    - Stack: Next.js 16, React 19, FastAPI (Python 3.14, uv), PostgreSQL 16 + pgvector, Supabase, Upstash Redis, Clerk Auth, NVIDIA NIM, Groq, Mistral, Gemini, Docker
    - Quality gate: retrieval scored on every CI run against a labelled golden set (12 queries, 130-chunk corpus) — Hit Rate@5 1.000 (floor 0.90), MRR 1.000 (floor 0.75), Recall@5 0.958 (floor 0.85), nDCG@5 0.968 (floor 0.75). The gate blocks the build.
-   - Scale: 321 unit tests + 27 PostgreSQL integration tests + 27 CI retrieval-eval checks (380 tests collected); 11 API routers, 37 REST endpoints, $0/month infrastructure
-   - Known limits (state these honestly if asked): sync DB access inside async endpoints bounds throughput; the background queue is an in-process asyncio.Queue that does not span replicas (startup Postgres advisory locks recover interrupted rows on restart); analysis agents see ~15K chars of head and tail, not the whole document (retrieval indexes the full text); the retrieval gate runs on a 130-chunk corpus so its metrics are directional, not production-scale; there is no frontend unit test suite - all 321 unit tests are backend
+   - Scale: 91 core pytest tests (39 unit & external-boundary + 48 PostgreSQL integration + 4 retrieval metric checks — plus 6 corpus retrieval-gate checks and optional RAG evals); 11 API routers, 38 REST endpoints, $0/month infrastructure
+   - Known limits (state these honestly if asked): sync DB access inside async endpoints bounds throughput; the background queue is an in-process asyncio.Queue that does not span replicas (startup Postgres advisory locks recover interrupted rows on restart); analysis agents see ~15K chars of head and tail, not the whole document (retrieval indexes the full text); the retrieval gate runs on a 130-chunk corpus so its metrics are directional, not production-scale
    - Demo caveat: the backend runs on a free HuggingFace Space that sleeps when idle, so a cold first request can take up to a minute
    - GitHub: https://github.com/Iammilansoni/MiningNiti
    - Demo: https://miningniti.vercel.app/
@@ -94,12 +94,12 @@ KEY PROJECTS:
    - Routes plain-English requests to OpenAPI-validated endpoints across 20+ providers using pgvector HNSW, strict schema rules + local Ollama fallback, and PostgreSQL Row-Level Security (RLS)
    - Ablating away the cross-encoder reranker raised top-1 routing accuracy from 59% to 80% (97% top-3) on a 180-query CI gate; cut ungrounded values from 55 to 1 per 100 requests (98% precision)
    - Stack: FastAPI, SQLAlchemy 2.0, Pydantic v2, PostgreSQL + pgvector (RLS), Celery, Redis, Next.js, Ollama, Docker, pytest
-   - Results: 229 pytest tests (197 unit + 32 PostgreSQL integration), 43 RLS tenancy endpoints
+   - Results: 94 pytest tests (50 unit + 28 API + 16 PostgreSQL integration), 43 RLS tenancy endpoints
    - GitHub: https://github.com/Iammilansoni/NLPForge
 
 4. FinSageAI360 (Financial Intelligence SaaS)
    - Multi-tenant SaaS for accounting feed ingestion, RBAC ledger isolation, and financial anomaly validation checks built at OBG Outsourcing
-   - Stack: Next.js, Node.js, MongoDB, Prisma, JWT
+   - Stack: React.js, Node.js, Express.js, MongoDB, JWT, RBAC
    - Results: Multi-tenant RBAC ledger isolation and automated close-validation dashboards
 
 BLOG ARTICLES (on portfolio + Medium):
@@ -118,13 +118,13 @@ RESEARCH:
 - "Deploying Agentic AI in Production" — State machines over prompt engineering, LangGraph deterministic orchestration, Pydantic/Zod guardrails
 
 TECHNICAL SKILLS:
-- Languages: JavaScript (ES6+), TypeScript, Python, C++
-- Frontend: React 19, Next.js 16, TanStack Start/Router/Query, Tailwind CSS v4, Framer Motion, Recharts, Radix UI/shadcn, Three.js
-- Backend: FastAPI 0.128, Node.js, Express.js, SQLAlchemy 2.0, Pydantic v2, JWT, Clerk Auth, RBAC, Microservices
-- AI/ML: LangChain, LangGraph, RAG Pipelines, Hybrid Search (Vector + Full-Text), Reciprocal Rank Fusion, Cross-Encoder Reranking, FlashRank, Ollama, AI Agents, Retrieval Evaluation (Hit Rate / MRR / nDCG), pgvector
+- Languages: Python, SQL, TypeScript, JavaScript
+- Backend: FastAPI 0.128, SQLAlchemy 2.0, Pydantic v2, JWT, Clerk Auth, RBAC, Node.js, Express.js, Microservices
+- AI/ML: LangChain, LangGraph, Google ADK, RAG Pipelines, Hybrid Search (Vector + Full-Text), Reciprocal Rank Fusion, Cross-Encoder Reranking, FlashRank, Ollama, AI Agents, Retrieval Evaluation (Hit Rate / MRR / nDCG), pgvector
 - LLM Providers: NVIDIA NIM (nemotron-3.5-super-vl-120b-a12b), Groq (gpt-oss-120b), Mistral (magistral-small), Google Gemini, OpenAI, Anthropic, DeepSeek, HuggingFace
-- Databases: PostgreSQL + pgvector, Supabase, MongoDB, Redis Stack 7.2 (HNSW), Upstash Redis, Prisma ORM
-- Cloud/DevOps: Vercel, Nitro, HuggingFace Spaces, Docker Compose, GitHub Actions CI/CD, Linux, Git
+- Databases: PostgreSQL + pgvector, Supabase, Redis Stack 7.2 (HNSW), Upstash Redis, MongoDB, Prisma ORM
+- Cloud/DevOps: Docker Compose, GitHub Actions CI/CD, Vercel, Nitro, HuggingFace Spaces, Linux, Git
+- Frontend: React 19, Next.js 16, TanStack Start/Router/Query, Tailwind CSS v4, Framer Motion, Recharts, Radix UI/shadcn, Three.js
 
 JOB TARGETS (Open to work):
 - AI Engineer / GenAI Engineer
@@ -153,7 +153,7 @@ type ChatPayload = {
 function fallbackChatAnswer(message: string): string {
   const q = message.toLowerCase();
   if (q.includes("open") || q.includes("work") || q.includes("role") || q.includes("relocat") || q.includes("hire")) {
-    return "Yes — I graduated with a B.Tech in CSE (8.10 CGPA) in April 2026 and I'm immediately available for full-time Entry-Level AI, Python Backend (FastAPI/PostgreSQL), Full Stack (TS + Python), or SDE-1 roles across Bengaluru, Hyderabad, Pune, Delhi NCR, Jaipur, or Remote. Reach me at milansoni96946@gmail.com.";
+    return "Yes — I graduated with a B.Tech in CSE (8.10 CGPA) in May 2026 and I'm immediately available for full-time Entry-Level AI, Python Backend (FastAPI/PostgreSQL), Full Stack (TS + Python), or SDE-1 roles across Bengaluru, Hyderabad, Pune, Delhi NCR, Jaipur, or Remote. Reach me at milansoni96946@gmail.com.";
   }
   if (q.includes("hackathon") || q.includes("sih") || q.includes("award") || q.includes("paper") || q.includes("research")) {
     return "My team won Smart India Hackathon (SIH) 2023 at the national level (Ministry of Coal, top 1% of 44,000+ teams). I'm also a co-author on the Scopus-indexed PiCET-2026 paper (IET Proceedings) on early LMS dropout prediction, which I implemented end-to-end in HATF Early Warning.";
@@ -162,7 +162,7 @@ function fallbackChatAnswer(message: string): string {
     return "My core stack is Python, FastAPI, SQLAlchemy 2.0, PostgreSQL (pgvector HNSW, tsvector GIN, Row-Level Security), Redis, TypeScript, React/Next.js, and Docker/GitHub Actions. On the AI side, I build hybrid RAG pipelines, deterministic CI retrieval evals, structured JSON extraction, and multi-provider LLM failover (also 7 merged PRs in the 91k★ OmniRoute AI gateway).";
   }
   if (q.includes("project") || q.includes("miningniti") || q.includes("nlpforge") || q.includes("hatf")) {
-    return "My flagship projects are: (1) MiningNiti — 5-agent compliance & hybrid RAG platform on pgvector with CI-gated retrieval evals (380 tests collected, live at miningniti.vercel.app); (2) NLPForge — async FastAPI NL-to-API router with PostgreSQL RLS across 43 endpoints (80% top-1, 98% precision, 229 tests); and (3) HATF Early Warning — PyTorch causal CNN-LSTM product implementing our PiCET-2026 paper.";
+    return "My flagship projects are: (1) MiningNiti — 5-agent compliance & hybrid RAG platform on pgvector with CI-gated retrieval evals (91 core pytest tests, 38 endpoints, live at miningniti.vercel.app); (2) NLPForge — async FastAPI NL-to-API router with PostgreSQL RLS across 43 endpoints (80% top-1, 98% precision, 94 pytest tests); and (3) HATF Early Warning — PyTorch causal CNN-LSTM product implementing our PiCET-2026 paper.";
   }
   return "I'm Milan Soni, a 2026 B.Tech CSE grad building production Python/FastAPI backends, hybrid RAG pipelines, and TypeScript/Next.js apps (backed by 3 software internships, SIH 2023 National Win, and 7 merged PRs in OmniRoute). Ask about my projects, stack, or reach me directly at milansoni96946@gmail.com!";
 }

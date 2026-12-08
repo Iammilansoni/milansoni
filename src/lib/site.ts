@@ -77,7 +77,7 @@ export const PROJECTS: Project[] = [
       "Four agents run on every upload: a classifier whose category feeds a safety analyzer, entity extractor and summarizer running concurrently under asyncio.gather(). A fifth audits compliance on demand, cross-referencing operational documents against regulations into a per-clause Pass / Fail / Not Addressed matrix. The safety analyzer is skipped entirely for non-safety categories, so an equipment manual never pays for a hazard screen it does not need. Questions go through a measured retrieval pipeline and every answer cites its document and page.",
     architecture: [
       "Frontend: Next.js 16 App Router (Turbopack) + React 19 — Clerk auth, TanStack Query, Recharts analytics, portal multi-format viewer (PDF, plain text, images) + ⌘K command palette.",
-      "API: FastAPI 0.128+ (Python 3.14, uv) with 11 routers (37 endpoints) under /api/v1, Clerk JWT verification via JWKS (PyJWT) with RS256 pinned, JWKS cached and azp validation, URL validation on ingestion, slowapi rate limiting at 120 req/min per IP, Pydantic v2 validation and audit logging.",
+      "API: FastAPI 0.128+ (Python 3.14, uv) with 11 routers (38 endpoints) under /api/v1, Clerk JWT verification via JWKS (PyJWT) with RS256 pinned, JWKS cached and azp validation, URL validation on ingestion, slowapi rate limiting at 120 req/min per IP, Pydantic v2 validation and audit logging.",
       "Agents: Classifier (Groq gpt-oss-120b ↔ NVIDIA NIM) runs first because its category feeds the rest; Safety Analyzer (Mistral magistral-small ↔ NVIDIA NIM/Groq), Entity Extractor and Summarizer (NVIDIA NIM nemotron-3.5-super-vl-120b-a12b ↔ Groq) run concurrently; Compliance Auditor (Groq ↔ NVIDIA NIM) runs on demand.",
       "Orchestration: no agent framework. Coordination is hand-written on asyncio.gather() with per-agent error isolation, per-call quota-aware provider failover (disabling thinking tokens on NIM for fast JSON), and a content-addressed Redis cache keyed by SHA-256 + PIPELINE_VERSION. Failure is loud: a degraded section lands on Document.processing_error and metadata.degraded_sections rather than a silent empty result.",
       "Ingestion: pdfplumber for layout and tables with a Tesseract OCR fallback for pages yielding almost no extractable text (capped at 50 pages/doc at 200 DPI); chunks of ~1000 words with 200 overlap under a hard 4,000-character ceiling, embedded 100 at a time.",
@@ -94,14 +94,14 @@ export const PROJECTS: Project[] = [
       "Fallback routed around free-tier quota limits: Groq caps around 8K tokens/minute and Mistral quotas can exhaust per-request, so Entity Extractor and Summarizer run primary on NVIDIA NIM (nemotron-3.5-super-vl-120b-a12b with thinking disabled for fast JSON) with Groq fallback, while Classifier, Safety Analyzer, and Compliance Auditor automatically fail over to NVIDIA NIM / Groq when quota-limited.",
     ],
     results:
-      "Two builds, two years apart. The Smart India Hackathon 2023 entry — a team prototype against the Ministry of Coal problem statement — won the National Finale and was recognised by Coal India Limited & CMPDI. This is not that codebase: it is an independent, ground-up rebuild started June 2025 and developed solo since, and none of the 2023 code carried over. Retrieval is scored on every CI run against a labelled golden set of 12 queries over a 130-chunk mining corpus: Hit Rate@5 1.000 (floor 0.90), MRR 1.000 (floor 0.75), Recall@5 0.958 (floor 0.85), nDCG@5 0.968 (floor 0.75) — the gate blocks the build. 321 unit tests (262 pytest unit + 59 pillar unittest), 27 PostgreSQL integration tests, and 27 CI retrieval-eval tests pass cleanly across 380 collected backend tests (plus 5 live-API opt-in evals), spanning 11 API routers and 37 endpoints — all on pgvector rather than a managed vector database.",
+      "Two builds, two years apart. The Smart India Hackathon 2023 entry — a team prototype against the Ministry of Coal problem statement — won the National Finale and was recognised by Coal India Limited & CMPDI. This is not that codebase: it is an independent, ground-up rebuild started June 2025 and developed solo since, and none of the 2023 code carried over. Retrieval is scored on every CI run against a labelled golden set of 12 queries over a 130-chunk mining corpus: Hit Rate@5 1.000 (floor 0.90), MRR 1.000 (floor 0.75), Recall@5 0.958 (floor 0.85), nDCG@5 0.968 (floor 0.75) — the gate blocks the build. 91 core pytest tests (39 unit & external-boundary checks, 48 PostgreSQL integration tests, 4 retrieval metric checks — plus 6 corpus retrieval-gate checks and optional RAG evals) span 11 API routers and 38 endpoints — all on pgvector rather than a managed vector database.",
     limits: [
       "Database access is synchronous inside async endpoints, so a query blocks the event loop and throughput per worker is bounded.",
       "The background queue is an in-process asyncio.Queue: queued work does not scale across replicas (startup Postgres advisory locks recover interrupted rows on restart).",
       "Analysis agents see roughly 15K characters of head and tail rather than the whole document. Retrieval still indexes the full text — the limit applies to the agents only.",
       "The lexical arm is PostgreSQL full-text search, not true BM25. Everyone claims 'hybrid BM25 + vector'; real BM25 needs an extension like pg_search. Worth being precise about rather than rounding up.",
       "The retrieval gate runs against a 130-chunk golden corpus. At that scale the metrics are directional — they catch a regression, they are not a claim about production-scale behaviour.",
-      "No frontend unit/E2E test suite yet. All 321 unit tests are backend; the frontend is covered by TypeScript typechecking, ESLint, and a blocking Next.js production build.",
+      "Lightweight Node.js frontend unit tests cover query cache/in-flight state helpers alongside TypeScript typechecking, ESLint, and a blocking Next.js production build (39 backend unit tests + 48 PostgreSQL integration tests).",
     ],
     githubUrl: "https://github.com/Iammilansoni/MiningNiti",
     demoUrl: "https://miningniti.vercel.app/",
@@ -172,7 +172,7 @@ export const PROJECTS: Project[] = [
     metrics: [
       { value: "80% / 97%", label: "Top-1 / Top-3 (180-Query CI)" },
       { value: "98%", label: "Slot Precision (55 → 1 Errors)" },
-      { value: "229", label: "Pytest Tests (43 RLS Endpoints)" },
+      { value: "94", label: "Pytest Tests (43 RLS Endpoints)" },
     ],
     tech: ["FastAPI", "PostgreSQL + pgvector", "PostgreSQL RLS", "SQLAlchemy 2.0", "Pydantic v2", "Celery", "Redis", "Next.js", "Ollama", "Docker", "pytest"],
     problem:
@@ -184,7 +184,7 @@ export const PROJECTS: Project[] = [
       "Retrieval: pgvector HNSW cosine search across 20+ supported LLM and embedding providers with a 180-query CI evaluation gate.",
       "Slot Extraction & Guardrails: Schema-driven rule extraction + local Ollama fallback ensuring ungrounded values drop from 55 to 1 per 100 requests (98% precision).",
       "Multi-Tenant Security: PostgreSQL Row-Level Security (RLS) policies + owner-scoped queries verified by a 43-endpoint cross-user tenancy test suite.",
-      "Testing & Frontend: 229 pytest tests (197 unit + 32 PostgreSQL integration) paired with a Next.js workspace UI.",
+      "Testing & Frontend: 94 pytest tests (50 unit, 28 API, 16 PostgreSQL integration) paired with a Next.js workspace UI.",
     ],
     tradeoffs: [
       "Ablated off cross-encoder reranking after benchmarking: adding a cross-encoder degraded short-command API routing compared to dense pgvector max-pooling, so disabling it lifted top-1 accuracy from 59% to 80% (97% top-3) on the 180-query CI gate.",
@@ -192,7 +192,7 @@ export const PROJECTS: Project[] = [
       "Rules + local Ollama fallback before cloud LLMs: deterministic schema rules handle structured fields reliably, leaving zero room for invented IDs or ungrounded defaults.",
     ],
     results:
-      "Raised top-1 API routing accuracy from 59% to 80% (97% top-3) on a 180-query CI gate after ablating a degrading reranker; cut ungrounded parameter values from 55 to 1 per 100 requests (98% precision); verified multi-tenant isolation across 43 RLS endpoints and 229 pytest tests (197 unit, 32 PostgreSQL integration) across 20+ providers.",
+      "Raised top-1 API routing accuracy from 59% to 80% (97% top-3) on a 180-query CI gate after ablating a degrading reranker; cut ungrounded parameter values from 55 to 1 per 100 requests (98% precision); verified multi-tenant isolation across 43 RLS endpoints and 94 pytest tests (50 unit, 28 API, 16 PostgreSQL integration) across 20+ providers.",
     githubUrl: "https://github.com/Iammilansoni/NLPForge",
     demoNote:
       "Full stack runs locally via docker compose up (Ollama + PostgreSQL/pgvector, zero API keys required); architecture, CI gates, and 13 product screenshots are documented in the repository.",
@@ -209,18 +209,18 @@ export const PROJECTS: Project[] = [
     metrics: [
       { value: "JWT + RBAC", label: "Multi-Tenant Isolation" },
       { value: "Ledger", label: "Anomaly Validation" },
-      { value: "MongoDB", label: "Prisma Data Layer" },
+      { value: "MongoDB", label: "Express.js REST API" },
     ],
-    tech: ["Next.js", "Node.js", "MongoDB", "Prisma", "JWT", "AI Analytics"],
+    tech: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT", "RBAC"],
     problem:
       "Mid-market finance teams patch reports together in spreadsheets, losing days every month and missing anomalies entirely.",
     solution:
       "Built JWT-authenticated REST APIs (Node.js/Express/MongoDB) with granular RBAC for multi-tenant ledger isolation and automated anomaly-validation checks over normalised financial feeds.",
     architecture: [
-      "Multi-tenant data model on MongoDB via Prisma",
+      "Multi-tenant data model on MongoDB with Express.js REST APIs",
       "Stream ingestion of accounting feeds",
       "Automated validation checks for cashflow and ledger anomalies",
-      "Role-based dashboards with audit trails",
+      "Role-based React.js dashboards with audit trails",
     ],
     results:
       "Delivered multi-tenant RBAC ledger isolation and automated financial close validation checks replacing manual spreadsheet checks.",
@@ -248,13 +248,13 @@ export const EXPERIENCE = [
     location: "Jaipur",
     highlights: [
       "Built JWT-authenticated REST APIs (Node.js/Express/MongoDB) with granular RBAC for multi-tenant ledger isolation in FinSageAI360",
-      "Implemented automated financial anomaly-validation checks and interactive KPI dashboards using Next.js and Prisma",
+      "Implemented automated financial anomaly-validation checks and interactive React.js reconciliation dashboards",
     ],
   },
   {
     company: "Om Logistics Ltd.",
     role: "Software Developer Intern",
-    period: "Jun – Aug 2024",
+    period: "Jul – Aug 2024",
     location: "Delhi",
     highlights: [
       "Built semantic document search across enterprise logistics records using Python, LangChain, and FAISS vector embeddings",
@@ -293,18 +293,18 @@ export const EXPERIENCE = [
 export const STATS = [
   { value: "5", label: "AI Agents in MiningNiti" },
   { value: "4", label: "AI Providers (Free Tiers)" },
-  { value: "380", label: "CI-Gated Tests · MiningNiti" },
-  { value: "229", label: "Pytest Tests · NLPForge" },
+  { value: "91", label: "Core Pytest Tests · MiningNiti" },
+  { value: "94", label: "Pytest Tests · NLPForge" },
   { value: "91k+", label: "Stars · OmniRoute" },
   { value: "3", label: "Software Internships" },
 ] as const;
 
 export const TECH_STACK = {
-  Languages: ["JavaScript (ES6+)", "TypeScript", "Python", "C++"],
-  Frontend: ["React 19", "Next.js 16", "Redux", "Tailwind CSS v4", "Framer Motion", "Recharts", "Radix UI / shadcn"],
-  Backend: ["FastAPI 0.128", "Node.js", "Express.js", "SQLAlchemy 2.0", "Pydantic v2", "uv", "REST APIs", "GraphQL", "JWT", "Clerk Auth", "RBAC", "Microservices"],
+  Languages: ["Python", "SQL", "TypeScript", "JavaScript"],
+  Backend: ["FastAPI 0.128", "SQLAlchemy 2.0", "Pydantic v2", "uv", "REST APIs", "JWT", "Clerk Auth", "RBAC", "Node.js", "Express.js", "GraphQL", "Microservices"],
   "AI / ML": ["LangChain", "LangGraph", "Google ADK", "RAG Pipelines", "Hybrid Search (Vector + Full-Text)", "Reciprocal Rank Fusion", "Cross-Encoder Reranking", "FlashRank", "Ollama", "AI Agents", "Prompt Engineering", "Retrieval Evaluation (Hit Rate / MRR / nDCG)", "pgvector"],
   "LLM Providers": ["NVIDIA NIM (Nemotron 3.5 Super VL)", "Groq (gpt-oss-120b)", "Mistral (magistral-small)", "Google Gemini", "OpenAI", "Anthropic", "DeepSeek", "HuggingFace"],
-  Databases: ["PostgreSQL + pgvector", "Supabase", "MongoDB", "Redis Stack 7.2 (HNSW)", "Upstash Redis", "Prisma ORM"],
-  "Cloud / DevOps": ["Vercel", "HuggingFace Spaces", "Docker Compose", "GitHub Actions CI/CD", "Linux", "Git"],
+  Databases: ["PostgreSQL + pgvector", "Supabase", "Redis Stack 7.2 (HNSW)", "Upstash Redis", "MongoDB", "Prisma ORM"],
+  "Cloud / DevOps": ["Docker Compose", "GitHub Actions CI/CD", "Vercel", "HuggingFace Spaces", "Linux", "Git"],
+  Frontend: ["React 19", "Next.js 16", "Redux", "Tailwind CSS v4", "Framer Motion", "Recharts", "Radix UI / shadcn"],
 } as const;

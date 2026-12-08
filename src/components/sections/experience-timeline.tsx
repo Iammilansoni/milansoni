@@ -90,7 +90,7 @@ export function ExperienceTimeline() {
                 B.Tech, Computer Science &amp; Engineering
               </h3>
               <p className="mt-2 text-sm text-muted-foreground">
-                Global Institute of Technology, Jaipur · Oct 2022 – Apr 2026
+                Global Institute of Technology, Jaipur · Oct 2022 – May 2026
               </p>
               <div className="mt-6 flex gap-10">
                 <div>
@@ -100,9 +100,9 @@ export function ExperienceTimeline() {
                   </span>
                 </div>
                 <div>
-                  <span className="block font-display text-3xl text-foreground">2026</span>
+                  <span className="block font-display text-3xl text-foreground">May 2026</span>
                   <span className="mt-1 block font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                    Graduating
+                    Graduated · Immediate Joiner
                   </span>
                 </div>
               </div>
