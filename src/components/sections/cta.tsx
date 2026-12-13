@@ -17,7 +17,7 @@ export function CTASection() {
                   <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
                 </span>
                 <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
-                  Open to 2026 roles
+                  Immediate Joiner · Backend &amp; AI Roles
                 </span>
               </div>
 

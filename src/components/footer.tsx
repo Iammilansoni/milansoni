@@ -94,7 +94,7 @@ export function Footer() {
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-aurora-1 opacity-75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-aurora-1" />
                 </span>
-                Immediate Joiner · Open to 2026 roles
+                Immediate Joiner · Backend &amp; AI Roles
               </div>
             </div>
           </div>
