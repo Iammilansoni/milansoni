@@ -486,7 +486,7 @@ Here is what is actually measured. Retrieval runs against a labelled golden set 
 | Recall@5 | Share of all relevant chunks retrieved | 0.85 | **0.958** |
 | nDCG@5 | Rewards clustering relevant chunks high | 0.75 | **0.968** |
 
-Alongside that: 380 tests collected (321 unit tests and 18 deterministic retrieval eval checks running offline), 37 REST endpoints, five agents across four providers, $0/month infrastructure.
+Alongside that: 91 core pytest tests (39 unit, 48 PostgreSQL integration, 4 retrieval metric checks — plus corpus retrieval and optional RAG evals), 38 REST endpoints under `/api/v1`, five agents across four providers, $0/month infrastructure.
 
 A word on provenance, because it matters. The **Smart India Hackathon 2023 National Finale** win — from a field of 44,000+ teams, on a Ministry of Coal problem statement — was a *team* prototype, and it is not the system described above. That prototype was a single-pass LangChain RAG chatbot over FAISS. The architecture in this article is an independent, ground-up rebuild I started in June 2025 and have developed solo since; none of the 2023 code carried over. The hackathon gave me the problem. Everything here is what I did with it afterwards, with the time to build it production-shaped rather than demo-shaped.
 

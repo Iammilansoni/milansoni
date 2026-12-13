@@ -119,7 +119,7 @@ function HeroStack({
           )}
           <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
         </span>
-        AVAILABLE FOR 2026 ROLES · OPEN TO RELOCATION &amp; REMOTE
+        IMMEDIATE JOINER · OPEN TO RELOCATION &amp; REMOTE
       </div>
 
       {bright ? (

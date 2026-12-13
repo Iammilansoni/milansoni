@@ -94,7 +94,7 @@ export function Footer() {
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-aurora-1 opacity-75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-aurora-1" />
                 </span>
-                Available for 2026 roles
+                Immediate Joiner · Open to 2026 roles
               </div>
             </div>
           </div>
@@ -166,7 +166,7 @@ export function Footer() {
                   <span className="h-1.5 w-1.5 rounded-full bg-aurora-3" />
                   🎓 B.Tech CSE
                 </span>
-                <span className="text-muted-foreground text-xs pl-4 font-mono">CGPA 8.10 · 2026 Graduate</span>
+                <span className="text-muted-foreground text-xs pl-4 font-mono">CGPA 8.10 · May 2026 Graduate</span>
               </li>
             </ul>
           </div>
