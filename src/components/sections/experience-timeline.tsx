@@ -94,7 +94,7 @@ export function ExperienceTimeline() {
               </p>
               <div className="mt-6 flex gap-10">
                 <div>
-                  <span className="block font-display text-3xl text-foreground">8.10</span>
+                  <span className="block font-display text-3xl text-foreground">7.99</span>
                   <span className="mt-1 block font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
                     Cumulative GPA
                   </span>

@@ -166,7 +166,7 @@ export function Footer() {
                   <span className="h-1.5 w-1.5 rounded-full bg-aurora-3" />
                   🎓 B.Tech CSE
                 </span>
-                <span className="text-muted-foreground text-xs pl-4 font-mono">CGPA 8.10 · May 2026 Graduate</span>
+                <span className="text-muted-foreground text-xs pl-4 font-mono">CGPA 7.99 · May 2026 Graduate</span>
               </li>
             </ul>
           </div>

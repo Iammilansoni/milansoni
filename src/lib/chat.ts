@@ -22,7 +22,7 @@ PORTFOLIO: https://milansoni.vercel.app
 EDUCATION:
 - B.Tech in Computer Science Engineering
 - Global Institute of Technology, Jaipur
-- CGPA: 8.10 / 10
+- CGPA: 7.99 / 10
 - Graduated: May 2026 (Immediate Joiner)
 
 AWARDS & RECOGNITION:
@@ -153,7 +153,7 @@ type ChatPayload = {
 function fallbackChatAnswer(message: string): string {
   const q = message.toLowerCase();
   if (q.includes("open") || q.includes("work") || q.includes("role") || q.includes("relocat") || q.includes("hire")) {
-    return "Yes — I graduated with a B.Tech in CSE (8.10 CGPA) in May 2026 and I'm immediately available for full-time Entry-Level AI, Python Backend (FastAPI/PostgreSQL), Full Stack (TS + Python), or SDE-1 roles across Bengaluru, Hyderabad, Pune, Delhi NCR, Jaipur, or Remote. Reach me at milansoni96946@gmail.com.";
+    return "Yes — I graduated with a B.Tech in CSE (7.99 CGPA) in May 2026 and I'm immediately available for full-time Entry-Level AI, Python Backend (FastAPI/PostgreSQL), Full Stack (TS + Python), or SDE-1 roles across Bengaluru, Hyderabad, Pune, Delhi NCR, Jaipur, or Remote. Reach me at milansoni96946@gmail.com.";
   }
   if (q.includes("hackathon") || q.includes("sih") || q.includes("award") || q.includes("paper") || q.includes("research")) {
     return "My team won Smart India Hackathon (SIH) 2023 at the national level (Ministry of Coal, top 1% of 44,000+ teams). I'm also a co-author on the Scopus-indexed PiCET-2026 paper (IET Proceedings) on early LMS dropout prediction, which I implemented end-to-end in HATF Early Warning.";
