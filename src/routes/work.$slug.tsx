@@ -1,3 +1,4 @@
+import {ProjectMedia} from "@/components/project-media"
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, Github, ExternalLink, FileText } from "lucide-react";
 import { Reveal } from "@/components/reveal";
@@ -77,7 +78,7 @@ export const Route = createFileRoute("/work/$slug")({
   component: CaseStudy,
   notFoundComponent: () => (
     <div className="mx-auto max-w-3xl px-6 py-32 text-center">
-      <h1 className="font-display text-4xl">Project not found</h1>
+      <h1 className="font-display text-4xl">Project not found</h1><div style={{viewTransitionName:"art-"+p.slug}} className="case-art"><ProjectMedia project={p}/></div>
       <Link to="/work" className="mt-6 inline-block text-aurora hover:underline">
         ← Back to work
       </Link>
@@ -182,17 +183,6 @@ function CaseStudy() {
             </div>
           )}
 
-          {p.heroImage && (
-            <div className="mt-16 w-full rounded-3xl border border-hairline bg-foreground/[0.03] p-2 shadow-2xl backdrop-blur-sm overflow-hidden">
-              <img
-                src={p.heroImage}
-                alt={`${p.name} UI`}
-                loading="eager"
-                fetchPriority="high"
-                className="w-full rounded-2xl object-cover border border-hairline/50"
-              />
-            </div>
-          )}
         </Reveal>
 
         <div className="mt-24 grid lg:grid-cols-12 gap-16 lg:gap-24">
