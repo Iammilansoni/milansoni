@@ -1,15 +1,6 @@
-import { Reveal } from "@/components/reveal";
-import { SectionHeader } from "@/components/section-header";
-import { ArrowUpRight } from "lucide-react";
-import { EXPERIENCE } from "@/lib/site";
-
-/**
- * Experience and education in one section. Previously two separate sections
- * carrying a scroll-driven glowing line, pulsing timeline nodes, ambient
- * blobs, a 500px watermark icon and eight tilting glass cards — a lot of
- * apparatus around what is, in substance, a list of roles.
- */
-
+import {ArrowUpRight} from "lucide-react"
+import {EXPERIENCE, PROJECTS} from "@/lib/site"
+import {ProjectMedia} from "@/components/project-media"
 const CREDENTIALS: ReadonlyArray<{ title: string; detail: string; href?: string }> = [
   {
     title: "NASSCOM Certified Full Stack Developer",
@@ -25,124 +16,45 @@ const CREDENTIALS: ReadonlyArray<{ title: string; detail: string; href?: string 
   },
 ];
 
-export function ExperienceTimeline() {
-  return (
-    <section className="section-y relative">
-      <div className="relative z-10 mx-auto max-w-6xl px-6">
-        <SectionHeader
-          index={5}
-          kicker="Experience"
-          title={<>Shipping inside real teams.</>}
-          lead="Three industry internships, one open-source AI gateway, and a national hackathon I helped run — with the systems shipped at each."
-        />
 
-        {/* ── Roles ── */}
-        <div className="mt-16 border-t border-hairline">
-          {EXPERIENCE.map((e, i) => (
-            <Reveal key={e.company} delay={i * 0.05}>
-              <div className="grid gap-4 border-b border-hairline py-9 md:grid-cols-12 md:gap-10">
-                <div className="md:col-span-4">
-                  <p className="font-mono text-xs uppercase tracking-wider text-accent">
-                    {e.period}
-                  </p>
-                  <h3 className="mt-2.5 font-display text-title text-foreground">{e.company}</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">{e.role}</p>
-                  {"location" in e && (
-                    <p className="mt-0.5 font-mono text-xs text-muted-foreground">{e.location}</p>
-                  )}
-                  {"href" in e && (
-                    <a
-                      href={e.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="group mt-2.5 inline-flex items-center gap-1 font-mono text-xs text-muted-foreground transition-colors hover:text-accent"
-                    >
-                      {e.linkLabel}
-                      <ArrowUpRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </a>
-                  )}
-                </div>
-
-                <ul className="space-y-3 md:col-span-8">
-                  {e.highlights.map((h, idx) => (
-                    <li key={idx} className="flex gap-3.5">
-                      <span
-                        aria-hidden="true"
-                        className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent"
-                      />
-                      <span className="text-sm leading-relaxed text-muted-foreground">{h}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-
-        {/* ── Education & credentials ── */}
-        <Reveal>
-          <div className="mt-20 grid gap-10 md:grid-cols-12 md:gap-10">
-            <div className="md:col-span-5">
-              <p className="font-mono text-xs uppercase tracking-[0.22em] text-muted-foreground">
-                Foundation
-              </p>
-              <h3 className="mt-4 font-display text-headline text-foreground">
-                B.Tech, Computer Science &amp; Engineering
-              </h3>
-              <p className="mt-2 text-sm text-muted-foreground">
-                Global Institute of Technology, Jaipur · Oct 2022 – May 2026
-              </p>
-              <div className="mt-6 flex gap-10">
-                <div>
-                  <span className="block font-display text-3xl text-foreground">7.99</span>
-                  <span className="mt-1 block font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                    Cumulative GPA
-                  </span>
-                </div>
-                <div>
-                  <span className="block font-display text-3xl text-foreground">May 2026</span>
-                  <span className="mt-1 block font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                    Graduated · Immediate Joiner
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <ul className="border-t border-hairline md:col-span-7">
-              {CREDENTIALS.map((c) => {
-                const body = (
-                  <>
-                    <span className="text-sm font-medium text-foreground transition-colors group-hover:text-accent">
-                      {c.title}
-                    </span>
-                    <span className="mt-1 block font-mono text-xs text-muted-foreground">
-                      {c.detail}
-                    </span>
-                  </>
-                );
-
-                return (
-                  <li key={c.title} className="border-b border-hairline py-4">
-                    {c.href ? (
-                      <a
-                        href={c.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="group -mx-3 flex items-start justify-between gap-4 rounded-md px-3 py-1 transition-colors hover:bg-accent/[0.05]"
-                      >
-                        <span>{body}</span>
-                        <ArrowUpRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground transition-colors group-hover:text-accent" />
-                      </a>
-                    ) : (
-                      <div className="group">{body}</div>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
+const roles=[
+ "I combined vector search with a second ranking pass so developers could find API templates by intent.",
+ "I built access controls to keep each client’s ledger separate and flag anomalies before financial close.",
+ "I built semantic search and lookup APIs for logistics records, using Python, FAISS and Node.js.",
+ "Seven of my pull requests were merged into this open-source AI gateway. They cover routing, telemetry, provider integrations, documentation and accessibility.",
+ "I managed sponsor relationships and logistics for two editions of the student hackathon."
+]
+const source="https://github.com/cheaper-inference/OmniRoute/pull/"
+export function ExperienceTimeline({standalone=false}:{standalone?:boolean}){
+ const Title=standalone?"h1":"h2"
+ const research=PROJECTS[1].research!
+ return <section className="paper chapter" id="experience">
+ <div className="row"><Title className="headline">Experience</Title><a className="line-link" href="/Milan_Soni_Resume.pdf" download>Download résumé ↓</a></div>
+ {[3,0,1,2,4].map(i=>{
+ const job=EXPERIENCE[i]
+ return <article className="job" key={job.company}>
+ <div className="micro">{job.period}<br/>{job.location}</div>
+ <div><h3>{job.company}</h3><p>{job.role}</p></div>
+ <div><p>{roles[i]}</p>
+ {i===3&&<a className="line-link" href={source+"13969"} target="_blank" rel="noreferrer">Telemetry contribution <ArrowUpRight size={15}/></a>}
+ {i===1&&<a className="line-link" href="/work/finsageai360">FinSageAI360 <ArrowUpRight size={15}/></a>}
+ {"href" in job&&<a className="line-link" href={job.href}>{job.linkLabel} <ArrowUpRight size={15}/></a>}
+ <details><summary>Contribution details</summary>
+ <ul>{job.highlights.map(v=><li key={v}>{v}</li>)}</ul>
+ {i===3&&<div className="pr-links">{[13969,9397,9353,6366,6245,6209,6105,6172,6225].map(id=><a href={source+id} key={id}>#{id}</a>)}</div>}
+ </details></div></article>
+ })}
+ <div className="credentials">
+ <div><p className="micro">National winner · 2023</p><h3>Smart India Hackathon</h3>
+ <p>Our team won the national final with a prototype for the Ministry of Coal. I began an independent rebuild in 2025.</p>
+ <a className="line-link" href="https://www.sih.gov.in/sih2023-grand-finale-result">Official results ↗</a></div>
+ <div className="research"><p className="micro">Research · PiCET 2026</p><h3>Early dropout prediction</h3>
+ <p>I co-authored and presented a paper on temporal attention in learning management systems. Accepted for the IET Conference Proceedings.</p>
+ <div className="pr-links"><a className="line-link" href={research.paperUrl}>Paper ↗</a><a className="line-link" href={research.certificateUrl}>Certificate ↗</a></div>
+ <aside aria-hidden><ProjectMedia project={PROJECTS[1]}/></aside></div>
+ <div><p className="micro">Education · 2022–26</p><h3>B.Tech, Computer Science &amp; Engineering</h3>
+ <p>Global Institute of Technology, Jaipur<br/>CGPA 7.99 · Graduated May 2026</p>
+ <details><summary>Other distinctions</summary>{CREDENTIALS.map(c=><p key={c.title}>{c.title} · {c.detail}</p>)}</details></div>
+ </div>
+ </section>
 }

@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { useState, useEffect } from "react";
-import { SectionHeader } from "@/components/section-header";
-import { ArticleCard } from "@/components/blog/article-card";
+
+
 import type { Article } from "@/lib/blog";
 
 /* ─── Static recent articles (guaranteed to render) ─── */
@@ -18,7 +18,7 @@ const STATIC_RECENT: Article[] = [
     categories: ["AI", "GenAI", "Software Engineering"],
     tags: ["LangChain", "FastAPI", "Next.js", "RAG"],
     source: "local",
-    coverImage: "/miningniti-dashboard.png",
+    coverImage: "/miningniti-dashboard.webp",
     relatedProjectSlug: "miningniti",
   },
   {
@@ -137,34 +137,12 @@ export function RecentArticles() {
     return () => controller.abort();
   }, []);
 
-  return (
-    <section id="articles" className="section-y relative">
-      <div className="mx-auto max-w-6xl px-6">
-        <SectionHeader
-          index={7}
-          kicker="Writing"
-          title={<>Notes from building the systems.</>}
-          lead="Architecture decisions, trade-offs, and the numbers behind them — written up while they were still fresh."
-        />
-
-        <div className="mb-16 mt-8">
-          <Link
-            to="/blog"
-            className="group inline-flex items-center gap-2 text-sm font-medium text-foreground transition-colors hover:text-accent"
-          >
-            All articles
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-          </Link>
-        </div>
-
-        {/* Featured article spans the full row; the next two sit beside each
-            other beneath it. */}
-        <div className="grid gap-6 md:grid-cols-2">
-          {posts.slice(0, 3).map((p, i) => (
-            <ArticleCard key={p.slug} article={p} index={i} />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
+  return <section id="articles" className="chapter paper">
+  <div className="row"><h2 className="headline">Field <em>notes</em></h2>
+  <Link to="/blog" className="line-link">All writing <ArrowRight size={18}/></Link></div>
+  {posts.map(p=><a className="note-link" href={p.mediumUrl||"/blog/"+p.slug} key={p.slug}>
+  <span className="micro">{p.source==="medium"?"Medium":"Engineering"}</span>
+  <span>{p.slug==="building-multi-agent-ai"?"Inside MiningNiti’s multi-agent architecture":p.title}</span>
+  <ArrowRight/></a>)}
+  </section>
 }

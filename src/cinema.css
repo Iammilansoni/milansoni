@@ -167,3 +167,59 @@ button{cursor:pointer}
  .stages .micro{font-size:13px}.diagram{height:clamp(95px,17svh,185px)}.lab-copy h3{font-size:30px;margin:12px 0}
  .lab-copy h3+p{font-size:15px}.lab-copy{min-height:214px}.lab-tools{padding-top:3px}
 }
+.job,.note-link{display:grid;grid-template-columns:18% 33% 43%;gap:3%;border-top:1px solid var(--hairline);padding-block:clamp(28px,3vw,70px);font-size:clamp(15px,1.16vw,24px);line-height:1.6;letter-spacing:-.018em}
+.job h3,.credentials h3{font:500 clamp(24px,2vw,48px)/1.16 var(--font-sans);letter-spacing:-.05em;margin-bottom:.35em}
+.job .micro,.job h3+p,.credentials p,.note-link .micro{color:var(--muted-foreground)}
+.job .micro{line-height:2}
+.job details,.credentials details,.bio details{margin-top:16px;font-size:.92em}
+.job summary,.credentials summary,.bio summary{cursor:pointer;list-style:none;width:fit-content}
+summary::after{content:" ＋"}details[open]>summary::after{content:" −"}
+details[open]>*:not(summary){animation:arrive .34s var(--ease-out-quint)}
+details li{margin-top:12px}.job li{list-style:disc;margin-left:1em;color:var(--muted-foreground)}
+.pr-links{display:flex;flex-wrap:wrap;gap:7px 16px;margin-top:12px}
+.pr-links a:hover,summary:hover{color:var(--accent)}
+.credentials{border-top:1px solid var(--hairline);padding-top:6vw;display:grid;grid-template-columns:repeat(3,1fr);gap:6vw;font-size:clamp(15px,1.1vw,23px);line-height:1.6;letter-spacing:-.02em}
+.credentials h3{margin-top:24px}.credentials .line-link{margin-top:12px}
+.research{position:relative}.research aside{display:none}
+@media(hover:hover) and (min-width:961px){
+.research:has(a:is(:hover,:focus-visible)) aside{display:block;position:absolute;width:80%;bottom:62px;pointer-events:none;animation:arrive .28s ease}}
+.bio{display:grid;grid-template-columns:43% 48%;align-items:center;justify-content:space-between}
+.bio figure{overflow:hidden;background:#050505}.bio img{width:100%;filter:grayscale(.92);aspect-ratio:4/5;object-fit:cover}
+.bio-copy h2{font:500 clamp(40px,4.6vw,108px)/1.03 var(--font-sans);letter-spacing:-.062em;margin-block:.5em}
+.bio-copy em{font:italic 1.16em/1 var(--font-display);letter-spacing:-.03em}
+.bio-copy p+p,.bio-copy .line-link{margin-top:1em}.bio-copy{font-size:clamp(16px,1.16vw,23px)}
+.bio details{border-top:1px solid var(--hairline);padding-top:1em;margin-top:2em}
+.bio dt{margin-top:1em}.bio dd{color:var(--muted-foreground)}
+.note-link{grid-template-columns:16% 74% 4%;align-items:center;font-size:clamp(24px,2.2vw,48px);letter-spacing:-.045em;line-height:1.22}
+.note-link:hover{color:var(--accent)}
+.ending{position:sticky;bottom:0;background:var(--ink);color:var(--paper);--accent:var(--signal);padding:5vw var(--edge) 38px;font-size:clamp(14px,1.14vw,23px);letter-spacing:-.02em}
+.ending .signal{color:var(--paper)}
+.close-line,.address,.foot-meta nav,.foot-meta span{display:flex;align-items:center;gap:1.6em}
+.close-line{margin:5vw 0 3vw;justify-content:space-between}
+.close-line h2{font:450 min(6.7vw,14vh)/.99 var(--font-sans);letter-spacing:-.067em;max-width:13em}
+.contact-go{display:grid;place-items:center;flex:none;border-radius:50%;background:var(--paper);color:var(--ink);width:9vw;height:9vw;transition:transform .32s,background .32s}
+.contact-go svg{width:50%;height:50%;stroke-width:1.4}
+.contact-go:hover{transform:rotate(10deg);background:var(--signal)}
+.address{font-size:clamp(19px,2vw,46px);letter-spacing:-.04em;gap:8px}
+.address button{padding:10px}
+.signature{position:relative;margin:4vw 0 2vw}
+.signature svg{width:100%;display:block;fill:transparent;stroke:#72767b;stroke-width:1.3px;font:600 203px Inter,sans-serif;letter-spacing:-.058em;overflow:visible}
+.signature svg+svg{position:absolute;inset:0;fill:var(--paper);stroke:none;mask-image:radial-gradient(circle 17vw at var(--mx,-50%) var(--my,0),black,transparent);opacity:0;transition:opacity .45s}
+.signature tspan{transition:transform .38s var(--ease-out-quint)}
+.signature:hover svg+svg{opacity:1}
+.foot-meta{padding-right:45px;color:#acb2bb;font-size:.9em}.foot-meta span{gap:13px}
+.foot-meta svg{width:30px;color:var(--signal)}
+.foot-meta a:hover{color:var(--signal)}
+@media(max-height:660px),(prefers-reduced-motion:reduce){.ending{position:relative}}
+@media(max-width:960px){.foot-meta nav{flex-wrap:wrap;gap:18px}.credentials{grid-template-columns:1fr;gap:42px}}
+@media(max-width:760px){
+ .bio,.job,.note-link{display:block}
+ .job h3,.job h3+p,.note-link .micro{margin-block:14px;display:block}
+ .note-link svg{margin-top:16px}
+ .bio figure{margin-bottom:32px}.bio img{aspect-ratio:1}
+ .ending{padding-block:56px 36px}.ending .row{gap:16px}
+ .close-line{margin:48px 0 30px;gap:14px}
+ .close-line h2{font-size:10vw;max-width:8em}.contact-go{width:15vw;height:15vw}
+ .signature{margin:44px 0 28px}.signature svg{fill:#383c40;stroke-width:2px}
+ .foot-meta nav{gap:14px;line-height:1.6}
+}

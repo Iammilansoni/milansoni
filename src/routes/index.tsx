@@ -52,7 +52,7 @@ function Index(){
   <FeaturedProjects/>
   <SystemsLab/>
   <ExperienceTimeline/>
-  <PortraitStage src="/milan-profile.jpg" alt="Milan Soni" width={1024} height={1006}/>
+  <PortraitStage/>
   <RecentArticles/>
  </div>
 }

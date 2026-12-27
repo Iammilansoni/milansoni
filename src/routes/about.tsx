@@ -67,7 +67,7 @@ function About() {
                 About
               </p>
               <h1 className="mt-4 font-display text-5xl leading-none tracking-tight md:text-7xl">
-                I build software the way <span className="text-aurora">good companies do.</span>
+                I’m Milan, a software engineer from <em>Rajasthan.</em>
               </h1>
             </Reveal>
           </div>
