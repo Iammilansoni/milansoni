@@ -8,7 +8,7 @@ import {
   useLocation,
 } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { MotionConfig } from "framer-motion";
 
 import appCss from "../styles.css?url";
 import { Toaster } from "sonner";
@@ -37,7 +37,7 @@ function NotFoundComponent() {
         </p>
         <h1 className="mt-3 font-display text-6xl text-aurora">Page not found</h1>
         <p className="mt-4 text-sm text-muted-foreground">
-          The page drifted off into the aurora. Let's get you back.
+          This link may have moved. Let's get you back.
         </p>
         <a
           href="/"
@@ -94,7 +94,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: SITE.title },
       { name: "description", content: SITE.description },
       { name: "author", content: SITE.name },
-      { name: "theme-color", content: "#f9f9fb" },
+      { name: "theme-color", content: "#08090b" },
       { property: "og:site_name", content: SITE.name },
       { property: "og:type", content: "website" },
       {
@@ -123,14 +123,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       // its own, plus this one pointing at the homepage. Google resolves that
       // ambiguity by ignoring the signal, which suppresses the subpages.
       // Each route declares its own canonical instead.
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap",
-      },
-      { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
-      { rel: "icon", href: "/ms-favicon.png", type: "image/png", sizes: "any" },
+      { rel: "preload", href:"/fonts/inter.woff2", as:"font", type:"font/woff2",crossOrigin:"anonymous"},
+      { rel: "icon", href:"/mark.svg", type:"image/svg+xml" },
       { rel: "apple-touch-icon", href: "/ms-favicon.png" },
       { rel: "manifest", href: "/site.webmanifest" },
       // Feed auto-discovery: readers, aggregators and Google Alerts pick this
@@ -237,35 +231,25 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const location = useLocation();
   const [cmdOpen, setCmdOpen] = useState(false);
-  const reduce = useReducedMotion();
+  
 
   // Content paints immediately. The previous build gated first paint behind a
   // simulated progress bar, holding the whole page at opacity:0 for ~1.2s.
   return (
     <QueryClientProvider client={queryClient}>
-      <ThemeProvider>
+      <ThemeProvider><MotionConfig reducedMotion="user">
         <div className="fixed inset-0 z-50 pointer-events-none noise" aria-hidden="true" />
         <CustomCursor />
         <ScrollProgress />
         <Nav onOpenCommand={() => setCmdOpen(true)} />
         <CommandPalette open={cmdOpen} onOpenChange={setCmdOpen} />
-        <main id="main-content" className="pt-24">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={location.pathname}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: reduce ? 0 : 0.25 }}
-            >
-              <Outlet />
-            </motion.div>
-          </AnimatePresence>
+        <main id="main-content" className={location.pathname === "/" ? undefined : "pt-24"}>
+          <Outlet/>
         </main>
         <Footer />
         {!location.pathname.startsWith("/blog/") && <AiChat />}
         <ThemedToaster />
-      </ThemeProvider>
+      </MotionConfig></ThemeProvider>
     </QueryClientProvider>
   );
 }

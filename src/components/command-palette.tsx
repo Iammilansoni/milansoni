@@ -39,7 +39,7 @@ export function CommandPalette({
   };
 
   const copyEmail = () => {
-    navigator.clipboard.writeText(SITE.socials.email);
+    navigator.clipboard.writeText(SITE.email);
     setCopied(true);
     setTimeout(() => {
       setCopied(false);

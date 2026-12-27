@@ -16,9 +16,10 @@ export const SITE = {
 
 export const NAV = [
   { to: "/", label: "Home" },
+  { to: "/work", label: "Work" },
+  { to: "/experience", label: "Experience" },
   { to: "/about", label: "About" },
-  { to: "/work", label: "Projects" },
-  { to: "/blog", label: "Blog" },
+  { to: "/blog", label: "Writing" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
@@ -122,7 +123,7 @@ export const PROJECTS: Project[] = [
     demoUrl: "https://miningniti.vercel.app/",
     demoNote:
       "The backend runs on a free HuggingFace Space that sleeps when idle — a cold first request can take up to a minute.",
-    heroImage: "/miningniti-dashboard.png",
+    heroImage: "/miningniti-dashboard.webp",
   },
   {
     slug: "hatf-lms-early-warning",
@@ -238,7 +239,7 @@ export const PROJECTS: Project[] = [
     githubUrl: "https://github.com/Iammilansoni/NLPForge",
     demoNote:
       "Full stack runs locally via docker compose up (Ollama + PostgreSQL/pgvector, zero API keys required); architecture, CI gates, and 13 product screenshots are documented in the repository.",
-    heroImage: "/nlpforge-ui.png",
+    heroImage: "/nlpforge-ui.webp",
   },
   {
     slug: "finsageai360",
