@@ -253,7 +253,10 @@ export function SystemsLab() {
   // Navigation and scrolling share one coordinate. Short screens and
   // reduced motion use the same seven buttons without the sticky runway.
   function range() {
-    const el = run.current!;
+    // Route transitions can restore scroll after React has detached the ref
+    // but before the passive effect removes the window listener.
+    const el = run.current;
+    if (!el?.isConnected) return { start: 0, length: 0 };
     const panel = el.firstElementChild as HTMLElement;
     return {
       start: el.getBoundingClientRect().top + scrollY - 68,
@@ -264,7 +267,8 @@ export function SystemsLab() {
     };
   }
   useEffect(() => {
-    const el = run.current!;
+    const el = run.current;
+    if (!el) return;
     const panel = el.firstElementChild!;
     const sync = () => {
       const { start, length } = range();
