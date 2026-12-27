@@ -1,17 +1,6 @@
-import { useState, useEffect, useRef, useCallback } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Pause, Play } from "lucide-react";
-import { Reveal } from "@/components/reveal";
-import { SectionHeader } from "@/components/section-header";
-
-/**
- * An interactive walk through the pipeline these systems actually run, stage
- * by stage. A tag cloud says "I know LangChain"; this says how the pieces fit
- * and what each one is measured on.
- *
- * Every figure here is traceable to a shipped repository — see the linked case
- * studies.
- */
+import {useState,useRef,useEffect} from "react"
+import { ArrowLeft, ArrowRight, RotateCcw, ArrowDown } from "lucide-react";
+import {Dialog, DialogTrigger, DialogContent, DialogTitle, DialogDescription} from "@/components/ui/dialog"
 
 type Stage = {
   id: string;
@@ -151,343 +140,111 @@ const STAGES: Stage[] = [
   },
 ];
 
-const byId = (id: string) => STAGES.find((s) => s.id === id)!;
+const walkthrough=[
+ ["Which rule covers methane limits?","The pipeline checks the question before it spends time on retrieval.",["Subject","methane"],["Intent","find a rule"]],
+ ["Find the right passages","Vector search finds related language. Full-text search catches precise clause numbers.",["Semantic","768 dimensions"],["Lexical","30 CFR 75.323"]],
+ ["Read the shortlist again","A cross-encoder reads the question alongside each candidate. Only the five most relevant passages move forward.",["Candidates","20 passages"],["Context","5 passages"]],
+ ["Choose a path","At upload, a classifier identifies the document type. A safety regulation takes a different path from an equipment manual.",["Classification","Safety"],["Route","Hazard review"]],
+ ["Run independent checks","The safety, entity and summary agents work in parallel. A separate auditor compares clauses on request.",["Parallel","3 analyses"],["On demand","Compliance"]],
+ ["Keep the source in view","The answer must point back to a document and page. If the passage lacks the requested evidence, the system says so.",["Evidence","30 CFR 75.323"],["Output","Cited passage"]],
+ ["Test retrieval separately","A regression on the labelled set blocks the build. Generation quality gets its own evaluation.",["Recall@5","0.958 / floor 0.85"],["CI retrieval","Pass · 12 queries"]]
+] as const
 
-/** Long enough to actually read a panel, not so long the tour looks stalled. */
-const AUTO_ADVANCE_MS = 5200;
-
-export function SystemsLab() {
-  // Starts at stage 01 so the tour walks the pipeline in the order it runs.
-  const [activeId, setActiveId] = useState(STAGES[0].id);
-  const [touring, setTouring] = useState(true);
-  const [hovering, setHovering] = useState(false);
-  const [onScreen, setOnScreen] = useState(false);
-  const sectionRef = useRef<HTMLElement>(null);
-  const lastPointer = useRef({ x: -1, y: -1 });
-  const active = byId(activeId);
-  const activeIndex = STAGES.findIndex((s) => s.id === activeId);
-  const reduce = useReducedMotion();
-
-  /**
-   * Picking a stage ends the tour for good.
-   *
-   * This is the whole reason the pattern is tolerable: the moment a visitor
-   * takes control, nothing may pull the panel out from under them while they
-   * are still reading it.
-   */
-  const select = useCallback((id: string) => {
-    setActiveId(id);
-    setTouring(false);
-  }, []);
-
-  // Only tour while the section is actually on screen.
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting), {
-      threshold: 0.35,
-    });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  // Hover can never stay latched once the section leaves the viewport.
-  useEffect(() => {
-    if (!onScreen) setHovering(false);
-  }, [onScreen]);
-
-  /**
-   * Pause only for a pointer that actually moved.
-   *
-   * Scrolling the section under a stationary cursor fires `mouseover` with no
-   * matching `mouseout`, which latched `hovering` on and left the tour frozen
-   * for good — the exact case of someone scrolling down with their cursor
-   * resting over the diagram. Chrome also emits a synthetic `mousemove` after
-   * a scroll, so the guard compares coordinates rather than trusting the event.
-   */
-  const onPointerActivity = useCallback((e: React.MouseEvent) => {
-    if (e.clientX === lastPointer.current.x && e.clientY === lastPointer.current.y) return;
-    lastPointer.current = { x: e.clientX, y: e.clientY };
-    setHovering(true);
-  }, []);
-
-  const running = touring && !hovering && onScreen && !reduce;
-
-  useEffect(() => {
-    if (!running) return;
-    const id = window.setInterval(() => {
-      // A backgrounded tab would otherwise burn through every stage unseen.
-      if (document.hidden) return;
-      setActiveId((cur) => {
-        const i = STAGES.findIndex((s) => s.id === cur);
-        return STAGES[(i + 1) % STAGES.length].id;
-      });
-    }, AUTO_ADVANCE_MS);
-    return () => window.clearInterval(id);
-  }, [running]);
-
-  return (
-    <section ref={sectionRef} className="section-y relative">
-      <div className="mx-auto max-w-6xl px-6">
-        <SectionHeader
-          index={3}
-          kicker="AI Systems Lab"
-          title={<>How I actually build these systems.</>}
-          lead="Not a list of tools — the pipeline itself. It walks itself stage by stage; select any node to take over and see what runs there, why it was built that way, and what it is measured on."
-        />
-
-        <div
-          onMouseMove={onPointerActivity}
-          onMouseLeave={() => setHovering(false)}
-          className="mt-16 grid gap-8 lg:grid-cols-12 lg:gap-12"
-        >
-          {/* ── Diagram ── */}
-          <Reveal className="lg:col-span-5">
-            <div className="rounded-xl border border-hairline bg-card/40 p-5 sm:p-7">
-              <Terminal>User query</Terminal>
-              <Drop />
-              <Node id="understanding" activeId={activeId} onSelect={select} />
-              <Fork />
-
-              {/* Two parallel branches */}
-              <div className="grid grid-cols-2 gap-3">
-                <div className="space-y-3">
-                  <Node id="retrieval" activeId={activeId} onSelect={select} />
-                  <Drop short />
-                  <Node id="reranking" activeId={activeId} onSelect={select} />
-                </div>
-                <div className="space-y-3">
-                  <Node id="router" activeId={activeId} onSelect={select} />
-                  <Drop short />
-                  <Node id="agents" activeId={activeId} onSelect={select} />
-                </div>
-              </div>
-
-              <Merge />
-              <Node id="reasoning" activeId={activeId} onSelect={select} />
-              <Drop />
-              <Node id="evaluation" activeId={activeId} onSelect={select} />
-              <Drop />
-              <Terminal>Final response</Terminal>
-            </div>
-          </Reveal>
-
-          {/* ── Detail panel ── */}
-          <div className="lg:col-span-7">
-            {/* ── Tour control ──
-                A visible pause/resume control is what makes an auto-advancing
-                panel acceptable rather than hostile: the reader can always
-                stop it, and it reports where it is in the pipeline. */}
-            <div className="mb-3 flex items-center justify-between gap-4">
-              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-                {running ? "Auto-touring" : touring ? "Paused" : "Manual"}
-                <span className="mx-2 text-muted-foreground/40">·</span>
-                Stage {String(activeIndex + 1).padStart(2, "0")} /{" "}
-                {String(STAGES.length).padStart(2, "0")}
-              </span>
-              <button
-                type="button"
-                onClick={() => setTouring((t) => !t)}
-                aria-pressed={touring}
-                className="inline-flex items-center gap-1.5 rounded-full border border-hairline px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:border-accent/40 hover:text-accent"
-              >
-                {touring ? (
-                  <>
-                    <Pause className="h-2.5 w-2.5" /> Pause tour
-                  </>
-                ) : (
-                  <>
-                    <Play className="h-2.5 w-2.5" /> Auto-tour
-                  </>
-                )}
-              </button>
-            </div>
-
-            {/* Progress hairline — shows the tour is on a timer rather than
-                jumping at random. Restarts whenever the stage or run state
-                changes, via the key. */}
-            <div className="mb-3 h-px w-full overflow-hidden bg-hairline">
-              <motion.div
-                key={`${activeId}-${running}`}
-                className="h-px origin-left bg-accent"
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: running ? 1 : 0 }}
-                transition={{ duration: running ? AUTO_ADVANCE_MS / 1000 : 0, ease: "linear" }}
-              />
-            </div>
-
-            <div
-              id="systems-lab-panel"
-              /* Silent while the tour drives it — a live region firing every
-                 5s would talk over a screen-reader user continuously. It
-                 becomes polite once they take control and their own choices
-                 are worth announcing. */
-              aria-live={touring ? "off" : "polite"}
-              className="rounded-xl border border-hairline bg-card p-6 shadow-[var(--shadow-elevated)] sm:p-8"
-            >
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={active.id}
-                  initial={reduce ? undefined : { opacity: 0, y: 8 }}
-                  animate={reduce ? undefined : { opacity: 1, y: 0 }}
-                  exit={reduce ? undefined : { opacity: 0, y: -8 }}
-                  transition={{ duration: 0.25 }}
-                >
-                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
-                    Stage {active.kicker} · {active.label}
-                  </p>
-                  <h3 className="mt-3 font-display text-headline text-foreground">
-                    {active.title}
-                  </h3>
-                  <p className="mt-4 leading-relaxed text-muted-foreground">{active.blurb}</p>
-
-                  <ul className="mt-6 space-y-3">
-                    {active.points.map((pt) => (
-                      <li key={pt} className="flex gap-3.5">
-                        <span
-                          aria-hidden="true"
-                          className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent"
-                        />
-                        <span className="text-sm leading-relaxed text-muted-foreground">{pt}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  {active.metrics && (
-                    <dl className="mt-7 grid grid-cols-3 gap-4 border-t border-hairline pt-6">
-                      {active.metrics.map((m) => (
-                        <div key={m.label}>
-                          <dt className="sr-only">{m.label}</dt>
-                          <dd>
-                            <span className="block font-display text-2xl text-foreground">
-                              {m.value}
-                            </span>
-                            <span className="mt-1 block font-mono text-[10px] uppercase leading-tight tracking-wider text-muted-foreground">
-                              {m.label}
-                            </span>
-                          </dd>
-                        </div>
-                      ))}
-                    </dl>
-                  )}
-
-                  {active.note && (
-                    <p className="mt-7 border-l-2 border-accent/40 pl-4 text-sm leading-relaxed text-muted-foreground">
-                      {active.note}
-                    </p>
-                  )}
-
-                  <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-hairline pt-6">
-                    <div className="flex flex-wrap gap-1.5">
-                      {active.tech.map((t) => (
-                        <span
-                          key={t}
-                          className="rounded border border-hairline px-2 py-1 font-mono text-[10px] text-muted-foreground"
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                    <a
-                      href={active.source.href}
-                      className="group ml-auto inline-flex items-center gap-1 text-sm font-medium text-foreground transition-colors hover:text-accent"
-                    >
-                      {active.source.label}
-                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </a>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+function Diagram({step}:{step:number}){
+ const ranked=step===2
+ return <svg className="diagram" aria-hidden viewBox="0 0 480 220" fill="none">
+ <g stroke="currentColor" opacity=".3">
+ <path d="M30 110H450M240 10V210" strokeDasharray="2 6"/>
+ {[50,100,146].map(r=><ellipse key={r} cx="240" cy="110" rx={r*1.25} ry={r*.61}/>)}
+ </g>
+ {Array.from({length:50},(_,i)=>{
+ const a=i*2.4,r=48+Math.sqrt(i)*17
+ const near=step===1&&i%3===0
+ return <circle key={i} cx={240+Math.cos(a)*r*1.26} cy={110+Math.sin(a)*r*.62} r={near?2.7:1.3} fill={near?"var(--accent)":"currentColor"} opacity={near?1:.48} style={{transform:near?"scale(.67)":"none"}}/>
+ })}
+ {Array.from({length:7},(_,i)=>{
+ const shift=i-3,order=ranked?[3,0,4,1,6,2,5][i]:i
+ const spread=step>=3
+ const x=spread?240+shift*58:240
+ const y=spread?110+Math.sin(i*Math.PI/3)*17:110+(order-3)*19
+ const active=step===4?i>=2&&i<=4:step===i
+ return <g key={i} style={{transform:`translate(${x}px,${y}px) scale(${spread?.38:1})`}}>
+ <path d="M-75 0 0-26 75 0v7L0 33-75 7Z" fill="var(--background)" stroke={active?"var(--accent)":"#82898c"}/>
+ <path d="M-75 0 0-26 75 0 0 26Z" fill={active?"var(--accent)":"var(--secondary)"} stroke={active?"var(--accent)":"#a6a9ac"}/>
+ <path d="M-25 0 0-9 25 0 0 9Z" stroke={active?"var(--background)":"currentColor"}/>
+ </g>
+ })}
+ {step===6&&<path d="m392 61 13 13 28-31" stroke="var(--accent)" strokeWidth="3"/>}
+ </svg>
 }
 
-/* ─── Diagram primitives ─────────────────────────────────────────────────── */
-
-function Node({
-  id,
-  activeId,
-  onSelect,
-}: {
-  id: string;
-  activeId: string;
-  onSelect: (id: string) => void;
-}) {
-  const stage = byId(id);
-  const isActive = id === activeId;
-
-  return (
-    <button
-      type="button"
-      onClick={() => onSelect(id)}
-      aria-controls="systems-lab-panel"
-      aria-current={isActive ? "true" : undefined}
-      className={`w-full rounded-lg border px-3 py-2.5 text-left transition-colors ${
-        isActive
-          ? "border-accent bg-accent/[0.09]"
-          : "border-hairline bg-background hover:border-accent/40 hover:bg-secondary"
-      }`}
-    >
-      <span
-        className={`block font-mono text-[9px] tracking-widest ${
-          isActive ? "text-accent" : "text-muted-foreground"
-        }`}
-      >
-        {stage.kicker}
-      </span>
-      <span
-        className={`mt-0.5 block text-xs font-medium leading-snug sm:text-sm ${
-          isActive ? "text-accent" : "text-foreground"
-        }`}
-      >
-        {stage.label}
-      </span>
-    </button>
-  );
-}
-
-function Terminal({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="rounded-full border border-dashed border-hairline px-3 py-2 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-      {children}
-    </div>
-  );
-}
-
-/** Vertical connector between two stacked nodes. */
-function Drop({ short = false }: { short?: boolean }) {
-  return (
-    <div
-      aria-hidden="true"
-      className={`mx-auto w-px bg-hairline ${short ? "h-3" : "h-5"} ${short ? "" : "my-1"}`}
-    />
-  );
-}
-
-/** Splits the single rail into the two parallel branches. */
-function Fork() {
-  return (
-    <div aria-hidden="true" className="relative h-9">
-      <span className="absolute left-1/2 top-0 h-4 w-px -translate-x-1/2 bg-hairline" />
-      <span className="absolute left-1/4 right-1/4 top-4 h-px bg-hairline" />
-      <span className="absolute left-1/4 top-4 h-5 w-px bg-hairline" />
-      <span className="absolute right-1/4 top-4 h-5 w-px bg-hairline" />
-    </div>
-  );
-}
-
-/** Rejoins the two branches into the single rail. */
-function Merge() {
-  return (
-    <div aria-hidden="true" className="relative h-9">
-      <span className="absolute left-1/4 top-0 h-5 w-px bg-hairline" />
-      <span className="absolute right-1/4 top-0 h-5 w-px bg-hairline" />
-      <span className="absolute left-1/4 right-1/4 top-5 h-px bg-hairline" />
-      <span className="absolute left-1/2 top-5 h-4 w-px -translate-x-1/2 bg-hairline" />
-    </div>
-  );
+export function SystemsLab(){
+ const run=useRef<HTMLDivElement>(null)
+ const [step,select]=useState(0)
+ const s=STAGES[step], [heading,description,input,output]=walkthrough[step]
+ // Navigation and scrolling share one coordinate. Short screens and
+ // reduced motion use the same seven buttons without the sticky runway.
+ function range(){
+  const el=run.current!
+  const panel=el.firstElementChild as HTMLElement
+  return {start:el.getBoundingClientRect().top+scrollY-68,length:el.offsetHeight-panel.offsetHeight}
+ }
+ useEffect(()=>{
+  const el=run.current!
+  const panel=el.firstElementChild!
+  const sync=()=>{
+   const {start,length}=range()
+   if(length>0)select(Math.min(6,Math.max(0,Math.round(6*(window.scrollY-start)/length))))
+  }
+  const measure=()=>{
+   el.toggleAttribute("data-short",panel.clientHeight>window.innerHeight-68)
+   sync()
+  }
+  const ro=new ResizeObserver(measure)
+  ro.observe(panel)
+  measure()
+  window.addEventListener("resize",measure)
+  window.addEventListener("scroll",sync,{passive:true})
+  return ()=>{ro.disconnect();window.removeEventListener("resize",measure);window.removeEventListener("scroll",sync)}
+ },[])
+ function go(index:number){
+  const {start,length}=range()
+  if(length>0)window.scrollTo({top:start+index/6*length,behavior:"instant"})
+  select(index)
+ }
+ return <section className="lab" id="lab" aria-label="AI Systems Lab" ref={run}>
+ <div className="lab-panel">
+  <div className="row">
+   <h2 className="headline">AI Systems <em>Lab</em></h2>
+   <a className="line-link" href="#experience">Skip lab <ArrowDown size={16}/></a>
+  </div>
+  <div className="stages">{STAGES.map((v,i)=><button key={v.id} aria-label={v.label} aria-current={step===i?"step":undefined} onClick={()=>go(i)}>
+  <span className="micro">{v.kicker}</span> <span>{v.label}</span></button>)}</div>
+  <div className="lab-body">
+   <div className="machine">
+    <p className="micro">MiningNiti &nbsp; / &nbsp; Simulation</p>
+    <Diagram step={step}/>
+    <div className="io">{[input,output].map(([label,value])=><div key={label}><small className="micro">{label}</small>{value}</div>)}</div>
+   </div>
+   <div className="lab-copy">
+    <p className="micro">{s.kicker} &nbsp; / &nbsp; {s.label}</p>
+    <h3>{heading}</h3><p>{description}</p>
+    <Dialog>
+     <DialogTrigger className="line-link">Inspect stage <span>＋</span></DialogTrigger>
+     <DialogContent className="max-h-[84svh] overflow-auto bg-background">
+      <DialogTitle>{s.label}</DialogTitle><DialogDescription>{s.tech.join(" · ")}</DialogDescription>
+      <ul className="list-disc pl-5 space-y-3 text-sm leading-relaxed">{s.points.map(p=><li key={p}>{p}</li>)}</ul>
+      {s.note&&<p className="text-sm text-muted-foreground">{s.note}</p>}
+      {s.metrics?.map(m=><p key={m.label}>{m.value} · {m.label}</p>)}
+      <a href={s.source.href} className="line-link">Read {s.source.label} ↗</a>
+     </DialogContent>
+    </Dialog>
+   </div>
+  </div>
+  <div className="row lab-tools">
+   <button disabled={!step} onClick={()=>go(step-1)} aria-label="Previous stage"><ArrowLeft size={18}/> Previous</button>
+   <button onClick={()=>go(0)}><RotateCcw size={15}/> Replay</button>
+   <button disabled={step===6} onClick={()=>go(step+1)} aria-label="Next stage">Next <ArrowRight size={18}/></button>
+  </div>
+ </div></section>
 }
