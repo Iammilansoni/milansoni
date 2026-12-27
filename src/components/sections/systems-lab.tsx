@@ -228,7 +228,7 @@ export function SystemsLab(){
    </div>
    <div className="lab-copy">
     <p className="micro">{s.kicker} &nbsp; / &nbsp; {s.label}</p>
-    <h3>{heading}</h3><p>{description}</p>
+    <h3 key={step}>{heading}</h3><p>{description}</p>
     <Dialog>
      <DialogTrigger className="line-link">Inspect stage <span>＋</span></DialogTrigger>
      <DialogContent className="max-h-[84svh] overflow-auto bg-background">

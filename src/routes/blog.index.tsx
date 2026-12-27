@@ -227,13 +227,14 @@ export const Route = createFileRoute("/blog/")({
 
 function BlogIndex() {
   const [posts, setPosts] = useState<Article[]>(STATIC_ARTICLES);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
 
   // Client-side fetch — runs from the user's browser, no Vercel IP blocking
   useEffect(() => {
-    const controller = new AbortController();
+    setIsLoading(true); const controller = new AbortController();
+    const deadline = setTimeout(()=>controller.abort(),5000);
     (async () => {
       try {
         const res = await fetch(
@@ -276,7 +277,7 @@ function BlogIndex() {
         setIsLoading(false);
       }
     })();
-    return () => controller.abort();
+    return () => { clearTimeout(deadline);controller.abort() };
   }, []);
 
   const allCategories = useMemo(() => {
@@ -347,13 +348,8 @@ function BlogIndex() {
         </Reveal>
 
         <div className="mt-16">
-          {isLoading ? (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {Array.from({ length: 4 }).map((_, i) => (
-                <div key={i} className="glass rounded-2xl p-6 h-[400px] animate-pulse" />
-              ))}
-            </div>
-          ) : filteredPosts.length === 0 ? (
+          {isLoading&&<div role="status" className="feed-progress"><span className="sr-only">Checking Medium for new articles</span></div>}
+          {filteredPosts.length === 0 ? (
             <div className="glass rounded-2xl p-10 text-center">
               <p className="text-muted-foreground">No articles found matching your criteria.</p>
               <button

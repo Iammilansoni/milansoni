@@ -144,11 +144,11 @@ function ContactPage() {
               <Field label="Your name" name="name" placeholder="Ada Lovelace" />
               <Field label="Email" name="email" type="email" placeholder="ada@example.com" />
               <div>
-                <label className="text-xs uppercase tracking-widest text-muted-foreground">
+                <label htmlFor="message" className="text-xs uppercase tracking-widest text-muted-foreground">
                   Message
                 </label>
                 <textarea
-                  name="message"
+                  id="message" name="message"
                   rows={6}
                   required
                   className="mt-2 w-full rounded-xl bg-card/60 border border-hairline px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-ring resize-y"
@@ -252,9 +252,9 @@ function Field({
 }) {
   return (
     <div>
-      <label className="text-xs uppercase tracking-widest text-muted-foreground">{label}</label>
+      <label htmlFor={name} className="text-xs uppercase tracking-widest text-muted-foreground">{label}</label>
       <input
-        name={name}
+        id={name} name={name}
         type={type}
         required
         placeholder={placeholder}

@@ -156,7 +156,7 @@ export function AiChat({ articleContext }: { articleContext?: string }) {
                     </div>
                   </div>
                 </div>
-                <button
+                <button aria-label="Close chat"
                   onClick={() => setIsOpen(false)}
                   className="w-8 h-8 rounded-full glass flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
                 >

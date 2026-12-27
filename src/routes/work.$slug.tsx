@@ -78,7 +78,7 @@ export const Route = createFileRoute("/work/$slug")({
   component: CaseStudy,
   notFoundComponent: () => (
     <div className="mx-auto max-w-3xl px-6 py-32 text-center">
-      <h1 className="font-display text-4xl">Project not found</h1><div style={{viewTransitionName:"art-"+p.slug}} className="case-art"><ProjectMedia project={p}/></div>
+      <h1 className="font-display text-4xl">Project not found</h1>
       <Link to="/work" className="mt-6 inline-block text-aurora hover:underline">
         ← Back to work
       </Link>
@@ -103,7 +103,7 @@ function CaseStudy() {
           <span className="mt-10 inline-block text-xs font-mono border border-hairline rounded-full px-3 py-1 text-muted-foreground">
             {p.tag}
           </span>
-          <h1 className="mt-5 font-display text-5xl md:text-7xl leading-none">{p.name}</h1>
+          <h1 className="mt-5 font-display text-5xl md:text-7xl leading-none">{p.name}</h1><div style={{viewTransitionName:"art-"+p.slug}} className="case-art"><ProjectMedia project={p}/></div>
           <p className="mt-6 text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed">
             {p.description}
           </p>
