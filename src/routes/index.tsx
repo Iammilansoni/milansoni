@@ -1,51 +1,28 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { lazy, Suspense } from "react";
+import {useRef, useEffect} from "react"
 import { Hero } from "@/components/sections/hero";
-import { Intro } from "@/components/sections/intro";
-import { PortraitStage } from "@/components/sections/portrait-stage";
-
-// Below-fold sections stay lazy to protect LCP and TTI.
-const FeaturedProjects = lazy(() =>
-  import("@/components/sections/featured-projects").then((m) => ({ default: m.FeaturedProjects })),
-);
-const SystemsLab = lazy(() =>
-  import("@/components/sections/systems-lab").then((m) => ({ default: m.SystemsLab })),
-);
-const BentoGrid = lazy(() =>
-  import("@/components/sections/bento-grid").then((m) => ({ default: m.BentoGrid })),
-);
-const ExperienceTimeline = lazy(() =>
-  import("@/components/sections/experience-timeline").then((m) => ({
-    default: m.ExperienceTimeline,
-  })),
-);
-const TechStackSection = lazy(() =>
-  import("@/components/sections/tech-stack").then((m) => ({ default: m.TechStackSection })),
-);
-const RecentArticles = lazy(() =>
-  import("@/components/sections/recent-articles").then((m) => ({ default: m.RecentArticles })),
-);
-const CTASection = lazy(() =>
-  import("@/components/sections/cta").then((m) => ({ default: m.CTASection })),
-);
-
+import { FeaturedProjects } from "@/components/sections/featured-projects"
+import { SystemsLab } from "@/components/sections/systems-lab"
+import { ExperienceTimeline } from "@/components/sections/experience-timeline"
+import { PortraitStage } from "@/components/sections/portrait-stage"
+import { RecentArticles } from "@/components/sections/recent-articles"
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Milan Soni | AI Engineer & Full Stack Developer | SIH 2023 Winner" },
+      { title: "Milan Soni | AI Engineer & Backend Developer | SIH 2023 Winner" },
       {
         name: "description",
         content:
-          "Portfolio of Milan Soni, a Full Stack + AI Developer specializing in production RAG pipelines, agentic AI workflows, and scalable enterprise applications.",
+          "Portfolio of Milan Soni, a AI Engineer and Python backend developer specializing in production RAG pipelines, agentic AI workflows, and scalable enterprise applications.",
       },
       {
         property: "og:title",
-        content: "Milan Soni | AI Engineer & Full Stack Developer | SIH 2023 Winner",
+        content: "Milan Soni | AI Engineer & Backend Developer | SIH 2023 Winner",
       },
       {
         property: "og:description",
         content:
-          "Portfolio of Milan Soni, a Full Stack + AI Developer specializing in production RAG pipelines, agentic AI workflows, and scalable enterprise applications.",
+          "Portfolio of Milan Soni, a AI Engineer and Python backend developer specializing in production RAG pipelines, agentic AI workflows, and scalable enterprise applications.",
       },
       { property: "og:url", content: "https://milansoni.vercel.app/" },
     ],
@@ -54,32 +31,28 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-/**
- * Five sections, with the work second. The previous homepage ran nine and put
- * the case studies third, behind a capability matrix — so the strongest
- * material arrived after two screens of scrolling.
- */
-function Index() {
-  return (
-    <>
-      <Hero />
-      {/*
-        Two portrait moments, deliberately far apart. The positioning band
-        comes first, straight off the hero, routing each kind of visitor to
-        their next click; the slower introduction waits until after the
-        evidence. Stacking them would spend both in one scroll.
-      */}
-      <PortraitStage src="/milan-profile.jpg" alt="Milan Soni" width={1024} height={1006} />
-      <Suspense fallback={<div className="h-96" />}>
-        <FeaturedProjects />
-        <SystemsLab />
-        <BentoGrid />
-        <ExperienceTimeline />
-        <TechStackSection />
-        <Intro />
-        <RecentArticles />
-        <CTASection />
-      </Suspense>
-    </>
-  );
+
+function Index(){
+ const page=useRef<HTMLDivElement>(null)
+ const progress=useRef({value:0})
+ useEffect(()=>{
+   let cancelled=false
+   let cleanup:(()=>void)|undefined
+   import("@/lib/choreography").then(({choreograph})=>{
+    if(!cancelled)cleanup=choreograph(page.current!, progress.current)
+   })
+   return ()=>{cancelled=true;cleanup?.()}
+ },[])
+ return <div className="film" ref={page}>
+  <Hero progress={progress.current}/>
+  <div id="index" className="type-break" aria-hidden="true">
+   <div>ARTIFICIAL <em>INTELLIGENCE</em> — <b>BACKEND</b> ENGINEERING —</div>
+   <div><b>RETRIEVAL</b> SYSTEMS — <em>AI AGENTS</em> — SOFTWARE —</div>
+  </div>
+  <FeaturedProjects/>
+  <SystemsLab/>
+  <ExperienceTimeline/>
+  <PortraitStage src="/milan-profile.jpg" alt="Milan Soni" width={1024} height={1006}/>
+  <RecentArticles/>
+ </div>
 }
