@@ -24,55 +24,63 @@ export const Route = createFileRoute("/work/$slug")({
         { property: "og:url", content: `https://milansoni.vercel.app/work/${p.slug}` },
       ],
       links: [{ rel: "canonical", href: `https://milansoni.vercel.app/work/${p.slug}` }],
-      scripts: [{
-        type: "application/ld+json",
-        children: JSON.stringify([
-          {
-            "@context": "https://schema.org",
-            "@type": "Article",
-            headline: p.name,
-            description: p.blurb,
-            author: { "@type": "Person", name: "Milan Soni" },
-          },
-          {
-            "@context": "https://schema.org",
-            "@type": "SoftwareSourceCode",
-            name: p.name,
-            description: p.description,
-            programmingLanguage: p.tech,
-            codeRepository: p.githubUrl || undefined,
-            author: { "@type": "Person", name: "Milan Soni" }
-          },
-          {
-            "@context": "https://schema.org",
-            "@type": "CreativeWork",
-            name: p.name,
-            text: p.problem + " " + p.solution + " " + p.results,
-            author: { "@type": "Person", name: "Milan Soni" }
-          },
-          ...(p.research ? [{
-            "@context": "https://schema.org",
-            "@type": "ScholarlyArticle",
-            headline: p.research.title,
-            author: p.research.authors
-              .split("—")[0]
-              .split(",")
-              .map((name) => ({ "@type": "Person", name: name.trim() })),
-            publisher: { "@type": "Organization", name: "IET Conference Proceedings" },
-            isPartOf: p.research.venue,
-            identifier: p.research.paperId,
-            creativeWorkStatus: p.research.status,
-            url: p.research.paperUrl,
-          }] : []),
-        ]),
-      }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify([
+            {
+              "@context": "https://schema.org",
+              "@type": "Article",
+              headline: p.name,
+              description: p.blurb,
+              author: { "@type": "Person", name: "Milan Soni" },
+            },
+            {
+              "@context": "https://schema.org",
+              "@type": "SoftwareSourceCode",
+              name: p.name,
+              description: p.description,
+              programmingLanguage: p.tech,
+              codeRepository: p.githubUrl || undefined,
+              author: { "@type": "Person", name: "Milan Soni" },
+            },
+            {
+              "@context": "https://schema.org",
+              "@type": "CreativeWork",
+              name: p.name,
+              text: p.problem + " " + p.solution + " " + p.results,
+              author: { "@type": "Person", name: "Milan Soni" },
+            },
+            ...(p.research
+              ? [
+                  {
+                    "@context": "https://schema.org",
+                    "@type": "ScholarlyArticle",
+                    headline: p.research.title,
+                    author: p.research.authors
+                      .split("—")[0]
+                      .split(",")
+                      .map((name) => ({ "@type": "Person", name: name.trim() })),
+                    publisher: { "@type": "Organization", name: "IET Conference Proceedings" },
+                    isPartOf: p.research.venue,
+                    identifier: p.research.paperId,
+                    creativeWorkStatus: p.research.status,
+                    url: p.research.paperUrl,
+                  },
+                ]
+              : []),
+          ]),
+        },
+      ],
     };
   },
   component: CaseStudy,
   notFoundComponent: () => (
     <div className="mx-auto max-w-3xl px-6 py-32 text-center">
       <h1 className="font-display text-4xl">Project not found</h1>
-      <Link to="/work" className="mt-6 inline-block text-aurora hover:underline">← Back to work</Link>
+      <Link to="/work" className="mt-6 inline-block text-aurora hover:underline">
+        ← Back to work
+      </Link>
     </div>
   ),
 });
@@ -83,29 +91,51 @@ function CaseStudy() {
     <article className="relative overflow-x-clip">
       <div className="aurora-bg opacity-50" />
       <div className="relative mx-auto max-w-4xl px-6 py-20">
-        <Link to="/work" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
+        <Link
+          to="/work"
+          className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
+        >
           <ArrowLeft className="h-4 w-4" /> All work
         </Link>
 
         <Reveal>
-          <span className="mt-10 inline-block text-xs font-mono border border-hairline rounded-full px-3 py-1 text-muted-foreground">{p.tag}</span>
+          <span className="mt-10 inline-block text-xs font-mono border border-hairline rounded-full px-3 py-1 text-muted-foreground">
+            {p.tag}
+          </span>
           <h1 className="mt-5 font-display text-5xl md:text-7xl leading-none">{p.name}</h1>
-          <p className="mt-6 text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed">{p.description}</p>
-          
+          <p className="mt-6 text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed">
+            {p.description}
+          </p>
+
           {(p.githubUrl || p.demoUrl || p.research?.paperUrl) && (
             <div className="mt-8 flex flex-wrap items-center gap-4">
               {p.githubUrl && (
-                <a href={p.githubUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-hairline bg-secondary/50 px-5 py-2.5 text-sm font-medium hover:bg-secondary transition">
+                <a
+                  href={p.githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-hairline bg-secondary/50 px-5 py-2.5 text-sm font-medium hover:bg-secondary transition"
+                >
                   <Github className="w-4 h-4" /> View Source Code
                 </a>
               )}
               {p.demoUrl && (
-                <a href={p.demoUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-foreground text-background px-5 py-2.5 text-sm font-medium hover:opacity-90 transition">
+                <a
+                  href={p.demoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-foreground text-background px-5 py-2.5 text-sm font-medium hover:opacity-90 transition"
+                >
                   <ExternalLink className="w-4 h-4" /> Visit Live Site
                 </a>
               )}
               {p.research?.paperUrl && (
-                <a href={p.research.paperUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-hairline bg-secondary/50 px-5 py-2.5 text-sm font-medium hover:bg-secondary transition">
+                <a
+                  href={p.research.paperUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-hairline bg-secondary/50 px-5 py-2.5 text-sm font-medium hover:bg-secondary transition"
+                >
                   <FileText className="w-4 h-4" /> Read the Paper
                 </a>
               )}
@@ -135,7 +165,12 @@ function CaseStudy() {
                   Paper ID {p.research.paperId}
                 </span>
                 {p.research.certificateUrl && (
-                  <a href={p.research.certificateUrl} target="_blank" rel="noreferrer" className="rounded-full border border-hairline px-3 py-1 text-muted-foreground hover:text-foreground transition">
+                  <a
+                    href={p.research.certificateUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="rounded-full border border-hairline px-3 py-1 text-muted-foreground hover:text-foreground transition"
+                  >
                     Certificate ↗
                   </a>
                 )}
@@ -149,7 +184,13 @@ function CaseStudy() {
 
           {p.heroImage && (
             <div className="mt-16 w-full rounded-3xl border border-hairline bg-foreground/[0.03] p-2 shadow-2xl backdrop-blur-sm overflow-hidden">
-              <img src={p.heroImage} alt={`${p.name} UI`} loading="eager" fetchPriority="high" className="w-full rounded-2xl object-cover border border-hairline/50" />
+              <img
+                src={p.heroImage}
+                alt={`${p.name} UI`}
+                loading="eager"
+                fetchPriority="high"
+                className="w-full rounded-2xl object-cover border border-hairline/50"
+              />
             </div>
           )}
         </Reveal>
@@ -158,14 +199,14 @@ function CaseStudy() {
           <div className="lg:col-span-8 space-y-20">
             <Section title="The Problem">{p.problem}</Section>
             <Section title="The Solution">{p.solution}</Section>
-            
+
             <Reveal>
               <h2 className="font-display text-3xl mb-8 flex items-center gap-4">
                 <span className="h-px flex-1 bg-hairline" />
                 Architecture
                 <span className="h-px flex-1 bg-hairline" />
               </h2>
-              
+
               {p.slug === "miningniti" && (
                 <div className="mb-12">
                   <ArchitectureGraph />
@@ -174,9 +215,14 @@ function CaseStudy() {
 
               <ul className="space-y-4">
                 {p.architecture.map((a, i) => (
-                  <li key={i} className="flex gap-5 glass rounded-2xl p-6 relative overflow-hidden group">
+                  <li
+                    key={i}
+                    className="flex gap-5 glass rounded-2xl p-6 relative overflow-hidden group"
+                  >
                     <div className="absolute inset-0 bg-linear-to-r from-aurora-1/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                    <span className="font-mono text-xs text-aurora-1 pt-1.5">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="font-mono text-xs text-aurora-1 pt-1.5">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
                     <span className="text-muted-foreground leading-relaxed relative">{a}</span>
                   </li>
                 ))}
@@ -194,7 +240,9 @@ function CaseStudy() {
                       return (
                         <li key={i} className="glass rounded-2xl p-6">
                           <strong className="text-foreground block mb-2">{title}:</strong>
-                          <span className="text-muted-foreground leading-relaxed">{descParts.join(":")}</span>
+                          <span className="text-muted-foreground leading-relaxed">
+                            {descParts.join(":")}
+                          </span>
                         </li>
                       );
                     })}
@@ -213,7 +261,8 @@ function CaseStudy() {
                   <span className="h-px flex-1 bg-hairline" />
                 </h2>
                 <p className="mb-8 text-sm text-muted-foreground">
-                  What this system does not do yet, stated plainly. All of it is tracked as next work.
+                  What this system does not do yet, stated plainly. All of it is tracked as next
+                  work.
                 </p>
                 <ul className="space-y-3">
                   {p.limits.map((l, i) => (
@@ -238,12 +287,19 @@ function CaseStudy() {
             <div className="sticky top-32 space-y-12">
               <Reveal delay={0.1}>
                 <div className="space-y-6">
-                  <h3 className="text-xs font-mono uppercase tracking-widest text-muted-foreground">Impact</h3>
+                  <h3 className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
+                    Impact
+                  </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
                     {p.metrics.map((m) => (
-                      <div key={m.label} className="glass rounded-2xl p-5 border-l-2 border-l-aurora-2">
+                      <div
+                        key={m.label}
+                        className="glass rounded-2xl p-5 border-l-2 border-l-aurora-2"
+                      >
                         <div className="font-display text-3xl text-aurora">{m.value}</div>
-                        <div className="mt-1 text-[11px] uppercase tracking-wider text-muted-foreground">{m.label}</div>
+                        <div className="mt-1 text-[11px] uppercase tracking-wider text-muted-foreground">
+                          {m.label}
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -252,10 +308,15 @@ function CaseStudy() {
 
               <Reveal delay={0.2}>
                 <div className="space-y-6 pt-8 border-t border-hairline">
-                  <h3 className="text-xs font-mono uppercase tracking-widest text-muted-foreground">Stack</h3>
+                  <h3 className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
+                    Stack
+                  </h3>
                   <div className="flex flex-wrap gap-2">
                     {p.tech.map((t) => (
-                      <span key={t} className="px-3 py-1.5 rounded-full border border-hairline text-sm text-muted-foreground hover:text-foreground hover:border-aurora-1 transition-colors">
+                      <span
+                        key={t}
+                        className="px-3 py-1.5 rounded-full border border-hairline text-sm text-muted-foreground hover:text-foreground hover:border-aurora-1 transition-colors"
+                      >
                         {t}
                       </span>
                     ))}
@@ -273,7 +334,10 @@ function CaseStudy() {
               <p className="mt-2 text-muted-foreground">Let's build a production-grade system.</p>
             </div>
             <Magnetic strength={20}>
-              <Link to="/contact" className="rounded-full bg-foreground text-background px-8 py-4 font-medium hover:opacity-90 transition">
+              <Link
+                to="/contact"
+                className="rounded-full bg-foreground text-background px-8 py-4 font-medium hover:opacity-90 transition"
+              >
                 Start a conversation
               </Link>
             </Magnetic>

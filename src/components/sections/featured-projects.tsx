@@ -11,9 +11,9 @@ import { PROJECTS, type Project } from "@/lib/site";
  */
 const FEATURED_SLUGS = ["miningniti", "hatf-lms-early-warning", "nlpforge-tester"] as const;
 
-const FEATURED = FEATURED_SLUGS.map(
-  (slug) => PROJECTS.find((p) => p.slug === slug)!
-).filter(Boolean);
+const FEATURED = FEATURED_SLUGS.map((slug) => PROJECTS.find((p) => p.slug === slug)!).filter(
+  Boolean,
+);
 
 export function FeaturedProjects() {
   return (

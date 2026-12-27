@@ -2,7 +2,15 @@ import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
-import { ArrowLeft, ArrowUpRight, Share2, Twitter, Linkedin, Link as LinkIcon, Check } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  Share2,
+  Twitter,
+  Linkedin,
+  Link as LinkIcon,
+  Check,
+} from "lucide-react";
 import { useState } from "react";
 import { Reveal } from "@/components/reveal";
 import { ReadingProgress } from "@/components/blog/reading-progress";
@@ -28,18 +36,29 @@ function parseLocalArticle(raw: string, slug: string): Article {
   // meta description was empty, with nothing visibly broken on the page.
   const src = raw.replace(/\r\n/g, "\n");
   const fmMatch = src.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
-  const meta: Record<string, any> = {};
+  const meta: Partial<Article> = {};
   if (fmMatch) {
-    fmMatch[1].split("\n").forEach(line => {
+    fmMatch[1].split("\n").forEach((line) => {
       const [key, ...rest] = line.split(":");
       if (key && rest.length) {
         let val = rest.join(":").trim();
         if (val.startsWith('"') && val.endsWith('"')) val = val.slice(1, -1);
-        if (val.startsWith('[') && val.endsWith(']')) {
+        const field = key.trim();
+        if (
+          (field === "categories" || field === "tags") &&
+          val.startsWith("[") &&
+          val.endsWith("]")
+        ) {
           val = val.slice(1, -1);
-          meta[key.trim()] = val.split(",").map(s => s.trim().replace(/^"|"$/g, ""));
-        } else {
-          meta[key.trim()] = val;
+          meta[field] = val.split(",").map((s) => s.trim().replace(/^"|"$/g, ""));
+        } else if (
+          field === "title" ||
+          field === "description" ||
+          field === "publishedAt" ||
+          field === "coverImage" ||
+          field === "relatedProjectSlug"
+        ) {
+          meta[field] = val;
         }
       }
     });
@@ -65,11 +84,14 @@ function parseLocalArticle(raw: string, slug: string): Article {
 const LOCAL_ARTICLES: Record<string, Article> = {
   "building-multi-agent-ai": parseLocalArticle(buildingMultiAgentRaw, "building-multi-agent-ai"),
   "hybrid-rag-pipeline-zero-cost": parseLocalArticle(hybridRagRaw, "hybrid-rag-pipeline-zero-cost"),
-  "langgraph-multi-agent-state-machine": parseLocalArticle(langgraphRaw, "langgraph-multi-agent-state-machine"),
+  "langgraph-multi-agent-state-machine": parseLocalArticle(
+    langgraphRaw,
+    "langgraph-multi-agent-state-machine",
+  ),
   "rsc-streaming-llms-nextjs": parseLocalArticle(rscStreamingRaw, "rsc-streaming-llms-nextjs"),
   "opentelemetry-fastapi-async-tracing": parseLocalArticle(
     otelFastapiRaw,
-    "opentelemetry-fastapi-async-tracing"
+    "opentelemetry-fastapi-async-tracing",
   ),
 };
 
@@ -134,8 +156,10 @@ function ArticlePage() {
     throw notFound();
   }
 
-  const isMedium = article.source === 'medium';
-  const relatedProject = article.relatedProjectSlug ? PROJECTS.find(p => p.slug === article.relatedProjectSlug) : null;
+  const isMedium = article.source === "medium";
+  const relatedProject = article.relatedProjectSlug
+    ? PROJECTS.find((p) => p.slug === article.relatedProjectSlug)
+    : null;
 
   return (
     <>
@@ -188,8 +212,18 @@ function ArticlePage() {
               "@context": "https://schema.org",
               "@type": "BreadcrumbList",
               itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Home", item: "https://milansoni.vercel.app/" },
-                { "@type": "ListItem", position: 2, name: "Blog", item: "https://milansoni.vercel.app/blog" },
+                {
+                  "@type": "ListItem",
+                  position: 1,
+                  name: "Home",
+                  item: "https://milansoni.vercel.app/",
+                },
+                {
+                  "@type": "ListItem",
+                  position: 2,
+                  name: "Blog",
+                  item: "https://milansoni.vercel.app/blog",
+                },
                 {
                   "@type": "ListItem",
                   position: 3,
@@ -198,7 +232,7 @@ function ArticlePage() {
                 },
               ],
             },
-          ])
+          ]),
         }}
       />
 
@@ -208,18 +242,29 @@ function ArticlePage() {
         {/* Hero Section */}
         <header className="relative mx-auto max-w-4xl px-6 pt-32 pb-8">
           <Reveal>
-            <Link to="/blog" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-10 font-mono uppercase tracking-wider">
+            <Link
+              to="/blog"
+              className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-10 font-mono uppercase tracking-wider"
+            >
               <ArrowLeft className="w-4 h-4" /> Back to Articles
             </Link>
 
             <div className="inline-flex items-center gap-3 text-xs font-mono text-muted-foreground glass px-4 py-2 rounded-full mb-6 border-hairline shadow-elevated">
-              <span>{new Date(article.publishedAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</span>
+              <span>
+                {new Date(article.publishedAt).toLocaleDateString("en-US", {
+                  month: "long",
+                  day: "numeric",
+                  year: "numeric",
+                })}
+              </span>
               <span className="w-1 h-1 rounded-full bg-aurora-1" />
               <span>{article.readingTime}</span>
               {isMedium && (
                 <>
                   <span className="w-1 h-1 rounded-full bg-aurora-2" />
-                  <span className="inline-flex items-center gap-1 text-aurora uppercase tracking-wider font-semibold">Medium</span>
+                  <span className="inline-flex items-center gap-1 text-aurora uppercase tracking-wider font-semibold">
+                    Medium
+                  </span>
                 </>
               )}
             </div>
@@ -235,22 +280,48 @@ function ArticlePage() {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-4">
                 <div className="h-12 w-12 rounded-full overflow-hidden border border-hairline p-0.5 glass">
-                  <img src="/ms-logo.png" alt={SITE.name} className="w-full h-full rounded-full object-cover bg-background" />
+                  <img
+                    src="/ms-logo.png"
+                    alt={SITE.name}
+                    className="w-full h-full rounded-full object-cover bg-background"
+                  />
                 </div>
                 <div>
                   <div className="text-foreground font-medium">{SITE.name}</div>
-                  <div className="text-xs text-muted-foreground font-mono">Software Engineer & GenAI Dev</div>
+                  <div className="text-xs text-muted-foreground font-mono">
+                    Software Engineer & GenAI Dev
+                  </div>
                 </div>
               </div>
               <div className="flex gap-3">
-                <a href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(article.title)}&url=${encodeURIComponent('https://milansoni.vercel.app/blog/' + article.slug)}`} target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full glass flex items-center justify-center text-muted-foreground hover:text-aurora hover:border-aurora/50 transition-colors" aria-label="Share on Twitter">
+                <a
+                  href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(article.title)}&url=${encodeURIComponent("https://milansoni.vercel.app/blog/" + article.slug)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-10 h-10 rounded-full glass flex items-center justify-center text-muted-foreground hover:text-aurora hover:border-aurora/50 transition-colors"
+                  aria-label="Share on Twitter"
+                >
                   <Twitter className="w-4 h-4" />
                 </a>
-                <a href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent('https://milansoni.vercel.app/blog/' + article.slug)}&title=${encodeURIComponent(article.title)}`} target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full glass flex items-center justify-center text-muted-foreground hover:text-aurora hover:border-aurora/50 transition-colors" aria-label="Share on LinkedIn">
+                <a
+                  href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent("https://milansoni.vercel.app/blog/" + article.slug)}&title=${encodeURIComponent(article.title)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-10 h-10 rounded-full glass flex items-center justify-center text-muted-foreground hover:text-aurora hover:border-aurora/50 transition-colors"
+                  aria-label="Share on LinkedIn"
+                >
                   <Linkedin className="w-4 h-4" />
                 </a>
-                <button onClick={handleCopyLink} className="w-10 h-10 rounded-full glass flex items-center justify-center text-muted-foreground hover:text-aurora hover:border-aurora/50 transition-colors" aria-label="Copy Link">
-                  {copied ? <Check className="w-4 h-4 text-green-400" /> : <LinkIcon className="w-4 h-4" />}
+                <button
+                  onClick={handleCopyLink}
+                  className="w-10 h-10 rounded-full glass flex items-center justify-center text-muted-foreground hover:text-aurora hover:border-aurora/50 transition-colors"
+                  aria-label="Copy Link"
+                >
+                  {copied ? (
+                    <Check className="w-4 h-4 text-green-400" />
+                  ) : (
+                    <LinkIcon className="w-4 h-4" />
+                  )}
                 </button>
               </div>
             </div>
@@ -265,7 +336,11 @@ function ArticlePage() {
                 <div className="absolute inset-0 bg-linear-to-tr from-aurora-1 to-aurora-2 blur-3xl opacity-20 transform scale-95 translate-y-4 rounded-full" />
                 <div className="relative w-full h-64 md:h-[400px] rounded-3xl overflow-hidden border border-hairline/60 shadow-elevated">
                   <div className="absolute inset-0 bg-background/10 mix-blend-overlay z-10 pointer-events-none" />
-                  <img src={article.coverImage} alt={article.title} className="w-full h-full object-cover" />
+                  <img
+                    src={article.coverImage}
+                    alt={article.title}
+                    className="w-full h-full object-cover"
+                  />
                 </div>
               </div>
             </Reveal>
@@ -280,9 +355,15 @@ function ArticlePage() {
                 <div className="absolute top-0 right-0 p-32 bg-aurora-2 opacity-10 blur-3xl rounded-full mix-blend-screen pointer-events-none" />
                 <h3 className="text-2xl font-display mb-3">This is a Medium Story</h3>
                 <p className="text-muted-foreground text-sm mb-8 max-w-lg">
-                  This article is natively hosted on Medium. You can read a preview here, or head over to the original publication for the full experience and comments.
+                  This article is natively hosted on Medium. You can read a preview here, or head
+                  over to the original publication for the full experience and comments.
                 </p>
-                <a href={article.mediumUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 bg-foreground text-background px-6 py-3 rounded-full font-medium hover:scale-105 transition-transform">
+                <a
+                  href={article.mediumUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 bg-foreground text-background px-6 py-3 rounded-full font-medium hover:scale-105 transition-transform"
+                >
                   Read Full Article on Medium <ArrowUpRight className="w-4 h-4" />
                 </a>
               </div>
@@ -307,7 +388,8 @@ function ArticlePage() {
           {/* Article Content */}
           <article className="flex-1 min-w-0 max-w-3xl">
             <Reveal>
-              <div className="prose prose-invert prose-lg max-w-none
+              <div
+                className="prose prose-invert prose-lg max-w-none
                 prose-headings:font-display prose-headings:font-normal prose-headings:tracking-tight
                 prose-h2:text-3xl prose-h2:mt-16 prose-h2:mb-6 prose-h2:border-b prose-h2:border-hairline/50 prose-h2:pb-4
                 prose-h3:text-2xl prose-h3:mt-10 prose-h3:text-aurora-2
@@ -321,7 +403,8 @@ function ArticlePage() {
                 prose-pre:bg-[#0d0d12] prose-pre:border prose-pre:border-hairline prose-pre:shadow-xl prose-pre:rounded-xl prose-pre:my-8
                 prose-img:rounded-2xl prose-img:border prose-img:border-hairline/50 prose-img:shadow-lg
                 prose-th:text-foreground prose-th:border-hairline prose-td:border-hairline
-              ">
+              "
+              >
                 <ReactMarkdown
                   remarkPlugins={[remarkGfm]}
                   rehypePlugins={[rehypeHighlight]}
@@ -329,19 +412,45 @@ function ArticlePage() {
                     code: ({ className, children, ...props }) => {
                       const isBlock = className?.includes("language-");
                       if (isBlock) {
-                        return <CodeBlock className={className} {...props}>{children}</CodeBlock>;
+                        return (
+                          <CodeBlock className={className} {...props}>
+                            {children}
+                          </CodeBlock>
+                        );
                       }
-                      return <code className={className} {...props}>{children}</code>;
+                      return (
+                        <code className={className} {...props}>
+                          {children}
+                        </code>
+                      );
                     },
                     h2: ({ children, ...props }) => {
                       const text = typeof children === "string" ? children : "";
-                      const id = text.toLowerCase().replace(/[^a-z09\s-]/g, "").replace(/\s+/g, "-").replace(/-+/g, "-").replace(/(^-|-$)/g, "");
-                      return <h2 id={id} {...props}>{children}</h2>;
+                      const id = text
+                        .toLowerCase()
+                        .replace(/[^a-z09\s-]/g, "")
+                        .replace(/\s+/g, "-")
+                        .replace(/-+/g, "-")
+                        .replace(/(^-|-$)/g, "");
+                      return (
+                        <h2 id={id} {...props}>
+                          {children}
+                        </h2>
+                      );
                     },
                     h3: ({ children, ...props }) => {
                       const text = typeof children === "string" ? children : "";
-                      const id = text.toLowerCase().replace(/[^a-z09\s-]/g, "").replace(/\s+/g, "-").replace(/-+/g, "-").replace(/(^-|-$)/g, "");
-                      return <h3 id={id} {...props}>{children}</h3>;
+                      const id = text
+                        .toLowerCase()
+                        .replace(/[^a-z09\s-]/g, "")
+                        .replace(/\s+/g, "-")
+                        .replace(/-+/g, "-")
+                        .replace(/(^-|-$)/g, "");
+                      return (
+                        <h3 id={id} {...props}>
+                          {children}
+                        </h3>
+                      );
                     },
                   }}
                 >
@@ -350,9 +459,14 @@ function ArticlePage() {
               </div>
 
               <div className="mt-12 pt-8 border-t border-hairline flex flex-wrap gap-2">
-                <span className="text-sm font-mono text-muted-foreground mr-4 flex items-center">Tags:</span>
-                {article.tags.map(tag => (
-                  <span key={tag} className="text-xs font-mono uppercase tracking-wider text-muted-foreground border border-hairline rounded-full px-3 py-1 bg-secondary/50">
+                <span className="text-sm font-mono text-muted-foreground mr-4 flex items-center">
+                  Tags:
+                </span>
+                {article.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="text-xs font-mono uppercase tracking-wider text-muted-foreground border border-hairline rounded-full px-3 py-1 bg-secondary/50"
+                  >
                     {tag}
                   </span>
                 ))}
@@ -369,12 +483,20 @@ function ArticlePage() {
                 <span>Featured Project</span>
                 <span className="h-px bg-hairline/50 grow" />
               </h3>
-              <Link to="/work/$slug" params={{ slug: relatedProject.slug }} className="block glass rounded-3xl p-8 hover:bg-secondary/40 transition-colors group relative overflow-hidden">
+              <Link
+                to="/work/$slug"
+                params={{ slug: relatedProject.slug }}
+                className="block glass rounded-3xl p-8 hover:bg-secondary/40 transition-colors group relative overflow-hidden"
+              >
                 <div className="absolute top-0 right-0 p-24 bg-aurora-1 opacity-5 blur-3xl rounded-full group-hover:opacity-10 transition-opacity" />
                 <div className="flex justify-between items-start relative z-10">
                   <div className="max-w-xl">
-                    <h4 className="font-display text-3xl group-hover:text-aurora-1 transition-colors">{relatedProject.name}</h4>
-                    <p className="text-muted-foreground mt-3 text-sm leading-relaxed">{relatedProject.blurb}</p>
+                    <h4 className="font-display text-3xl group-hover:text-aurora-1 transition-colors">
+                      {relatedProject.name}
+                    </h4>
+                    <p className="text-muted-foreground mt-3 text-sm leading-relaxed">
+                      {relatedProject.blurb}
+                    </p>
                   </div>
                   <div className="w-12 h-12 rounded-full border border-hairline flex items-center justify-center bg-background group-hover:scale-110 group-hover:border-aurora-1/50 transition-all shrink-0">
                     <ArrowUpRight className="w-5 h-5 text-muted-foreground group-hover:text-aurora-1 transition-colors" />

@@ -32,18 +32,20 @@ export function Footer() {
           {/* Ambient inner glows */}
           <div className="absolute inset-0 bg-linear-to-br from-aurora-1/10 via-transparent to-aurora-3/10 pointer-events-none" />
           <div className="absolute -top-32 -right-32 w-96 h-96 bg-aurora-1/20 blur-3xl rounded-full pointer-events-none group-hover:bg-aurora-1/30 transition-colors duration-1000" />
-          
+
           <div className="relative z-10 max-w-2xl">
             <p className="font-mono text-xs uppercase tracking-widest text-aurora-2 mb-4 flex items-center gap-3">
               <span className="h-px w-6 bg-aurora-2" />
               Let's Work Together
             </p>
             <h2 className="font-display text-5xl md:text-7xl leading-[0.9] tracking-tight">
-              Got a project<br />
+              Got a project
+              <br />
               <em className="italic text-aurora">in mind?</em>
             </h2>
             <p className="mt-6 text-muted-foreground text-lg max-w-md leading-relaxed">
-              Whether you need a scalable full-stack application or an intelligent AI agent system, I'm ready to build it.
+              Whether you need a scalable full-stack application or an intelligent AI agent system,
+              I'm ready to build it.
             </p>
           </div>
 
@@ -72,7 +74,11 @@ export function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-12 gap-12 md:gap-8 mb-20">
           {/* Brand - takes 4 columns */}
           <div className="col-span-2 md:col-span-12 lg:col-span-5 lg:pr-12">
-            <Link to="/" className="group inline-flex items-center gap-3 mb-6" aria-label="Milan Soni — Home">
+            <Link
+              to="/"
+              className="group inline-flex items-center gap-3 mb-6"
+              aria-label="Milan Soni — Home"
+            >
               <MSLogo size={40} className="group-hover:scale-110 transition-transform" />
               <span className="font-display text-2xl tracking-tight">{SITE.name}</span>
             </Link>
@@ -152,21 +158,27 @@ export function Footer() {
                   <span className="h-1.5 w-1.5 rounded-full bg-aurora-1" />
                   🏆 SIH 2023
                 </span>
-                <span className="text-muted-foreground text-xs pl-4 font-mono">National Winner · Ministry of Coal</span>
+                <span className="text-muted-foreground text-xs pl-4 font-mono">
+                  National Winner · Ministry of Coal
+                </span>
               </li>
               <li className="flex flex-col gap-1.5">
                 <span className="text-foreground font-medium flex items-center gap-2.5">
                   <span className="h-1.5 w-1.5 rounded-full bg-aurora-2" />
                   📄 Scopus Indexed
                 </span>
-                <span className="text-muted-foreground text-xs pl-4 font-mono">PiCET-2026 · HATF Dropout Prediction</span>
+                <span className="text-muted-foreground text-xs pl-4 font-mono">
+                  PiCET-2026 · HATF Dropout Prediction
+                </span>
               </li>
               <li className="flex flex-col gap-1.5">
                 <span className="text-foreground font-medium flex items-center gap-2.5">
                   <span className="h-1.5 w-1.5 rounded-full bg-aurora-3" />
                   🎓 B.Tech CSE
                 </span>
-                <span className="text-muted-foreground text-xs pl-4 font-mono">CGPA 7.99 · May 2026 Graduate</span>
+                <span className="text-muted-foreground text-xs pl-4 font-mono">
+                  CGPA 7.99 · May 2026 Graduate
+                </span>
               </li>
             </ul>
           </div>

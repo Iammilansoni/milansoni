@@ -7,9 +7,17 @@ export const Route = createFileRoute("/experience")({
   head: () => ({
     meta: [
       { title: "Experience & Internships | Milan Soni" },
-      { name: "description", content: "Explore Milan Soni's industry experience across AI testing platforms (nTheta), financial intelligence (OBG Outsourcing), and document automation (Om Logistics)." },
+      {
+        name: "description",
+        content:
+          "Explore Milan Soni's industry experience across AI testing platforms (nTheta), financial intelligence (OBG Outsourcing), and document automation (Om Logistics).",
+      },
       { property: "og:title", content: "Experience & Internships | Milan Soni" },
-      { property: "og:description", content: "Explore Milan Soni's industry experience across AI testing platforms (nTheta), financial intelligence (OBG Outsourcing), and document automation (Om Logistics)." },
+      {
+        property: "og:description",
+        content:
+          "Explore Milan Soni's industry experience across AI testing platforms (nTheta), financial intelligence (OBG Outsourcing), and document automation (Om Logistics).",
+      },
       { property: "og:url", content: "https://milansoni.vercel.app/experience" },
     ],
     links: [{ rel: "canonical", href: "https://milansoni.vercel.app/experience" }],
@@ -24,7 +32,9 @@ function ExperiencePage() {
         <div className="aurora-bg opacity-50" />
         <div className="relative mx-auto max-w-5xl px-6 pt-16 pb-4">
           <Reveal>
-            <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Experience</p>
+            <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+              Experience
+            </p>
             <h1 className="mt-4 font-display text-5xl md:text-7xl max-w-3xl">
               {EXPERIENCE.length} teams. <span className="text-aurora">Real shipping.</span>
             </h1>

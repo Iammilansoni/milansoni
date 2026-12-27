@@ -46,9 +46,7 @@ function CardInner({ article, isFeatured }: { article: Article; isFeatured: bool
         {article.coverImage && (
           <div
             className={`overflow-hidden border-hairline ${
-              isFeatured
-                ? "border-b md:col-span-5 md:h-full md:border-b-0 md:border-r"
-                : "border-b"
+              isFeatured ? "border-b md:col-span-5 md:h-full md:border-b-0 md:border-r" : "border-b"
             }`}
           >
             <img

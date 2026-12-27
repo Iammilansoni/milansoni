@@ -77,7 +77,7 @@ export function AiChat({ articleContext }: { articleContext?: string }) {
         .map((m) => ({ role: m.role, text: m.text }));
 
       try {
-        const reply = await chat({ data: { message: text.trim(), history, articleContext } } as any);
+        const reply = await chat({ data: { message: text.trim(), history, articleContext } });
         setMessages((prev) => [
           ...prev,
           { id: Date.now().toString() + "-ai", role: "assistant", text: reply || "..." },
@@ -95,7 +95,7 @@ export function AiChat({ articleContext }: { articleContext?: string }) {
         setIsLoading(false);
       }
     },
-    [chat, isLoading, messages]
+    [chat, isLoading, messages],
   );
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -131,7 +131,8 @@ export function AiChat({ articleContext }: { articleContext?: string }) {
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
             transition={{ type: "spring", damping: 20, stiffness: 260 }}
           >
-            <div className="glass rounded-3xl border border-hairline shadow-elevated overflow-hidden flex flex-col"
+            <div
+              className="glass rounded-3xl border border-hairline shadow-elevated overflow-hidden flex flex-col"
               style={{
                 height: "min(480px, calc(100dvh - 9rem - env(safe-area-inset-bottom)))",
                 minHeight: "260px",
@@ -144,13 +145,15 @@ export function AiChat({ articleContext }: { articleContext?: string }) {
                 <div className="flex items-center gap-3">
                   <div className="relative">
                     <div className="w-9 h-9 rounded-full bg-linear-to-br from-aurora-1 to-aurora-3 flex items-center justify-center">
-                        <Bot className="w-4 h-4 text-white" />
+                      <Bot className="w-4 h-4 text-white" />
                     </div>
                     <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-green-400 border-2 border-background" />
                   </div>
                   <div>
                     <div className="text-sm font-medium text-foreground">Ask Milan's AI</div>
-                    <div className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider">Powered by Gemini</div>
+                    <div className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider">
+                      Powered by Gemini
+                    </div>
                   </div>
                 </div>
                 <button
@@ -162,22 +165,28 @@ export function AiChat({ articleContext }: { articleContext?: string }) {
               </div>
 
               {/* Messages */}
-              <div ref={listRef} className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 py-4 space-y-4 scrollbar-thin">
+              <div
+                ref={listRef}
+                className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 py-4 space-y-4 scrollbar-thin"
+              >
                 {messages.map((msg) => (
                   <div
                     key={msg.id}
                     className={`flex gap-2.5 ${msg.role === "user" ? "flex-row-reverse" : "flex-row"}`}
                   >
                     {/* Avatar */}
-                    <div className={`w-7 h-7 rounded-full shrink-0 flex items-center justify-center ${
-                      msg.role === "assistant"
-                        ? "bg-linear-to-br from-aurora-1 to-aurora-2"
-                        : "bg-secondary border border-hairline"
-                    }`}>
-                      {msg.role === "assistant"
-                        ? <Bot className="w-3.5 h-3.5 text-white" />
-                        : <User className="w-3.5 h-3.5 text-muted-foreground" />
-                      }
+                    <div
+                      className={`w-7 h-7 rounded-full shrink-0 flex items-center justify-center ${
+                        msg.role === "assistant"
+                          ? "bg-linear-to-br from-aurora-1 to-aurora-2"
+                          : "bg-secondary border border-hairline"
+                      }`}
+                    >
+                      {msg.role === "assistant" ? (
+                        <Bot className="w-3.5 h-3.5 text-white" />
+                      ) : (
+                        <User className="w-3.5 h-3.5 text-muted-foreground" />
+                      )}
                     </div>
                     {/* Bubble */}
                     <div
@@ -200,9 +209,18 @@ export function AiChat({ articleContext }: { articleContext?: string }) {
                     </div>
                     <div className="bg-secondary/60 border border-hairline/50 rounded-2xl rounded-tl-sm px-4 py-3">
                       <div className="flex gap-1 items-center h-4">
-                        <span className="w-1.5 h-1.5 rounded-full bg-aurora-2 animate-bounce" style={{ animationDelay: "0ms" }} />
-                        <span className="w-1.5 h-1.5 rounded-full bg-aurora-2 animate-bounce" style={{ animationDelay: "150ms" }} />
-                        <span className="w-1.5 h-1.5 rounded-full bg-aurora-2 animate-bounce" style={{ animationDelay: "300ms" }} />
+                        <span
+                          className="w-1.5 h-1.5 rounded-full bg-aurora-2 animate-bounce"
+                          style={{ animationDelay: "0ms" }}
+                        />
+                        <span
+                          className="w-1.5 h-1.5 rounded-full bg-aurora-2 animate-bounce"
+                          style={{ animationDelay: "150ms" }}
+                        />
+                        <span
+                          className="w-1.5 h-1.5 rounded-full bg-aurora-2 animate-bounce"
+                          style={{ animationDelay: "300ms" }}
+                        />
                       </div>
                     </div>
                   </div>
@@ -211,7 +229,9 @@ export function AiChat({ articleContext }: { articleContext?: string }) {
                 {/* Suggested Questions */}
                 {showSuggestions && messages.length === 1 && (
                   <div className="flex flex-col gap-2 pt-1">
-                    <p className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest pl-9">Try asking:</p>
+                    <p className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest pl-9">
+                      Try asking:
+                    </p>
                     {SUGGESTED_QUESTIONS.map((q) => (
                       <button
                         key={q}
@@ -261,20 +281,36 @@ export function AiChat({ articleContext }: { articleContext?: string }) {
         whileTap={{ scale: 0.94 }}
         aria-label="Open AI Chat"
       >
-        <div className="relative w-14 h-14 rounded-full glass border border-aurora-1/40 flex items-center justify-center shadow-[0_8px_32px_rgba(0,0,0,0.4)] hover:border-aurora-1/80 transition-colors"
-          style={{ boxShadow: "0 0 24px -4px oklch(0.70 0.28 295 / 0.5), 0 8px 32px rgba(0,0,0,0.4)" }}
+        <div
+          className="relative w-14 h-14 rounded-full glass border border-aurora-1/40 flex items-center justify-center shadow-[0_8px_32px_rgba(0,0,0,0.4)] hover:border-aurora-1/80 transition-colors"
+          style={{
+            boxShadow: "0 0 24px -4px oklch(0.70 0.28 295 / 0.5), 0 8px 32px rgba(0,0,0,0.4)",
+          }}
         >
           {/* Outer glow ring */}
           <span className="absolute inset-0 rounded-full border border-aurora-1/20 scale-110 animate-ping" />
           <AnimatePresence mode="wait">
-            {isOpen
-              ? <motion.div key="close" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.15 }}>
-                  <ChevronDown className="w-6 h-6 text-aurora-1" />
-                </motion.div>
-              : <motion.div key="open" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.15 }}>
-                  <Bot className="w-6 h-6 text-aurora-1" />
-                </motion.div>
-            }
+            {isOpen ? (
+              <motion.div
+                key="close"
+                initial={{ rotate: -90, opacity: 0 }}
+                animate={{ rotate: 0, opacity: 1 }}
+                exit={{ rotate: 90, opacity: 0 }}
+                transition={{ duration: 0.15 }}
+              >
+                <ChevronDown className="w-6 h-6 text-aurora-1" />
+              </motion.div>
+            ) : (
+              <motion.div
+                key="open"
+                initial={{ rotate: 90, opacity: 0 }}
+                animate={{ rotate: 0, opacity: 1 }}
+                exit={{ rotate: -90, opacity: 0 }}
+                transition={{ duration: 0.15 }}
+              >
+                <Bot className="w-6 h-6 text-aurora-1" />
+              </motion.div>
+            )}
           </AnimatePresence>
         </div>
         {/* Tooltip */}

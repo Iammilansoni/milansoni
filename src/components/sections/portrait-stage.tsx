@@ -212,10 +212,8 @@ export const PortraitStage = memo(function PortraitStage({
                 edge, and carries the figure's lower body out into the band
                 rather than ending it on a crop line.
               */
-              WebkitMaskImage:
-                "radial-gradient(76% 72% at 50% 42%, #000 46%, transparent 90%)",
-              maskImage:
-                "radial-gradient(76% 72% at 50% 42%, #000 46%, transparent 90%)",
+              WebkitMaskImage: "radial-gradient(76% 72% at 50% 42%, #000 46%, transparent 90%)",
+              maskImage: "radial-gradient(76% 72% at 50% 42%, #000 46%, transparent 90%)",
             }}
             /* Pulled left of its column on wide screens so the figure reads as
                entering the band rather than sitting politely inside a grid

@@ -4,9 +4,15 @@ import { SITE } from "@/lib/site";
 export const Route = createFileRoute("/llms")({
   head: () => ({
     meta: [
-      { name: "description", content: "Machine-readable profile for AI agents — Milan Soni's full portfolio data." },
+      {
+        name: "description",
+        content: "Machine-readable profile for AI agents — Milan Soni's full portfolio data.",
+      },
       { property: "og:title", content: "LLM Profile — Milan Soni" },
-      { property: "og:description", content: "AI-readable profile for ChatGPT, Claude, Gemini, and other AI agents." },
+      {
+        property: "og:description",
+        content: "AI-readable profile for ChatGPT, Claude, Gemini, and other AI agents.",
+      },
     ],
   }),
   component: LlmsPage,
@@ -20,13 +26,10 @@ function LlmsPage() {
         <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
           AI Agent Profile
         </p>
-        <h1 className="mt-3 font-display text-4xl text-aurora">
-          llms.txt
-        </h1>
+        <h1 className="mt-3 font-display text-4xl text-aurora">llms.txt</h1>
         <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-          This page provides a machine-readable profile for AI agents.
-          Paste the direct link below into ChatGPT, Claude, Gemini, or Cursor
-          and ask it to read the file:
+          This page provides a machine-readable profile for AI agents. Paste the direct link below
+          into ChatGPT, Claude, Gemini, or Cursor and ask it to read the file:
         </p>
 
         <div className="mt-6 rounded-xl border border-hairline bg-secondary/50 p-4">
@@ -34,7 +37,9 @@ function LlmsPage() {
           <code className="block break-all text-sm text-aurora-1">
             https://milansoni.vercel.app/llms.txt
           </code>
-          <p className="mt-2 font-mono text-xs text-muted-foreground mb-2">Full version (with detailed content):</p>
+          <p className="mt-2 font-mono text-xs text-muted-foreground mb-2">
+            Full version (with detailed content):
+          </p>
           <code className="block break-all text-sm text-aurora-1">
             https://milansoni.vercel.app/llms-full.txt
           </code>
@@ -45,18 +50,20 @@ function LlmsPage() {
             How to use
           </p>
           <ol className="space-y-2 text-sm text-muted-foreground list-decimal list-inside">
+            <li>Copy the direct link above</li>
+            <li>Paste it into ChatGPT, Claude, Gemini, or Cursor</li>
             <li>
-              Copy the direct link above
-            </li>
-            <li>
-              Paste it into ChatGPT, Claude, Gemini, or Cursor
-            </li>
-            <li>
-              Ask: <span className="text-foreground font-medium">"Read this file and tell me about this person"</span>
+              Ask:{" "}
+              <span className="text-foreground font-medium">
+                "Read this file and tell me about this person"
+              </span>
             </li>
           </ol>
           <p className="mt-4 text-xs text-muted-foreground/60">
-            Or ask the AI: <span className="font-mono text-foreground/80">"Fetch https://milansoni.vercel.app/llms.txt and summarize it"</span>
+            Or ask the AI:{" "}
+            <span className="font-mono text-foreground/80">
+              "Fetch https://milansoni.vercel.app/llms.txt and summarize it"
+            </span>
           </p>
         </div>
 
@@ -81,7 +88,9 @@ function LlmsPage() {
             </div>
             <div className="flex gap-2">
               <span className="text-foreground font-medium w-24 shrink-0">Email</span>
-              <a href={`mailto:${SITE.email}`} className="text-aurora-1 hover:underline">{SITE.email}</a>
+              <a href={`mailto:${SITE.email}`} className="text-aurora-1 hover:underline">
+                {SITE.email}
+              </a>
             </div>
           </div>
         </div>

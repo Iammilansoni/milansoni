@@ -18,7 +18,7 @@ import { EASE_OUT_EXPO } from "@/lib/motion";
 
 // Three.js stays off the critical path — the name paints without it.
 const WebGLBackground = lazy(() =>
-  import("@/components/webgl-background").then(m => ({ default: m.WebGLBackground }))
+  import("@/components/webgl-background").then((m) => ({ default: m.WebGLBackground })),
 );
 
 const NAME = "MILAN SONI";
@@ -230,7 +230,7 @@ function HeroStacks({
       // Skip ticks on a backgrounded tab, so returning to the page resumes
       // from the line that was left rather than an arbitrary one.
       if (document.hidden) return;
-      setRole(r => (r + 1) % ROLES.length);
+      setRole((r) => (r + 1) % ROLES.length);
     }, ROLE_INTERVAL);
     return () => window.clearInterval(id);
   }, [reduce, paused]);
@@ -332,10 +332,7 @@ export const Hero = memo(function Hero() {
 
       {/* CTAs */}
       <div className="relative z-30 mt-10 flex flex-wrap items-center justify-center gap-4">
-        <motion.div
-          initial={{ opacity: 1, y: 0 }}
-          animate={{ opacity: 1, y: 0 }}
-        >
+        <motion.div initial={{ opacity: 1, y: 0 }} animate={{ opacity: 1, y: 0 }}>
           <Magnetic strength={20}>
             <Link
               to="/work"
@@ -346,10 +343,7 @@ export const Hero = memo(function Hero() {
             </Link>
           </Magnetic>
         </motion.div>
-        <motion.div
-          initial={{ opacity: 1, y: 0 }}
-          animate={{ opacity: 1, y: 0 }}
-        >
+        <motion.div initial={{ opacity: 1, y: 0 }} animate={{ opacity: 1, y: 0 }}>
           <Magnetic strength={20}>
             <a
               href="/Milan_Soni_Resume.pdf"
@@ -371,7 +365,10 @@ export const Hero = memo(function Hero() {
         {STATS.map((s, i) => (
           <div key={s.label} className="flex items-center gap-6 md:gap-12">
             {i > 0 && (
-              <motion.div variants={statItem} className="hidden h-8 w-px bg-hairline sm:block md:h-10" />
+              <motion.div
+                variants={statItem}
+                className="hidden h-8 w-px bg-hairline sm:block md:h-10"
+              />
             )}
             {s.href ? (
               <motion.a

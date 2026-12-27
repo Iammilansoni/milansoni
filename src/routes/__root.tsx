@@ -32,12 +32,17 @@ function NotFoundComponent() {
     <div className="relative flex min-h-screen items-center justify-center px-4">
       <div className="aurora-bg" />
       <div className="relative max-w-md text-center">
-        <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Error 404</p>
+        <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+          Error 404
+        </p>
         <h1 className="mt-3 font-display text-6xl text-aurora">Page not found</h1>
         <p className="mt-4 text-sm text-muted-foreground">
           The page drifted off into the aurora. Let's get you back.
         </p>
-        <a href="/" className="mt-8 inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2 text-sm text-background hover:opacity-90 transition">
+        <a
+          href="/"
+          className="mt-8 inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2 text-sm text-background hover:opacity-90 transition"
+        >
           Return home →
         </a>
       </div>
@@ -45,7 +50,8 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error: cause, reset }: { error: unknown; reset: () => void }) {
+  const error = cause instanceof Error ? cause : new Error(String(cause));
   const router = useRouter();
 
   return (
@@ -60,12 +66,18 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
         </div>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
-            onClick={() => { router.invalidate(); reset(); }}
+            onClick={() => {
+              router.invalidate();
+              reset();
+            }}
             className="rounded-full bg-foreground px-5 py-2 text-sm text-background hover:opacity-90 transition"
           >
             Try again
           </button>
-          <a href="/" className="rounded-full border border-hairline px-5 py-2 text-sm hover:bg-secondary transition">
+          <a
+            href="/"
+            className="rounded-full border border-hairline px-5 py-2 text-sm hover:bg-secondary transition"
+          >
             Go home
           </a>
         </div>
@@ -85,8 +97,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "theme-color", content: "#f9f9fb" },
       { property: "og:site_name", content: SITE.name },
       { property: "og:type", content: "website" },
-      { property: "og:title", content: "Milan Soni Portfolio | Software Engineer & GenAI Engineer" },
-      { property: "og:description", content: "Explore Milan Soni's projects, achievements, AI applications, and software engineering experience." },
+      {
+        property: "og:title",
+        content: "Milan Soni Portfolio | Software Engineer & GenAI Engineer",
+      },
+      {
+        property: "og:description",
+        content:
+          "Explore Milan Soni's projects, achievements, AI applications, and software engineering experience.",
+      },
       { property: "og:image", content: "https://milansoni.vercel.app/og-image.png" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
@@ -116,9 +135,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "manifest", href: "/site.webmanifest" },
       // Feed auto-discovery: readers, aggregators and Google Alerts pick this
       // up without anyone submitting anything.
-      { rel: "alternate", type: "application/rss+xml", href: "/rss.xml", title: "Milan Soni — AI Engineering Notes" },
+      {
+        rel: "alternate",
+        type: "application/rss+xml",
+        href: "/rss.xml",
+        title: "Milan Soni — AI Engineering Notes",
+      },
       { rel: "alternate", type: "text/plain", href: "/llms.txt", title: "LLM-friendly profile" },
-      { rel: "alternate", type: "text/plain", href: "/llms-full.txt", title: "LLM-friendly profile (full)" },
+      {
+        rel: "alternate",
+        type: "text/plain",
+        href: "/llms-full.txt",
+        title: "LLM-friendly profile (full)",
+      },
     ],
     scripts: [
       {
@@ -133,12 +162,32 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             url: "https://milansoni.vercel.app/",
             alumniOf: {
               "@type": "CollegeOrUniversity",
-              name: "Global Institute of Technology"
+              name: "Global Institute of Technology",
             },
             award: "Smart India Hackathon 2023 National Winner",
-            address: { "@type": "PostalAddress", addressLocality: "Churu", addressRegion: "Rajasthan", addressCountry: "IN" },
-            sameAs: [SITE.socials.github, SITE.socials.linkedin, SITE.socials.medium, SITE.socials.instagram],
-            knowsAbout: ["Full Stack Development", "Generative AI", "RAG", "Agentic AI", "LangChain", "FastAPI", "React", "TypeScript", "Python"],
+            address: {
+              "@type": "PostalAddress",
+              addressLocality: "Churu",
+              addressRegion: "Rajasthan",
+              addressCountry: "IN",
+            },
+            sameAs: [
+              SITE.socials.github,
+              SITE.socials.linkedin,
+              SITE.socials.medium,
+              SITE.socials.instagram,
+            ],
+            knowsAbout: [
+              "Full Stack Development",
+              "Generative AI",
+              "RAG",
+              "Agentic AI",
+              "LangChain",
+              "FastAPI",
+              "React",
+              "TypeScript",
+              "Python",
+            ],
           },
           {
             "@context": "https://schema.org",
@@ -148,9 +197,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             description: SITE.description,
             author: {
               "@type": "Person",
-              name: SITE.name
-            }
-          }
+              name: SITE.name,
+            },
+          },
         ]),
       },
     ],

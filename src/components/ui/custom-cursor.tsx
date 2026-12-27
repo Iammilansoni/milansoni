@@ -48,7 +48,7 @@ export function CustomCursor() {
     const onOver = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
       const interactive = !!target?.closest?.(
-        'a, button, [role="button"], input, textarea, select, summary'
+        'a, button, [role="button"], input, textarea, select, summary',
       );
       scale.set(interactive ? 2.5 : 1);
     };

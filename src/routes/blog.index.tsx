@@ -9,8 +9,7 @@ import type { Article } from "@/lib/blog";
 const STATIC_ARTICLES: Article[] = [
   {
     slug: "opentelemetry-fastapi-async-tracing",
-    title:
-      "OpenTelemetry for FastAPI: How I Traced an Async Backend That Looked Fast and Wasn't",
+    title: "OpenTelemetry for FastAPI: How I Traced an Async Backend That Looked Fast and Wasn't",
     description:
       "A hands-on guide to instrumenting a FastAPI service with OpenTelemetry — auto-instrumentation, custom spans, event-loop lag metrics, trace-correlated logs, and sampling. Including the blocking database call that only a trace waterfall could find.",
     publishedAt: "2026-09-03T00:00:00Z",
@@ -27,7 +26,8 @@ const STATIC_ARTICLES: Article[] = [
   },
   {
     slug: "building-multi-agent-ai",
-    title: "How I Built a Production-Grade Multi-Agent AI System That Won a National Hackathon — and What It Taught Me About Real-World GenAI",
+    title:
+      "How I Built a Production-Grade Multi-Agent AI System That Won a National Hackathon — and What It Taught Me About Real-World GenAI",
     description:
       "I built MiningNiti — an AI document intelligence platform for India's coal mining industry — using a multi-agent architecture, RAG-powered chat, and async background processing. Here's every technical and architectural decision that got us there.",
     publishedAt: "2024-03-12T00:00:00Z",
@@ -45,7 +45,8 @@ const STATIC_ARTICLES: Article[] = [
   },
   {
     slug: "hybrid-rag-pipeline-zero-cost",
-    title: "Stop Overpaying for Vector DBs: Building a Production-Ready Hybrid RAG Pipeline for $0/Month",
+    title:
+      "Stop Overpaying for Vector DBs: Building a Production-Ready Hybrid RAG Pipeline for $0/Month",
     description:
       "I replaced Pinecone and Weaviate with pgvector on Supabase's free tier and built a hybrid search pipeline pairing lexical scoring with cosine similarity via Reciprocal Rank Fusion. Here's the architecture, the code, and the gotchas nobody talks about — including why the keyword half was eventually rewritten.",
     publishedAt: "2026-06-29T00:00:00Z",
@@ -63,7 +64,8 @@ const STATIC_ARTICLES: Article[] = [
   },
   {
     slug: "langgraph-multi-agent-state-machine",
-    title: "The State Machine Paradigm: Why I Ditched Linear LLM Chains for LangGraph Multi-Agent Workflows",
+    title:
+      "The State Machine Paradigm: Why I Ditched Linear LLM Chains for LangGraph Multi-Agent Workflows",
     description:
       "LangChain's sequential chains broke down the moment I needed 5 AI agents to collaborate, retry on failure, and share state. LangGraph's state machine model gave me explicit control over agent orchestration.",
     publishedAt: "2026-06-29T00:00:00Z",
@@ -81,7 +83,8 @@ const STATIC_ARTICLES: Article[] = [
   },
   {
     slug: "rsc-streaming-llms-nextjs",
-    title: "RSC + Streaming LLMs: Designing a Zero-Latency AI Dashboard with Next.js Server Actions",
+    title:
+      "RSC + Streaming LLMs: Designing a Zero-Latency AI Dashboard with Next.js Server Actions",
     description:
       "Server Components eliminate the waterfall. Streaming responses eliminate the waiting. Combined, they create AI dashboards that feel instant even when the backend is calling multiple LLM providers.",
     publishedAt: "2026-06-29T00:00:00Z",
@@ -112,7 +115,8 @@ const STATIC_ARTICLES: Article[] = [
   },
   {
     slug: "the-ai-tools-that-will-actually-matter-in-2026-from-a-cs-student-building-real-projects",
-    title: "The AI Tools That Will Actually Matter in 2026 (From a CS Student Building Real Projects)",
+    title:
+      "The AI Tools That Will Actually Matter in 2026 (From a CS Student Building Real Projects)",
     description:
       "Not every AI tool earns a place in your workflow. As a CS student building production projects, here are the tools I keep coming back to and why they stand out.",
     publishedAt: "2025-12-25T12:50:38Z",
@@ -179,7 +183,7 @@ const TAG_CORRECTIONS: Record<string, string> = {
   artificalintelligence: "artificial-intelligence",
   "artifical-intellegence": "artificial-intelligence",
   "artificial-intellegence": "artificial-intelligence",
-  "startupş": "startups",
+  startupş: "startups",
   startup: "startups",
 };
 
@@ -203,9 +207,17 @@ export const Route = createFileRoute("/blog/")({
   head: () => ({
     meta: [
       { title: "Articles & Insights | Milan Soni" },
-      { name: "description", content: "Thoughts on Software Engineering, Full Stack Development, AI, GenAI, RAG Systems, Career Growth, and Real-World Projects." },
+      {
+        name: "description",
+        content:
+          "Thoughts on Software Engineering, Full Stack Development, AI, GenAI, RAG Systems, Career Growth, and Real-World Projects.",
+      },
       { property: "og:title", content: "Articles & Insights | Milan Soni" },
-      { property: "og:description", content: "Thoughts on Software Engineering, Full Stack Development, AI, GenAI, RAG Systems, Career Growth, and Real-World Projects." },
+      {
+        property: "og:description",
+        content:
+          "Thoughts on Software Engineering, Full Stack Development, AI, GenAI, RAG Systems, Career Growth, and Real-World Projects.",
+      },
       { property: "og:url", content: "https://milansoni.vercel.app/blog" },
     ],
     links: [{ rel: "canonical", href: "https://milansoni.vercel.app/blog" }],
@@ -250,9 +262,11 @@ function BlogIndex() {
             };
           });
           // Keep local articles, replace Medium articles with live data
-          const localArticles = STATIC_ARTICLES.filter(a => a.source === "local");
+          const localArticles = STATIC_ARTICLES.filter((a) => a.source === "local");
           const merged = [...localArticles, ...live];
-          merged.sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
+          merged.sort(
+            (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
+          );
           setPosts(merged);
         }
         // If fetch fails or returns empty, STATIC_ARTICLES remains
@@ -267,12 +281,12 @@ function BlogIndex() {
 
   const allCategories = useMemo(() => {
     const cats = new Set<string>();
-    posts.forEach(p => p.categories.forEach(c => cats.add(c)));
+    posts.forEach((p) => p.categories.forEach((c) => cats.add(c)));
     return Array.from(cats);
   }, [posts]);
 
   const filteredPosts = useMemo(() => {
-    return posts.filter(post => {
+    return posts.filter((post) => {
       const matchesSearch =
         post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
         post.description.toLowerCase().includes(searchQuery.toLowerCase());
@@ -289,9 +303,12 @@ function BlogIndex() {
         <Reveal>
           <div className="max-w-3xl">
             <p className="font-mono text-xs uppercase tracking-widest text-aurora">Writing</p>
-            <h1 className="mt-4 font-display text-5xl md:text-7xl">Articles & <span className="text-muted-foreground">Insights</span></h1>
+            <h1 className="mt-4 font-display text-5xl md:text-7xl">
+              Articles & <span className="text-muted-foreground">Insights</span>
+            </h1>
             <p className="mt-6 text-lg text-muted-foreground">
-              Thoughts on Software Engineering, Full Stack Development, AI, GenAI, RAG Systems, Career Growth, and Real-World Projects.
+              Thoughts on Software Engineering, Full Stack Development, AI, GenAI, RAG Systems,
+              Career Growth, and Real-World Projects.
             </p>
           </div>
         </Reveal>
@@ -304,7 +321,7 @@ function BlogIndex() {
                 type="text"
                 placeholder="Search articles..."
                 value={searchQuery}
-                onChange={e => setSearchQuery(e.target.value)}
+                onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full bg-secondary/50 border border-hairline rounded-full pl-11 pr-4 py-2.5 text-sm focus:outline-none focus:border-aurora transition-colors"
               />
             </div>
@@ -312,15 +329,15 @@ function BlogIndex() {
             <div className="flex flex-wrap gap-2 overflow-x-auto pb-2 scrollbar-none">
               <button
                 onClick={() => setSelectedCategory(null)}
-                className={`whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider transition-colors border ${selectedCategory === null ? 'bg-foreground text-background border-foreground' : 'bg-transparent border-hairline text-muted-foreground hover:border-aurora'}`}
+                className={`whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider transition-colors border ${selectedCategory === null ? "bg-foreground text-background border-foreground" : "bg-transparent border-hairline text-muted-foreground hover:border-aurora"}`}
               >
                 All
               </button>
-              {allCategories.map(c => (
+              {allCategories.map((c) => (
                 <button
                   key={c}
                   onClick={() => setSelectedCategory(c)}
-                  className={`whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider transition-colors border ${selectedCategory === c ? 'bg-foreground text-background border-foreground' : 'bg-transparent border-hairline text-muted-foreground hover:border-aurora'}`}
+                  className={`whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider transition-colors border ${selectedCategory === c ? "bg-foreground text-background border-foreground" : "bg-transparent border-hairline text-muted-foreground hover:border-aurora"}`}
                 >
                   {c}
                 </button>
@@ -338,11 +355,12 @@ function BlogIndex() {
             </div>
           ) : filteredPosts.length === 0 ? (
             <div className="glass rounded-2xl p-10 text-center">
-              <p className="text-muted-foreground">
-                No articles found matching your criteria.
-              </p>
+              <p className="text-muted-foreground">No articles found matching your criteria.</p>
               <button
-                onClick={() => { setSearchQuery(""); setSelectedCategory(null); }}
+                onClick={() => {
+                  setSearchQuery("");
+                  setSelectedCategory(null);
+                }}
                 className="mt-4 text-sm text-aurora hover:underline"
               >
                 Clear filters

@@ -10,7 +10,10 @@ import { cn } from "@/lib/utils";
 export function MSLogo({ className, size = 36 }: { className?: string; size?: number }) {
   return (
     <span
-      className={cn("inline-flex items-center justify-center shrink-0 overflow-hidden rounded-sm", className)}
+      className={cn(
+        "inline-flex items-center justify-center shrink-0 overflow-hidden rounded-sm",
+        className,
+      )}
       style={{ width: size, height: size }}
     >
       <img
@@ -47,8 +50,8 @@ export function MSLogoSVG({ className, size = 32 }: { className?: string; size?:
     >
       <defs>
         <linearGradient id={`${uid}-g`} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%"   stopColor="#c084fc" />
-          <stop offset="50%"  stopColor="#818cf8" />
+          <stop offset="0%" stopColor="#c084fc" />
+          <stop offset="50%" stopColor="#818cf8" />
           <stop offset="100%" stopColor="#22d3ee" />
         </linearGradient>
         <filter id={`${uid}-glow`} x="-30%" y="-30%" width="160%" height="160%">
@@ -60,7 +63,13 @@ export function MSLogoSVG({ className, size = 32 }: { className?: string; size?:
         </filter>
       </defs>
 
-      <g filter={`url(#${uid}-glow)`} stroke={`url(#${uid}-g)`} strokeLinecap="round" strokeLinejoin="round" fill="none">
+      <g
+        filter={`url(#${uid}-glow)`}
+        stroke={`url(#${uid}-g)`}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        fill="none"
+      >
         {/* M — italic script with thick/thin variation via multiple strokes */}
         {/* Thin entry hairline */}
         <path d="M 8,60 C 8,50 9,36 11,20 C 12,12 13,7 14,5" strokeWidth="1.4" />
@@ -77,11 +86,17 @@ export function MSLogoSVG({ className, size = 32 }: { className?: string; size?:
         <path d="M 42,63 C 46,56 50,44 54,30 C 56,22 58,14 60,8" strokeWidth="1.4" />
 
         {/* S upper curve — moderate thickness */}
-        <path d="M 60,8 C 62,5 66,4 70,5 C 74,6 76,10 74,14 C 72,17 68,18 64,17" strokeWidth="3.8" />
+        <path
+          d="M 60,8 C 62,5 66,4 70,5 C 74,6 76,10 74,14 C 72,17 68,18 64,17"
+          strokeWidth="3.8"
+        />
         {/* S middle crossover — thin hairline */}
         <path d="M 64,17 C 61,18 59,22 61,26" strokeWidth="1.3" />
         {/* S lower body — thick */}
-        <path d="M 61,26 C 65,29 71,32 75,37 C 79,42 77,50 72,56 C 67,61 60,62 55,58" strokeWidth="4.2" />
+        <path
+          d="M 61,26 C 65,29 71,32 75,37 C 79,42 77,50 72,56 C 67,61 60,62 55,58"
+          strokeWidth="4.2"
+        />
         {/* S exit tail — thin */}
         <path d="M 55,58 C 53,56 52,53 53,50" strokeWidth="1.3" />
       </g>

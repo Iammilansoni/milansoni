@@ -56,7 +56,7 @@ const STAGES: Stage[] = [
       "Fusion: Reciprocal Rank Fusion at k=60, which merges two ranked lists without needing their scores to be on a comparable scale.",
       "Over-fetch 20 candidates here, so the reranker downstream has something to actually choose between.",
     ],
-    note: "The lexical arm is full-text search, not BM25. Everyone writes \"hybrid BM25 + vector\"; real BM25 needs an extension like pg_search. It started as pg_trgm trigram similarity and had to be replaced — a three-token question like \"methane limits?\" scored into the floor against a 1,000-word chunk.",
+    note: 'The lexical arm is full-text search, not BM25. Everyone writes "hybrid BM25 + vector"; real BM25 needs an extension like pg_search. It started as pg_trgm trigram similarity and had to be replaced — a three-token question like "methane limits?" scored into the floor against a 1,000-word chunk.',
     tech: ["pgvector", "HNSW", "GIN tsvector", "RRF k=60"],
     source: { label: "MiningNiti", href: "/work/miningniti" },
   },
@@ -151,7 +151,7 @@ const STAGES: Stage[] = [
   },
 ];
 
-const byId = (id: string) => STAGES.find(s => s.id === id)!;
+const byId = (id: string) => STAGES.find((s) => s.id === id)!;
 
 /** Long enough to actually read a panel, not so long the tour looks stalled. */
 const AUTO_ADVANCE_MS = 5200;
@@ -165,7 +165,7 @@ export function SystemsLab() {
   const sectionRef = useRef<HTMLElement>(null);
   const lastPointer = useRef({ x: -1, y: -1 });
   const active = byId(activeId);
-  const activeIndex = STAGES.findIndex(s => s.id === activeId);
+  const activeIndex = STAGES.findIndex((s) => s.id === activeId);
   const reduce = useReducedMotion();
 
   /**
@@ -218,8 +218,8 @@ export function SystemsLab() {
     const id = window.setInterval(() => {
       // A backgrounded tab would otherwise burn through every stage unseen.
       if (document.hidden) return;
-      setActiveId(cur => {
-        const i = STAGES.findIndex(s => s.id === cur);
+      setActiveId((cur) => {
+        const i = STAGES.findIndex((s) => s.id === cur);
         return STAGES[(i + 1) % STAGES.length].id;
       });
     }, AUTO_ADVANCE_MS);
@@ -282,11 +282,12 @@ export function SystemsLab() {
               <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
                 {running ? "Auto-touring" : touring ? "Paused" : "Manual"}
                 <span className="mx-2 text-muted-foreground/40">·</span>
-                Stage {String(activeIndex + 1).padStart(2, "0")} / {String(STAGES.length).padStart(2, "0")}
+                Stage {String(activeIndex + 1).padStart(2, "0")} /{" "}
+                {String(STAGES.length).padStart(2, "0")}
               </span>
               <button
                 type="button"
-                onClick={() => setTouring(t => !t)}
+                onClick={() => setTouring((t) => !t)}
                 aria-pressed={touring}
                 className="inline-flex items-center gap-1.5 rounded-full border border-hairline px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:border-accent/40 hover:text-accent"
               >

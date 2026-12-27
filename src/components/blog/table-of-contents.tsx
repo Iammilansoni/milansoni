@@ -57,7 +57,7 @@ export function TableOfContents({ markdown }: { markdown: string }) {
           }
         }
       },
-      { rootMargin: "-80px 0px -80% 0px", threshold: 0 }
+      { rootMargin: "-80px 0px -80% 0px", threshold: 0 },
     );
 
     for (const heading of headings) {
@@ -89,7 +89,7 @@ export function TableOfContents({ markdown }: { markdown: string }) {
               h.level === 3 && "ml-3",
               activeId === h.id
                 ? "text-aurora-1 border-aurora-1 font-medium bg-aurora-1/5 rounded-r-lg"
-                : "text-muted-foreground border-transparent hover:text-foreground hover:border-hairline/50"
+                : "text-muted-foreground border-transparent hover:text-foreground hover:border-hairline/50",
             )}
           >
             {h.text}
@@ -114,7 +114,7 @@ export function TableOfContents({ markdown }: { markdown: string }) {
           <ChevronDown
             className={cn(
               "w-4 h-4 text-muted-foreground transition-transform",
-              isMobileOpen && "rotate-180"
+              isMobileOpen && "rotate-180",
             )}
           />
         </button>

@@ -19,7 +19,8 @@ const STATIC_POSTS: MediumPost[] = [
     categories: ["llm", "ai-agent", "software-development", "artificial-intelligence", "startups"],
   },
   {
-    title: "The AI Tools That Will Actually Matter in 2026 (From a CS Student Building Real Projects)",
+    title:
+      "The AI Tools That Will Actually Matter in 2026 (From a CS Student Building Real Projects)",
     link: "https://medium.com/@milansoni96946/the-ai-tools-that-will-actually-matter-in-2026-from-a-cs-student-building-real-projects-9738974469d6",
     pubDate: "2025-12-25 12:50:38",
     description:
@@ -31,8 +32,13 @@ const STATIC_POSTS: MediumPost[] = [
     link: "https://medium.com/@milansoni96946/vibe-coding-is-dead-i-learned-this-instead-and-it-changed-everything-16189bb2c5d9",
     pubDate: "2025-12-25 12:12:21",
     description:
-      "I stopped \"vibing\" through code and started engineering deliberately. Here is the mindset shift that separated my side projects from production-grade software.",
-    categories: ["web-development", "artificial-intelligence", "software-development", "generative-ai-tools"],
+      'I stopped "vibing" through code and started engineering deliberately. Here is the mindset shift that separated my side projects from production-grade software.',
+    categories: [
+      "web-development",
+      "artificial-intelligence",
+      "software-development",
+      "generative-ai-tools",
+    ],
   },
   {
     title: "Complete Guide to Building a Production-Ready Travel Booking Website with Next.js",
@@ -64,7 +70,7 @@ const TAG_CORRECTIONS: Record<string, string> = {
   artificalintelligence: "artificial-intelligence",
   "artifical-intellegence": "artificial-intelligence",
   "artificial-intellegence": "artificial-intelligence",
-  "startupş": "startups",
+  startupş: "startups",
   startup: "startups",
 };
 
@@ -103,14 +109,14 @@ export const fetchMediumPosts = createServerFn({ method: "GET" }).handler(
         return STATIC_POSTS;
       }
 
-type MediumRssItem = {
-  title: string;
-  link: string;
-  pubDate: string;
-  description?: string;
-  content?: string;
-  categories?: unknown;
-};
+      type MediumRssItem = {
+        title: string;
+        link: string;
+        pubDate: string;
+        description?: string;
+        content?: string;
+        categories?: unknown;
+      };
 
       return json.items.slice(0, 9).map((item: MediumRssItem) => {
         const categories = normalizeCategories(item.categories);

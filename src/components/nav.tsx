@@ -3,7 +3,14 @@ import { useEffect, useState } from "react";
 import { NAV, SITE } from "@/lib/site";
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import { Menu, Search } from "lucide-react";
-import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetDescription, SheetClose } from "@/components/ui/sheet";
+import {
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+  SheetTitle,
+  SheetDescription,
+  SheetClose,
+} from "@/components/ui/sheet";
 import { MSLogo } from "@/components/ui/ms-logo";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 
@@ -41,14 +48,19 @@ export function Nav({ onOpenCommand }: { onOpenCommand: () => void }) {
             scrolled ? "shadow-elevated bg-background/60" : ""
           }`}
         >
-          <Link to="/" className="flex items-center gap-2.5 pl-1 pr-3" aria-label="Milan Soni — Home">
+          <Link
+            to="/"
+            className="flex items-center gap-2.5 pl-1 pr-3"
+            aria-label="Milan Soni — Home"
+          >
             <MSLogo size={30} />
             <span className="font-display text-lg leading-none hidden sm:block">{SITE.name}</span>
           </Link>
 
           <nav className="hidden md:flex items-center gap-1 text-sm">
             {NAV.slice(1).map((item) => {
-              const active = location.pathname === item.to ||
+              const active =
+                location.pathname === item.to ||
                 (item.to !== "/" && location.pathname.startsWith(item.to));
               return (
                 <Link
@@ -73,7 +85,9 @@ export function Nav({ onOpenCommand }: { onOpenCommand: () => void }) {
               className="hidden sm:inline-flex items-center gap-2 text-xs text-muted-foreground border border-hairline rounded-full px-3 py-1.5 hover:text-foreground hover:bg-secondary transition"
             >
               <span>Search</span>
-              <kbd className="font-mono text-[10px] bg-secondary border border-hairline rounded px-1 py-0.5">⌘K</kbd>
+              <kbd className="font-mono text-[10px] bg-secondary border border-hairline rounded px-1 py-0.5">
+                ⌘K
+              </kbd>
             </button>
             <Link
               to="/contact"
@@ -98,10 +112,13 @@ export function Nav({ onOpenCommand }: { onOpenCommand: () => void }) {
               >
                 <div>
                   <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
-                  <SheetDescription className="sr-only">Access links to different pages</SheetDescription>
+                  <SheetDescription className="sr-only">
+                    Access links to different pages
+                  </SheetDescription>
                   <nav className="mt-12 flex flex-col gap-2">
                     {NAV.map((item) => {
-                      const active = location.pathname === item.to ||
+                      const active =
+                        location.pathname === item.to ||
                         (item.to !== "/" && location.pathname.startsWith(item.to));
                       return (
                         <SheetClose asChild key={item.to}>

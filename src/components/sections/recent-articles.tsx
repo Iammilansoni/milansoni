@@ -9,7 +9,8 @@ import type { Article } from "@/lib/blog";
 const STATIC_RECENT: Article[] = [
   {
     slug: "building-multi-agent-ai",
-    title: "How I Built a Production-Grade Multi-Agent AI System That Won a National Hackathon — and What It Taught Me About Real-World GenAI",
+    title:
+      "How I Built a Production-Grade Multi-Agent AI System That Won a National Hackathon — and What It Taught Me About Real-World GenAI",
     description:
       "I built MiningNiti — an AI document intelligence platform for India's coal mining industry — using a multi-agent architecture, RAG-powered chat, and async background processing.",
     publishedAt: "2024-03-12T00:00:00Z",
@@ -35,7 +36,8 @@ const STATIC_RECENT: Article[] = [
   },
   {
     slug: "the-ai-tools-that-will-actually-matter-in-2026-from-a-cs-student-building-real-projects",
-    title: "The AI Tools That Will Actually Matter in 2026 (From a CS Student Building Real Projects)",
+    title:
+      "The AI Tools That Will Actually Matter in 2026 (From a CS Student Building Real Projects)",
     description:
       "Not every AI tool earns a place in your workflow. As a CS student building production projects, here are the tools I keep coming back to and why they stand out.",
     publishedAt: "2025-12-25T12:50:38Z",
@@ -52,7 +54,7 @@ const TAG_CORRECTIONS: Record<string, string> = {
   artificalintelligence: "artificial-intelligence",
   "artifical-intellegence": "artificial-intelligence",
   "artificial-intellegence": "artificial-intelligence",
-  "startupş": "startups",
+  startupş: "startups",
   startup: "startups",
 };
 
@@ -108,7 +110,10 @@ export function RecentArticles() {
             categories?: unknown;
           };
           const live: Article[] = json.items.slice(0, 2).map((item: MediumRssItem) => {
-            const slug = item.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+            const slug = item.title
+              .toLowerCase()
+              .replace(/[^a-z0-9]+/g, "-")
+              .replace(/(^-|-$)/g, "");
             const categories = normalizeTags(item.categories);
             return {
               slug,

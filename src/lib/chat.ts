@@ -152,16 +152,39 @@ type ChatPayload = {
 
 function fallbackChatAnswer(message: string): string {
   const q = message.toLowerCase();
-  if (q.includes("open") || q.includes("work") || q.includes("role") || q.includes("relocat") || q.includes("hire")) {
+  if (
+    q.includes("open") ||
+    q.includes("work") ||
+    q.includes("role") ||
+    q.includes("relocat") ||
+    q.includes("hire")
+  ) {
     return "Yes — I graduated with a B.Tech in CSE (7.99 CGPA) in May 2026 and I'm immediately available for full-time Entry-Level AI, Python Backend (FastAPI/PostgreSQL), Full Stack (TS + Python), or SDE-1 roles across Bengaluru, Hyderabad, Pune, Delhi NCR, Jaipur, or Remote. Reach me at milansoni96946@gmail.com.";
   }
-  if (q.includes("hackathon") || q.includes("sih") || q.includes("award") || q.includes("paper") || q.includes("research")) {
+  if (
+    q.includes("hackathon") ||
+    q.includes("sih") ||
+    q.includes("award") ||
+    q.includes("paper") ||
+    q.includes("research")
+  ) {
     return "My team won Smart India Hackathon (SIH) 2023 at the national level (Ministry of Coal, top 1% of 44,000+ teams). I'm also a co-author on the Scopus-indexed PiCET-2026 paper (IET Proceedings) on early LMS dropout prediction, which I implemented end-to-end in HATF Early Warning.";
   }
-  if (q.includes("skill") || q.includes("stack") || q.includes("ai") || q.includes("genai") || q.includes("rag")) {
+  if (
+    q.includes("skill") ||
+    q.includes("stack") ||
+    q.includes("ai") ||
+    q.includes("genai") ||
+    q.includes("rag")
+  ) {
     return "My core stack is Python, FastAPI, SQLAlchemy 2.0, PostgreSQL (pgvector HNSW, tsvector GIN, Row-Level Security), Redis, TypeScript, React/Next.js, and Docker/GitHub Actions. On the AI side, I build hybrid RAG pipelines, deterministic CI retrieval evals, structured JSON extraction, and multi-provider LLM failover (also 7 merged PRs in the 91k★ OmniRoute AI gateway).";
   }
-  if (q.includes("project") || q.includes("miningniti") || q.includes("nlpforge") || q.includes("hatf")) {
+  if (
+    q.includes("project") ||
+    q.includes("miningniti") ||
+    q.includes("nlpforge") ||
+    q.includes("hatf")
+  ) {
     return "My flagship projects are: (1) MiningNiti — 5-agent compliance & hybrid RAG platform on pgvector with CI-gated retrieval evals (91 core pytest tests, 38 endpoints, live at miningniti.vercel.app); (2) NLPForge — async FastAPI NL-to-API router with PostgreSQL RLS across 43 endpoints (80% top-1, 98% precision, 94 pytest tests); and (3) HATF Early Warning — PyTorch causal CNN-LSTM product implementing our PiCET-2026 paper.";
   }
   return "I'm Milan Soni, a 2026 B.Tech CSE grad building production Python/FastAPI backends, hybrid RAG pipelines, and TypeScript/Next.js apps (backed by 3 software internships, SIH 2023 National Win, and 7 merged PRs in OmniRoute). Ask about my projects, stack, or reach me directly at milansoni96946@gmail.com!";
@@ -187,12 +210,10 @@ ${payload.articleContext.slice(0, 8000)}
 ==== END ARTICLE CONTEXT ====`
     : MILAN_CONTEXT;
 
-  const history = (payload.history || [])
-    .slice(-6)
-    .map((m) => ({
-      role: m.role === "user" ? "user" : "model",
-      parts: [{ text: m.text }],
-    }));
+  const history = (payload.history || []).slice(-6).map((m) => ({
+    role: m.role === "user" ? "user" : "model",
+    parts: [{ text: m.text }],
+  }));
 
   for (const modelName of ["gemini-2.5-flash", "gemini-2.0-flash"]) {
     try {
@@ -204,7 +225,7 @@ ${payload.articleContext.slice(0, 8000)}
       const result = await Promise.race([
         chat.sendMessage(payload.message),
         new Promise<never>((_, reject) =>
-          setTimeout(() => reject(new Error("Gemini timeout")), 7500)
+          setTimeout(() => reject(new Error("Gemini timeout")), 7500),
         ),
       ]);
       const reply = result.response.text()?.trim();
@@ -218,6 +239,5 @@ ${payload.articleContext.slice(0, 8000)}
 }
 
 export const sendChatMessage = createServerFn({ method: "POST" })
-  .inputValidator((d: ChatPayload) => d)
+  .validator((d: ChatPayload) => d)
   .handler(({ data }) => handleChat(data));
-
