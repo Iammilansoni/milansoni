@@ -20,7 +20,7 @@ const CustomNode = ({ data }: { data: (typeof initialNodes)[number]["data"] }) =
     >
       <Handle type="target" position={Position.Top} className="w-2 h-2 bg-aurora-1! border-0" />
       <div
-        className={`p-2 rounded-lg ${data.isActive ? "bg-aurora-1 text-white" : "bg-aurora-1/10 text-aurora-1"} transition-colors duration-300`}
+        className={`p-2 rounded-lg ${data.isActive ? "bg-aurora-1 text-primary-foreground" : "bg-aurora-1/10 text-aurora-1"} transition-colors duration-300`}
       >
         {Icon && <Icon className="w-5 h-5" />}
       </div>
@@ -104,7 +104,7 @@ const initialNodes = [
 ];
 
 const edgeStyle = { stroke: "var(--muted-foreground)", strokeWidth: 2, opacity: 0.2 };
-const activeEdgeStyle = { stroke: "#a855f7", strokeWidth: 3, opacity: 1 };
+const activeEdgeStyle = { stroke: "var(--accent)", strokeWidth: 3, opacity: 1 };
 
 const initialEdges = [
   {
@@ -247,7 +247,7 @@ export function ArchitectureGraph() {
 
       <div className="relative z-10 p-6 md:p-8 flex flex-col h-full">
         <Reveal>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+          <div className="flex flex-col xl:items-start justify-between gap-6 mb-8">
             <div>
               <p className="font-mono text-xs uppercase tracking-widest text-aurora-1 mb-2">
                 Interactive Node Graph
@@ -256,8 +256,8 @@ export function ArchitectureGraph() {
                 MiningNiti Multi-Agent Pipeline.
               </h2>
             </div>
-            <div className="flex items-center gap-4 bg-secondary/50 backdrop-blur border border-hairline rounded-full pl-6 pr-2 py-2 w-full md:w-auto">
-              <span className="font-mono text-xs text-muted-foreground mr-4 truncate max-w-[200px] md:max-w-xs">
+            <div className="flex items-center gap-4 bg-secondary/50 backdrop-blur border border-hairline rounded-xl flex-wrap p-3 w-full">
+              <span className="font-mono text-xs text-muted-foreground flex-1 min-w-[120px]">
                 {stepText}
               </span>
               <Button
@@ -276,7 +276,7 @@ export function ArchitectureGraph() {
           </div>
         </Reveal>
 
-        <div className="w-full h-[500px] bg-foreground/[0.03] border border-hairline rounded-2xl overflow-hidden backdrop-blur-sm relative">
+        <div className="w-full h-[260px] md:h-[400px] bg-foreground/[0.03] border border-hairline rounded-2xl overflow-hidden backdrop-blur-sm relative">
           <ReactFlow
             nodes={nodes}
             edges={edges}
@@ -285,6 +285,10 @@ export function ArchitectureGraph() {
             nodeTypes={nodeTypes}
             fitView
             fitViewOptions={{ padding: 0.2 }}
+            minZoom={0.18}
+            zoomOnScroll={false}
+            preventScrolling={false}
+            panOnDrag={false}
             proOptions={{ hideAttribution: true }}
             className="react-flow-glass"
           >

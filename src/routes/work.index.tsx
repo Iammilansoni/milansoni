@@ -1,5 +1,5 @@
-import {createFileRoute} from "@tanstack/react-router"
-import {FeaturedProjects} from "@/components/sections/featured-projects"
+import { createFileRoute } from "@tanstack/react-router";
+import { FeaturedProjects } from "@/components/sections/featured-projects";
 export const Route = createFileRoute("/work/")({
   head: () => ({
     meta: [
@@ -22,4 +22,6 @@ export const Route = createFileRoute("/work/")({
   component: WorkIndex,
 });
 
-function WorkIndex(){return <FeaturedProjects archive/>}
+function WorkIndex() {
+  return <FeaturedProjects archive />;
+}

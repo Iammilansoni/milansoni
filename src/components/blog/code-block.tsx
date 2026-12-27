@@ -1,4 +1,4 @@
-import { useState, useCallback, type ReactNode } from "react";
+import { useState, useRef, useCallback, type ReactNode } from "react";
 import { Check, Copy } from "lucide-react";
 
 const LANGUAGE_LABELS: Record<string, string> = {
@@ -44,17 +44,17 @@ export function CodeBlock({
   children: ReactNode;
   className?: string;
 }) {
+  const block = useRef<HTMLElement>(null);
   const [copied, setCopied] = useState(false);
 
   const language = className?.replace("language-", "") || "text";
   const label = FILENAME_HINTS[language] || LANGUAGE_LABELS[language] || language.toUpperCase();
 
-  const handleCopy = useCallback(() => {
-    const text = typeof children === "string" ? children : "";
-    navigator.clipboard.writeText(text);
+  const handleCopy = useCallback(async () => {
+    await navigator.clipboard.writeText(block.current?.textContent || "");
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
-  }, [children]);
+  }, []);
 
   return (
     <div className="relative group my-8 rounded-xl border border-hairline overflow-hidden bg-[#0d0d12]">
@@ -83,7 +83,7 @@ export function CodeBlock({
       </div>
       {/* Code content */}
       <pre className="p-4 overflow-x-auto text-sm leading-relaxed m-0 border-0 bg-transparent">
-        <code className={className} {...props}>
+        <code ref={block} className={className} {...props}>
           {children}
         </code>
       </pre>

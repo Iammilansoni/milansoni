@@ -240,7 +240,7 @@ function ArticlePage() {
         <div className="aurora-bg opacity-30" />
 
         {/* Hero Section */}
-        <header className="relative mx-auto max-w-4xl px-6 pt-32 pb-8">
+        <header className="relative mx-auto max-w-4xl px-6 pt-10 md:pt-20 pb-8">
           <Reveal>
             <Link
               to="/blog"
@@ -337,7 +337,7 @@ function ArticlePage() {
                 <div className="relative w-full h-64 md:h-[400px] rounded-3xl overflow-hidden border border-hairline/60 shadow-elevated">
                   <div className="absolute inset-0 bg-background/10 mix-blend-overlay z-10 pointer-events-none" />
                   <img
-                    src={article.coverImage}
+                    src={article.coverImage.replace(/\.png$/, ".webp")}
                     alt={article.title}
                     className="w-full h-full object-cover"
                   />
@@ -389,7 +389,7 @@ function ArticlePage() {
           <article className="flex-1 min-w-0 max-w-3xl">
             <Reveal>
               <div
-                className="prose prose-invert prose-lg max-w-none
+                className="prose dark:prose-invert prose-lg max-w-none
                 prose-headings:font-display prose-headings:font-normal prose-headings:tracking-tight
                 prose-h2:text-3xl prose-h2:mt-16 prose-h2:mb-6 prose-h2:border-b prose-h2:border-hairline/50 prose-h2:pb-4
                 prose-h3:text-2xl prose-h3:mt-10 prose-h3:text-aurora-2
@@ -409,48 +409,43 @@ function ArticlePage() {
                   remarkPlugins={[remarkGfm]}
                   rehypePlugins={[rehypeHighlight]}
                   components={{
-                    code: ({ className, children, ...props }) => {
+                    table: ({ children }) => (
+                      <div
+                        className="overflow-x-auto"
+                        tabIndex={0}
+                        role="region"
+                        aria-label="Article table"
+                      >
+                        <table>{children}</table>
+                      </div>
+                    ),
+                    pre: ({ children }) => <div className="overflow-x-auto">{children}</div>,
+                    code: ({ className, children }) => {
                       const isBlock = className?.includes("language-");
                       if (isBlock) {
-                        return (
-                          <CodeBlock className={className} {...props}>
-                            {children}
-                          </CodeBlock>
-                        );
+                        return <CodeBlock className={className}>{children}</CodeBlock>;
                       }
-                      return (
-                        <code className={className} {...props}>
-                          {children}
-                        </code>
-                      );
+                      return <code className={className}>{children}</code>;
                     },
-                    h2: ({ children, ...props }) => {
+                    h2: ({ children }) => {
                       const text = typeof children === "string" ? children : "";
                       const id = text
                         .toLowerCase()
-                        .replace(/[^a-z09\s-]/g, "")
+                        .replace(/[^a-z0-9\s-]/g, "")
                         .replace(/\s+/g, "-")
                         .replace(/-+/g, "-")
                         .replace(/(^-|-$)/g, "");
-                      return (
-                        <h2 id={id} {...props}>
-                          {children}
-                        </h2>
-                      );
+                      return <h2 id={id}>{children}</h2>;
                     },
-                    h3: ({ children, ...props }) => {
+                    h3: ({ children }) => {
                       const text = typeof children === "string" ? children : "";
                       const id = text
                         .toLowerCase()
-                        .replace(/[^a-z09\s-]/g, "")
+                        .replace(/[^a-z0-9\s-]/g, "")
                         .replace(/\s+/g, "-")
                         .replace(/-+/g, "-")
                         .replace(/(^-|-$)/g, "");
-                      return (
-                        <h3 id={id} {...props}>
-                          {children}
-                        </h3>
-                      );
+                      return <h3 id={id}>{children}</h3>;
                     },
                   }}
                 >

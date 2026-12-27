@@ -1,6 +1,12 @@
-import {useState,useRef,useEffect} from "react"
+import { useState, useRef, useEffect } from "react";
 import { ArrowLeft, ArrowRight, RotateCcw, ArrowDown } from "lucide-react";
-import {Dialog, DialogTrigger, DialogContent, DialogTitle, DialogDescription} from "@/components/ui/dialog"
+import {
+  Dialog,
+  DialogTrigger,
+  DialogContent,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
 
 type Stage = {
   id: string;
@@ -140,111 +146,230 @@ const STAGES: Stage[] = [
   },
 ];
 
-const walkthrough=[
- ["Which rule covers methane limits?","The pipeline checks the question before it spends time on retrieval.",["Subject","methane"],["Intent","find a rule"]],
- ["Find the right passages","Vector search finds related language. Full-text search catches precise clause numbers.",["Semantic","768 dimensions"],["Lexical","30 CFR 75.323"]],
- ["Read the shortlist again","A cross-encoder reads the question alongside each candidate. Only the five most relevant passages move forward.",["Candidates","20 passages"],["Context","5 passages"]],
- ["Choose a path","At upload, a classifier identifies the document type. A safety regulation takes a different path from an equipment manual.",["Classification","Safety"],["Route","Hazard review"]],
- ["Run independent checks","The safety, entity and summary agents work in parallel. A separate auditor compares clauses on request.",["Parallel","3 analyses"],["On demand","Compliance"]],
- ["Keep the source in view","The answer must point back to a document and page. If the passage lacks the requested evidence, the system says so.",["Evidence","30 CFR 75.323"],["Output","Cited passage"]],
- ["Test retrieval separately","A regression on the labelled set blocks the build. Generation quality gets its own evaluation.",["Recall@5","0.958 / floor 0.85"],["CI retrieval","Pass · 12 queries"]]
-] as const
+const walkthrough = [
+  [
+    "Which rule covers methane limits?",
+    "The pipeline checks the question before it spends time on retrieval.",
+    ["Subject", "methane"],
+    ["Intent", "find a rule"],
+  ],
+  [
+    "Find the right passages",
+    "Vector search finds related language. Full-text search catches precise clause numbers.",
+    ["Semantic", "768 dimensions"],
+    ["Lexical", "30 CFR 75.323"],
+  ],
+  [
+    "Read the shortlist again",
+    "A cross-encoder reads the question alongside each candidate. Only the five most relevant passages move forward.",
+    ["Candidates", "20 passages"],
+    ["Context", "5 passages"],
+  ],
+  [
+    "Choose a path",
+    "At upload, a classifier identifies the document type. A safety regulation takes a different path from an equipment manual.",
+    ["Classification", "Safety"],
+    ["Route", "Hazard review"],
+  ],
+  [
+    "Run independent checks",
+    "The safety, entity and summary agents work in parallel. A separate auditor compares clauses on request.",
+    ["Parallel", "3 analyses"],
+    ["On demand", "Compliance"],
+  ],
+  [
+    "Keep the source in view",
+    "The answer must point back to a document and page. If the passage lacks the requested evidence, the system says so.",
+    ["Evidence", "30 CFR 75.323"],
+    ["Output", "Cited passage"],
+  ],
+  [
+    "Test retrieval separately",
+    "A regression on the labelled set blocks the build. Generation quality gets its own evaluation.",
+    ["Recall@5", "0.958 / floor 0.85"],
+    ["CI retrieval", "Pass · 12 queries"],
+  ],
+] as const;
 
-function Diagram({step}:{step:number}){
- const ranked=step===2
- return <svg className="diagram" aria-hidden viewBox="0 0 480 220" fill="none">
- <g stroke="currentColor" opacity=".3">
- <path d="M30 110H450M240 10V210" strokeDasharray="2 6"/>
- {[50,100,146].map(r=><ellipse key={r} cx="240" cy="110" rx={r*1.25} ry={r*.61}/>)}
- </g>
- {Array.from({length:50},(_,i)=>{
- const a=i*2.4,r=48+Math.sqrt(i)*17
- const near=step===1&&i%3===0
- return <circle key={i} cx={240+Math.cos(a)*r*1.26} cy={110+Math.sin(a)*r*.62} r={near?2.7:1.3} fill={near?"var(--accent)":"currentColor"} opacity={near?1:.48} style={{transform:near?"scale(.67)":"none"}}/>
- })}
- {Array.from({length:7},(_,i)=>{
- const shift=i-3,order=ranked?[3,0,4,1,6,2,5][i]:i
- const spread=step>=3
- const x=spread?240+shift*58:240
- const y=spread?110+Math.sin(i*Math.PI/3)*17:110+(order-3)*19
- const active=step===4?i>=2&&i<=4:step===i
- return <g key={i} style={{transform:`translate(${x}px,${y}px) scale(${spread?.38:1})`}}>
- <path d="M-75 0 0-26 75 0v7L0 33-75 7Z" fill="var(--background)" stroke={active?"var(--accent)":"#82898c"}/>
- <path d="M-75 0 0-26 75 0 0 26Z" fill={active?"var(--accent)":"var(--secondary)"} stroke={active?"var(--accent)":"#a6a9ac"}/>
- <path d="M-25 0 0-9 25 0 0 9Z" stroke={active?"var(--background)":"currentColor"}/>
- </g>
- })}
- {step===6&&<path d="m392 61 13 13 28-31" stroke="var(--accent)" strokeWidth="3"/>}
- </svg>
+function Diagram({ step }: { step: number }) {
+  const ranked = step === 2;
+  return (
+    <svg className="diagram" aria-hidden viewBox="0 0 480 220" fill="none">
+      <g stroke="currentColor" opacity=".3">
+        <path d="M30 110H450M240 10V210" strokeDasharray="2 6" />
+        {[50, 100, 146].map((r) => (
+          <ellipse key={r} cx="240" cy="110" rx={r * 1.25} ry={r * 0.61} />
+        ))}
+      </g>
+      {Array.from({ length: 50 }, (_, i) => {
+        const a = i * 2.4,
+          r = 48 + Math.sqrt(i) * 17;
+        const near = step === 1 && i % 3 === 0;
+        return (
+          <circle
+            key={i}
+            cx={240 + Math.cos(a) * r * 1.26}
+            cy={110 + Math.sin(a) * r * 0.62}
+            r={near ? 2.7 : 1.3}
+            fill={near ? "var(--accent)" : "currentColor"}
+            opacity={near ? 1 : 0.48}
+            style={{ transform: near ? "scale(.67)" : "none" }}
+          />
+        );
+      })}
+      {Array.from({ length: 7 }, (_, i) => {
+        const shift = i - 3,
+          order = ranked ? [3, 0, 4, 1, 6, 2, 5][i] : i;
+        const spread = step >= 3;
+        const x = spread ? 240 + shift * 58 : 240;
+        const y = spread ? 110 + Math.sin((i * Math.PI) / 3) * 17 : 110 + (order - 3) * 19;
+        const active = step === 4 ? i >= 2 && i <= 4 : step === i;
+        return (
+          <g key={i} style={{ transform: `translate(${x}px,${y}px) scale(${spread ? 0.38 : 1})` }}>
+            <path
+              d="M-75 0 0-26 75 0v7L0 33-75 7Z"
+              fill="var(--background)"
+              stroke={active ? "var(--accent)" : "#82898c"}
+            />
+            <path
+              d="M-75 0 0-26 75 0 0 26Z"
+              fill={active ? "var(--accent)" : "var(--secondary)"}
+              stroke={active ? "var(--accent)" : "#a6a9ac"}
+            />
+            <path d="M-25 0 0-9 25 0 0 9Z" stroke={active ? "var(--background)" : "currentColor"} />
+          </g>
+        );
+      })}
+      {step === 6 && <path d="m392 61 13 13 28-31" stroke="var(--accent)" strokeWidth="3" />}
+    </svg>
+  );
 }
 
-export function SystemsLab(){
- const run=useRef<HTMLDivElement>(null)
- const [step,select]=useState(0)
- const s=STAGES[step], [heading,description,input,output]=walkthrough[step]
- // Navigation and scrolling share one coordinate. Short screens and
- // reduced motion use the same seven buttons without the sticky runway.
- function range(){
-  const el=run.current!
-  const panel=el.firstElementChild as HTMLElement
-  return {start:el.getBoundingClientRect().top+scrollY-68,length:el.offsetHeight-panel.offsetHeight}
- }
- useEffect(()=>{
-  const el=run.current!
-  const panel=el.firstElementChild!
-  const sync=()=>{
-   const {start,length}=range()
-   if(length>0)select(Math.min(6,Math.max(0,Math.round(6*(window.scrollY-start)/length))))
+export function SystemsLab() {
+  const run = useRef<HTMLDivElement>(null);
+  const [step, select] = useState(0);
+  const s = STAGES[step],
+    [heading, description, input, output] = walkthrough[step];
+  // Navigation and scrolling share one coordinate. Short screens and
+  // reduced motion use the same seven buttons without the sticky runway.
+  function range() {
+    const el = run.current!;
+    const panel = el.firstElementChild as HTMLElement;
+    return {
+      start: el.getBoundingClientRect().top + scrollY - 68,
+      length:
+        !el.hasAttribute("data-short") && getComputedStyle(panel).position === "sticky"
+          ? Math.max(0, el.offsetHeight - panel.offsetHeight)
+          : 0,
+    };
   }
-  const measure=()=>{
-   el.toggleAttribute("data-short",panel.clientHeight>window.innerHeight-68)
-   sync()
+  useEffect(() => {
+    const el = run.current!;
+    const panel = el.firstElementChild!;
+    const sync = () => {
+      const { start, length } = range();
+      if (length > 0)
+        select(Math.min(6, Math.max(0, Math.round((6 * (window.scrollY - start)) / length))));
+    };
+    const measure = () => {
+      el.toggleAttribute("data-short", panel.clientHeight > window.innerHeight - 67);
+      sync();
+    };
+    const ro = new ResizeObserver(measure);
+    ro.observe(panel);
+    measure();
+    window.addEventListener("resize", measure);
+    window.addEventListener("scroll", sync, { passive: true });
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("scroll", sync);
+    };
+  }, []);
+  function go(index: number) {
+    const { start, length } = range();
+    if (length > 0) window.scrollTo({ top: start + (index / 6) * length, behavior: "instant" });
+    select(index);
   }
-  const ro=new ResizeObserver(measure)
-  ro.observe(panel)
-  measure()
-  window.addEventListener("resize",measure)
-  window.addEventListener("scroll",sync,{passive:true})
-  return ()=>{ro.disconnect();window.removeEventListener("resize",measure);window.removeEventListener("scroll",sync)}
- },[])
- function go(index:number){
-  const {start,length}=range()
-  if(length>0)window.scrollTo({top:start+index/6*length,behavior:"instant"})
-  select(index)
- }
- return <section className="lab" id="lab" aria-label="AI Systems Lab" ref={run}>
- <div className="lab-panel">
-  <div className="row">
-   <h2 className="headline">AI Systems <em>Lab</em></h2>
-   <a className="line-link" href="#experience">Skip lab <ArrowDown size={16}/></a>
-  </div>
-  <div className="stages">{STAGES.map((v,i)=><button key={v.id} aria-label={v.label} aria-current={step===i?"step":undefined} onClick={()=>go(i)}>
-  <span className="micro">{v.kicker}</span> <span>{v.label}</span></button>)}</div>
-  <div className="lab-body">
-   <div className="machine">
-    <p className="micro">MiningNiti &nbsp; / &nbsp; Simulation</p>
-    <Diagram step={step}/>
-    <div className="io">{[input,output].map(([label,value])=><div key={label}><small className="micro">{label}</small>{value}</div>)}</div>
-   </div>
-   <div className="lab-copy">
-    <p className="micro">{s.kicker} &nbsp; / &nbsp; {s.label}</p>
-    <h3 key={step}>{heading}</h3><p>{description}</p>
-    <Dialog>
-     <DialogTrigger className="line-link">Inspect stage <span>＋</span></DialogTrigger>
-     <DialogContent className="max-h-[84svh] overflow-auto bg-background">
-      <DialogTitle>{s.label}</DialogTitle><DialogDescription>{s.tech.join(" · ")}</DialogDescription>
-      <ul className="list-disc pl-5 space-y-3 text-sm leading-relaxed">{s.points.map(p=><li key={p}>{p}</li>)}</ul>
-      {s.note&&<p className="text-sm text-muted-foreground">{s.note}</p>}
-      {s.metrics?.map(m=><p key={m.label}>{m.value} · {m.label}</p>)}
-      <a href={s.source.href} className="line-link">Read {s.source.label} ↗</a>
-     </DialogContent>
-    </Dialog>
-   </div>
-  </div>
-  <div className="row lab-tools">
-   <button disabled={!step} onClick={()=>go(step-1)} aria-label="Previous stage"><ArrowLeft size={18}/> Previous</button>
-   <button onClick={()=>go(0)}><RotateCcw size={15}/> Replay</button>
-   <button disabled={step===6} onClick={()=>go(step+1)} aria-label="Next stage">Next <ArrowRight size={18}/></button>
-  </div>
- </div></section>
+  return (
+    <section className="lab" id="lab" aria-label="AI Systems Lab" ref={run}>
+      <div className="lab-panel">
+        <div className="row">
+          <h2 className="headline">
+            AI Systems <em>Lab</em>
+          </h2>
+          <a className="line-link" href="#experience">
+            Skip lab <ArrowDown size={16} />
+          </a>
+        </div>
+        <div className="stages">
+          {STAGES.map((v, i) => (
+            <button
+              key={v.id}
+              aria-label={v.label}
+              aria-current={step === i ? "step" : undefined}
+              onClick={() => go(i)}
+            >
+              <span className="micro">{v.kicker}</span> <span>{v.label}</span>
+            </button>
+          ))}
+        </div>
+        <div className="lab-body">
+          <div className="machine">
+            <p className="micro">MiningNiti &nbsp; / &nbsp; Simulation</p>
+            <Diagram step={step} />
+            <div className="io">
+              {[input, output].map(([label, value]) => (
+                <div key={label}>
+                  <small className="micro">{label}</small>
+                  {value}
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="lab-copy">
+            <p className="micro">
+              {s.kicker} &nbsp; / &nbsp; {s.label}
+            </p>
+            <h3 key={step}>{heading}</h3>
+            <p>{description}</p>
+            <Dialog>
+              <DialogTrigger className="line-link">
+                Inspect stage <span>＋</span>
+              </DialogTrigger>
+              <DialogContent className="max-h-[84svh] overflow-auto bg-background">
+                <DialogTitle>{s.label}</DialogTitle>
+                <DialogDescription>{s.tech.join(" · ")}</DialogDescription>
+                <ul className="list-disc pl-5 space-y-3 text-sm leading-relaxed">
+                  {s.points.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+                {s.note && <p className="text-sm text-muted-foreground">{s.note}</p>}
+                {s.metrics?.map((m) => (
+                  <p key={m.label}>
+                    {m.value} · {m.label}
+                  </p>
+                ))}
+                <a href={s.source.href} className="line-link">
+                  Read {s.source.label} ↗
+                </a>
+              </DialogContent>
+            </Dialog>
+          </div>
+        </div>
+        <div className="row lab-tools">
+          <button disabled={!step} onClick={() => go(step - 1)} aria-label="Previous stage">
+            <ArrowLeft size={18} /> Previous
+          </button>
+          <button onClick={() => go(0)}>
+            <RotateCcw size={15} /> Replay
+          </button>
+          <button disabled={step === 6} onClick={() => go(step + 1)} aria-label="Next stage">
+            Next <ArrowRight size={18} />
+          </button>
+        </div>
+      </div>
+    </section>
+  );
 }

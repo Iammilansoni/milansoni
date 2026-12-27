@@ -2,7 +2,6 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { useState, useEffect } from "react";
 
-
 import type { Article } from "@/lib/blog";
 
 /* ─── Static recent articles (guaranteed to render) ─── */
@@ -92,7 +91,7 @@ export function RecentArticles() {
   // Try to upgrade with live data from the user's browser
   useEffect(() => {
     const controller = new AbortController();
-    (async () => {
+    async function load() {
       try {
         const res = await fetch(
           "https://api.rss2json.com/v1/api.json?rss_url=https://medium.com/feed/@milansoni96946",
@@ -133,16 +132,44 @@ export function RecentArticles() {
       } catch {
         // keep static
       }
-    })();
-    return () => controller.abort();
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          observer.disconnect();
+          void load();
+        }
+      },
+      { rootMargin: "700px" },
+    );
+    observer.observe(document.getElementById("articles")!);
+    return () => {
+      observer.disconnect();
+      controller.abort();
+    };
   }, []);
 
-  return <section id="articles" className="chapter paper">
-  <div className="row"><h2 className="headline">Field <em>notes</em></h2>
-  <Link to="/blog" className="line-link">All writing <ArrowRight size={18}/></Link></div>
-  {posts.map(p=><a className="note-link" href={p.mediumUrl||"/blog/"+p.slug} key={p.slug}>
-  <span className="micro">{p.source==="medium"?"Medium":"Engineering"}</span>
-  <span>{p.slug==="building-multi-agent-ai"?"Inside MiningNiti’s multi-agent architecture":p.title}</span>
-  <ArrowRight/></a>)}
-  </section>
+  return (
+    <section id="articles" className="chapter paper">
+      <div className="row">
+        <h2 className="headline">
+          Field <em>notes</em>
+        </h2>
+        <Link to="/blog" className="line-link">
+          All writing <ArrowRight size={18} />
+        </Link>
+      </div>
+      {posts.map((p) => (
+        <a className="note-link" href={p.mediumUrl || "/blog/" + p.slug} key={p.slug}>
+          <span className="micro">{p.source === "medium" ? "Medium" : "Engineering"}</span>
+          <span>
+            {p.slug === "building-multi-agent-ai"
+              ? "Inside MiningNiti’s multi-agent architecture"
+              : p.title}
+          </span>
+          <ArrowRight />
+        </a>
+      ))}
+    </section>
+  );
 }

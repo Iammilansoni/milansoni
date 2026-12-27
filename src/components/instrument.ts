@@ -3,62 +3,75 @@ import * as T from "three";
 // Each cross section is a rounded square with a machined bevel. Batch all
 // sections into a single mesh. The layer attribute is also the explosion axis.
 function laminations() {
- const vertices:number[]=[], normals:number[]=[], specs:number[]=[], indices:number[]=[]
- const ring=36
- function plate(y:number,r:number,h:number,finish:number,layer:number,corner=.095){
-   const bevel=Math.min(.014,h*.32)
-   const first=vertices.length/3
-   for(const [dy,inset,ny,side] of [[-h/2,bevel,-1,0],[-h/2+bevel,0,0,1],[h/2-bevel,0,0,1],[h/2,bevel,1,0]]){
-    for(let k=0;k<ring;k++){
-     const angle=(Math.floor(k/9)+k%9/8)*Math.PI/2
-     const axis=(Math.floor(k/9)+.5)*Math.PI/2
-     const x=Math.cos(angle),z=Math.sin(angle)
-     const n=vertices.length/3
-     vertices.push(Math.sign(Math.cos(axis))*(r-corner)+x*(corner-inset),y+dy,Math.sign(Math.sin(axis))*(r-corner)+z*(corner-inset))
-     normals.push(x*side,ny,z*side)
-     specs.push(finish,r,layer,dy/h)
-     const b=k%ring===ring-1?n-ring+1:n+1
-     if(n>=first+ring) indices.push(n-ring,n,b,b,b-ring,n-ring)
-     if(k>=2&&ny) {
-       const start=n-k
-       if(ny>0) indices.push(start,n,n-1)
-       else indices.push(start,n-1,n)
-     }
+  const vertices: number[] = [],
+    normals: number[] = [],
+    specs: number[] = [],
+    indices: number[] = [];
+  const ring = 36;
+  function plate(y: number, r: number, h: number, finish: number, layer: number, corner = 0.095) {
+    const bevel = Math.min(0.014, h * 0.32);
+    const first = vertices.length / 3;
+    for (const [dy, inset, ny, side] of [
+      [-h / 2, bevel, -1, 0],
+      [-h / 2 + bevel, 0, 0, 1],
+      [h / 2 - bevel, 0, 0, 1],
+      [h / 2, bevel, 1, 0],
+    ]) {
+      for (let k = 0; k < ring; k++) {
+        const angle = ((Math.floor(k / 9) + (k % 9) / 8) * Math.PI) / 2;
+        const axis = ((Math.floor(k / 9) + 0.5) * Math.PI) / 2;
+        const x = Math.cos(angle),
+          z = Math.sin(angle);
+        const n = vertices.length / 3;
+        vertices.push(
+          Math.sign(Math.cos(axis)) * (r - corner) + x * (corner - inset),
+          y + dy,
+          Math.sign(Math.sin(axis)) * (r - corner) + z * (corner - inset),
+        );
+        normals.push(x * side, ny, z * side);
+        specs.push(finish, r, layer, dy / h);
+        const b = k % ring === ring - 1 ? n - ring + 1 : n + 1;
+        if (n >= first + ring) indices.push(n - ring, n, b, b, b - ring, n - ring);
+        if (k >= 2 && ny) {
+          const start = n - k;
+          if (ny > 0) indices.push(start, n, n - 1);
+          else indices.push(start, n - 1, n);
+        }
+      }
     }
-   }
- }
- // Finish codes: anodized graphite, milled aluminium, glass, conductor, lid.
- for(const side of [1,-1]){
-  function slab(y:number,r:number,h:number,f:number,level:number){
-   plate(side*y,r,h,f,level*side)
   }
-  slab(.13,1.08,.045,1,1)
-  slab(.164,1.045,.018,3,1)
-  slab(.201,1.09,.046,0,1)
-  for(let i=0;i<6;i++)slab(.25+.031*i,1.07,.013,1,1)
-  slab(.316,.996,.19,0,1)
-  slab(.451,1.115,.061,2,2)
-  slab(.505,1.09,.026,1,2)
-  slab(.567,1.054,.08,0,2)
-  slab(.63,1.13,.032,1,3)
-  slab(.676,1.094,.046,0,3)
-  slab(.746,1.115,.079,1,3)
-  slab(.803,1.04,.031,0,3)
-  slab(.846,1.115,.036,1,3)
-  slab(.91,1.085,.058,0,3)
-  slab(.966,1.12,.041,4,3)
- }
- plate(0,.91,.18,2,0)
- plate(0,.98,.024,3,0)
- const geo=new T.BufferGeometry()
- geo.setAttribute("position",new T.Float32BufferAttribute(vertices,3))
- geo.setAttribute("normal",new T.Float32BufferAttribute(normals,3))
- geo.setAttribute("spec",new T.Float32BufferAttribute(specs,4))
- geo.setIndex(indices)
- return geo
+  // Finish codes: anodized graphite, milled aluminium, glass, conductor, lid.
+  for (const side of [1, -1]) {
+    function slab(y: number, r: number, h: number, f: number, level: number) {
+      plate(side * y, r, h, f, level * side);
+    }
+    slab(0.13, 1.08, 0.045, 1, 1);
+    slab(0.164, 1.045, 0.018, 3, 1);
+    slab(0.201, 1.09, 0.046, 0, 1);
+    for (let i = 0; i < 6; i++) slab(0.25 + 0.031 * i, 1.07, 0.013, 1, 1);
+    slab(0.316, 0.996, 0.19, 0, 1);
+    slab(0.451, 1.115, 0.061, 2, 2);
+    slab(0.505, 1.09, 0.026, 1, 2);
+    slab(0.567, 1.054, 0.08, 0, 2);
+    slab(0.63, 1.13, 0.032, 1, 3);
+    slab(0.676, 1.094, 0.046, 0, 3);
+    slab(0.746, 1.115, 0.079, 1, 3);
+    slab(0.803, 1.04, 0.031, 0, 3);
+    slab(0.846, 1.115, 0.036, 1, 3);
+    slab(0.91, 1.085, 0.058, 0, 3);
+    slab(0.966, 1.12, 0.041, 4, 3);
+  }
+  plate(0, 0.91, 0.18, 2, 0);
+  plate(0, 0.98, 0.024, 3, 0);
+  const geo = new T.BufferGeometry();
+  geo.setAttribute("position", new T.Float32BufferAttribute(vertices, 3));
+  geo.setAttribute("normal", new T.Float32BufferAttribute(normals, 3));
+  geo.setAttribute("spec", new T.Float32BufferAttribute(specs, 4));
+  geo.setIndex(indices);
+  return geo;
 }
 
-const vertexShader=`
+const vertexShader = `
 attribute vec4 spec;
 varying vec4 state;
 varying vec3 local, norm, eye;
@@ -72,11 +85,11 @@ void main(){
  vec4 view=modelViewMatrix*vec4(p,1.);
  eye=-view.xyz;
  gl_Position=projectionMatrix*view;
-}`
+}`;
 
 // Analytic strip lighting in camera space avoids an environment-map download.
 // Screen derivatives soften the machining lines as they get smaller.
-const fragmentShader=`
+const fragmentShader = `
 varying vec4 state;
 varying vec3 local,norm,eye;
 uniform float time,spread;
@@ -159,21 +172,28 @@ void main(){
  col+=cyan*bloom*(.88+.11*sin(4.*s+time))*(.61+stripe(phase));
  if(y<.1)col+=cyan*(.08+step(.91,fract(s*48.))*.6);
  gl_FragColor=vec4(col,1.);
-}`
+}`;
 
-function signals(uniforms:{spread:{value:number},time:{value:number}}){
- let seed=4
- function random(){seed=(seed*16807)%2147483647;return seed/2147483647}
- const points=[]
- for(let i=0;i<3900;i++){
-   const t=random()*Math.PI*2
-   const r=1.28+random()**3*1.16
-   points.push(r*Math.cos(t), (random()-.5)*(.16+(r-1.2)*1.6),r*Math.sin(t))
- }
- const geo=new T.BufferGeometry()
- geo.setAttribute("position",new T.Float32BufferAttribute(points,3))
- const material=new T.ShaderMaterial({uniforms,transparent:true,depthWrite:false,blending:T.AdditiveBlending,
- vertexShader:`uniform float spread,time;
+function signals(uniforms: { spread: { value: number }; time: { value: number } }) {
+  let seed = 4;
+  function random() {
+    seed = (seed * 16807) % 2147483647;
+    return seed / 2147483647;
+  }
+  const points = [];
+  for (let i = 0; i < 3900; i++) {
+    const t = random() * Math.PI * 2;
+    const r = 1.28 + random() ** 3 * 1.16;
+    points.push(r * Math.cos(t), (random() - 0.5) * (0.16 + (r - 1.2) * 1.6), r * Math.sin(t));
+  }
+  const geo = new T.BufferGeometry();
+  geo.setAttribute("position", new T.Float32BufferAttribute(points, 3));
+  const material = new T.ShaderMaterial({
+    uniforms,
+    transparent: true,
+    depthWrite: false,
+    blending: T.AdditiveBlending,
+    vertexShader: `uniform float spread,time;
  varying float value;
  void main(){
  vec3 v=position;
@@ -185,79 +205,125 @@ function signals(uniforms:{spread:{value:number},time:{value:number}}){
  gl_PointSize= .64+k*1.48;
  value=k*max(.0,1.83-length(position)*.67);
  }`,
- fragmentShader:`varying float value;
- void main(){gl_FragColor=vec4(.49,.9,1.,value*.86);}`})
- return new T.Points(geo,material)
+    fragmentShader: `varying float value;
+ void main(){gl_FragColor=vec4(.49,.9,1.,value*.86);}`,
+  });
+  return new T.Points(geo, material);
 }
 
-export function mountInstrument(canvas:HTMLCanvasElement,progress:{value:number},paused:{current:boolean}){
- const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"low-power"})
- const gl=renderer.getContext()
- const info=gl.getExtension("WEBGL_debug_renderer_info")
- const software=info && /swiftshader|llvmpipe|software/i.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL))
- const scene=new T.Scene(), camera=new T.PerspectiveCamera(30,1,.1,32)
- const uniforms={time:{value:0},spread:{value:0}}
- const rig=new T.Group()
- const body=new T.Mesh(laminations(),new T.ShaderMaterial({uniforms,vertexShader,fragmentShader}))
- const dots=signals(uniforms)
- rig.add(body,dots)
- scene.add(rig)
- let x=0,y=0,px=0,py=0,last=0,frame=0,visible=false,slow=0
- let ratio=Math.min(devicePixelRatio,1.65)
- function resize(){
-  const size=canvas.clientWidth
-  renderer.setPixelRatio(Math.min(ratio,1550/Math.max(1,size)))
-  renderer.setSize(size,size,false)
-  schedule()
- }
- function pointer(e:PointerEvent){
-   if(e.pointerType!=="mouse"||!visible||software)return
-   px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5
- }
- function draw(t:number){
-   frame=0
-   if(!visible||document.hidden)return
-   const delta=last?(t-last)/1000:0
-   if(delta>.036&&++slow>18&&ratio>1){
-     ratio=Math.max(1,ratio-.35);slow=0;resize()
-   }
-   last=t
-   if(!paused.current && !software){
-    const k=1-Math.exp(-Math.min(delta,.06)*5)
-    x+=(px-x)*k;y+=(py-y)*k
-    uniforms.time.value+=Math.min(delta,.04)
-   }
-   const clock=uniforms.time.value,p=progress.value
-   uniforms.spread.value=p*.39
-   rig.rotation.set(.475+y*.23+Math.sin(clock*.31)*.035+p*.13,-.69+x*.31+Math.sin(clock*.24)*.115+p*1.3,-.226+p*.37,"ZXY")
-   rig.position.y=Math.sin(clock*.63)*.033
-   camera.position.z=8.56+p*3.75
-   renderer.render(scene,camera)
-   canvas.dataset.ready="true"
-   if(!paused.current && !software && slow<40)schedule()
- }
- function schedule(){
-   if(!frame && visible)frame=requestAnimationFrame(draw)
- }
- const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;last=0;schedule()})
- observer.observe(canvas)
- const sizeObserver=new ResizeObserver(resize)
- sizeObserver.observe(canvas)
- window.addEventListener("pointermove",pointer)
- window.addEventListener("scroll",schedule)
- document.addEventListener("visibilitychange",schedule)
- const lost=()=>{visible=false; delete canvas.dataset.ready}
- canvas.addEventListener("webglcontextlost",lost)
- canvas.addEventListener("resume",schedule)
- return ()=>{
-  cancelAnimationFrame(frame)
-  observer.disconnect();sizeObserver.disconnect()
-  window.removeEventListener("pointermove",pointer)
-  window.removeEventListener("scroll",schedule)
-  document.removeEventListener("visibilitychange",schedule)
-  canvas.removeEventListener("webglcontextlost",lost)
-  canvas.removeEventListener("resume",schedule)
-  for(const mesh of [body,dots]){mesh.geometry.dispose();mesh.material.dispose()}
-  renderer.dispose()
- }
+export function mountInstrument(
+  canvas: HTMLCanvasElement,
+  progress: { value: number },
+  paused: { current: boolean },
+) {
+  const renderer = new T.WebGLRenderer({
+    canvas,
+    alpha: true,
+    antialias: true,
+    powerPreference: "low-power",
+  });
+  const gl = renderer.getContext();
+  const info = gl.getExtension("WEBGL_debug_renderer_info");
+  const software =
+    info && /swiftshader|llvmpipe|software/i.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL));
+  const scene = new T.Scene(),
+    camera = new T.PerspectiveCamera(30, 1, 0.1, 32);
+  const uniforms = { time: { value: 0 }, spread: { value: 0 } };
+  const rig = new T.Group();
+  const body = new T.Mesh(
+    laminations(),
+    new T.ShaderMaterial({ uniforms, vertexShader, fragmentShader }),
+  );
+  const dots = signals(uniforms);
+  rig.add(body, dots);
+  scene.add(rig);
+  let x = 0,
+    y = 0,
+    px = 0,
+    py = 0,
+    last = 0,
+    frame = 0,
+    visible = false,
+    slow = 0;
+  let ratio = Math.min(devicePixelRatio, 1.65);
+  function resize() {
+    const size = canvas.clientWidth;
+    renderer.setPixelRatio(Math.min(ratio, (software ? 650 : 1550) / Math.max(1, size)));
+    renderer.setSize(size, size, false);
+    schedule();
+  }
+  function pointer(e: PointerEvent) {
+    if (e.pointerType !== "mouse" || !visible || software) return;
+    px = e.clientX / innerWidth - 0.5;
+    py = e.clientY / innerHeight - 0.5;
+  }
+  function draw(t: number) {
+    frame = 0;
+    if (!visible || document.hidden) return;
+    const delta = last ? (t - last) / 1000 : 0;
+    if (delta < 0.032) slow = Math.max(0, slow - 1);
+    if (delta > 0.036 && ++slow > 18 && ratio > 1) {
+      ratio = Math.max(1, ratio - 0.35);
+      slow = 0;
+      resize();
+    }
+    last = t;
+    if (!paused.current && !software) {
+      const k = 1 - Math.exp(-Math.min(delta, 0.06) * 5);
+      x += (px - x) * k;
+      y += (py - y) * k;
+      uniforms.time.value += Math.min(delta, 0.04);
+    }
+    const clock = uniforms.time.value,
+      p = canvas.closest(".native-scroll")
+        ? Math.min(1, Math.max(0, window.scrollY / innerHeight))
+        : progress.value;
+    uniforms.spread.value = p * 0.39;
+    rig.rotation.set(
+      0.475 + y * 0.23 + Math.sin(clock * 0.31) * 0.035 + p * 0.13,
+      -0.69 + x * 0.31 + Math.sin(clock * 0.24) * 0.115 + p * 1.3,
+      -0.226 + p * 0.37,
+      "ZXY",
+    );
+    rig.position.y = Math.sin(clock * 0.63) * 0.033;
+    camera.position.z = 8.56 + p * 3.75;
+    renderer.render(scene, camera);
+    if (!canvas.dataset.ready) canvas.dataset.ready = "true";
+    if (!paused.current && !software && slow < 40) schedule();
+  }
+  function schedule() {
+    if (!frame && visible) frame = requestAnimationFrame(draw);
+  }
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    last = 0;
+    schedule();
+  });
+  observer.observe(canvas);
+  const sizeObserver = new ResizeObserver(resize);
+  sizeObserver.observe(canvas);
+  window.addEventListener("pointermove", pointer);
+  window.addEventListener("scroll", schedule);
+  document.addEventListener("visibilitychange", schedule);
+  const lost = () => {
+    visible = false;
+    delete canvas.dataset.ready;
+  };
+  canvas.addEventListener("webglcontextlost", lost);
+  canvas.addEventListener("resume", schedule);
+  return () => {
+    cancelAnimationFrame(frame);
+    observer.disconnect();
+    sizeObserver.disconnect();
+    window.removeEventListener("pointermove", pointer);
+    window.removeEventListener("scroll", schedule);
+    document.removeEventListener("visibilitychange", schedule);
+    canvas.removeEventListener("webglcontextlost", lost);
+    canvas.removeEventListener("resume", schedule);
+    for (const mesh of [body, dots]) {
+      mesh.geometry.dispose();
+      mesh.material.dispose();
+    }
+    renderer.dispose();
+  };
 }

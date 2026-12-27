@@ -123,8 +123,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       // its own, plus this one pointing at the homepage. Google resolves that
       // ambiguity by ignoring the signal, which suppresses the subpages.
       // Each route declares its own canonical instead.
-      { rel: "preload", href:"/fonts/inter.woff2", as:"font", type:"font/woff2",crossOrigin:"anonymous"},
-      { rel: "icon", href:"/mark.svg", type:"image/svg+xml" },
+      {
+        rel: "preload",
+        href: "/fonts/inter.woff2",
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
+      },
+      { rel: "icon", href: "/mark.svg", type: "image/svg+xml" },
       { rel: "apple-touch-icon", href: "/ms-favicon.png" },
       { rel: "manifest", href: "/site.webmanifest" },
       // Feed auto-discovery: readers, aggregators and Google Alerts pick this
@@ -231,25 +237,25 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const location = useLocation();
   const [cmdOpen, setCmdOpen] = useState(false);
-  
 
   // Content paints immediately. The previous build gated first paint behind a
   // simulated progress bar, holding the whole page at opacity:0 for ~1.2s.
   return (
     <QueryClientProvider client={queryClient}>
-      <ThemeProvider><MotionConfig reducedMotion="user">
-        <div className="fixed inset-0 z-50 pointer-events-none noise" aria-hidden="true" />
-        <CustomCursor />
-        <ScrollProgress />
-        <Nav onOpenCommand={() => setCmdOpen(true)} />
-        <CommandPalette open={cmdOpen} onOpenChange={setCmdOpen} />
-        <main id="main-content" className={location.pathname === "/" ? undefined : "pt-24"}>
-          <Outlet/>
-        </main>
-        <Footer />
-        {!location.pathname.startsWith("/blog/") && <AiChat />}
-        <ThemedToaster />
-      </MotionConfig></ThemeProvider>
+      <ThemeProvider>
+        <MotionConfig reducedMotion="user">
+          <CustomCursor />
+          <ScrollProgress />
+          <Nav onOpenCommand={() => setCmdOpen(true)} />
+          <CommandPalette open={cmdOpen} onOpenChange={setCmdOpen} />
+          <main id="main-content" className={location.pathname === "/" ? undefined : "pt-24"}>
+            <Outlet />
+          </main>
+          <Footer />
+          {!location.pathname.startsWith("/blog/") && <AiChat />}
+          <ThemedToaster />
+        </MotionConfig>
+      </ThemeProvider>
     </QueryClientProvider>
   );
 }

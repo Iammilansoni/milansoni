@@ -25,7 +25,7 @@ export function AiChat({ articleContext }: { articleContext?: string }) {
     {
       id: "welcome",
       role: "assistant",
-      text: "Hi! I'm Milan's AI assistant. Ask me anything about his skills, projects, experience, or background. I'm here to help! 🚀",
+      text: "Ask me about Milan’s projects, engineering decisions, or experience.",
     },
   ]);
   const [input, setInput] = useState("");
@@ -156,7 +156,8 @@ export function AiChat({ articleContext }: { articleContext?: string }) {
                     </div>
                   </div>
                 </div>
-                <button aria-label="Close chat"
+                <button
+                  aria-label="Close chat"
                   onClick={() => setIsOpen(false)}
                   className="w-8 h-8 rounded-full glass flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
                 >
@@ -249,7 +250,8 @@ export function AiChat({ articleContext }: { articleContext?: string }) {
               <div className="px-4 pb-4 pt-3 border-t border-hairline/50 shrink-0">
                 <div className="flex items-center gap-2 glass rounded-2xl px-4 py-2.5 border border-hairline/60 focus-within:border-aurora-1/40 transition-colors">
                   <input
-                    aria-label="Message" ref={inputRef}
+                    aria-label="Message"
+                    ref={inputRef}
                     type="text"
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
@@ -259,7 +261,8 @@ export function AiChat({ articleContext }: { articleContext?: string }) {
                     className="flex-1 min-w-0 bg-transparent text-base md:text-sm text-foreground placeholder:text-muted-foreground/50 outline-none disabled:opacity-50"
                   />
                   <button
-                    aria-label="Send message" onClick={() => sendMessage(input)}
+                    aria-label="Send message"
+                    onClick={() => sendMessage(input)}
                     disabled={!input.trim() || isLoading}
                     className="w-8 h-8 rounded-full bg-aurora-1 flex items-center justify-center text-primary-foreground transition-all hover:scale-110 disabled:opacity-40 disabled:scale-100 shrink-0"
                   >
@@ -275,11 +278,12 @@ export function AiChat({ articleContext }: { articleContext?: string }) {
       {/* Floating Trigger Button */}
       <motion.button
         onClick={() => setIsOpen((o) => !o)}
-        className="fixed right-4 md:right-6 z-999 group"
+        className="chat-trigger fixed right-4 md:right-6 z-999 group"
         style={{ bottom: "calc(1.25rem + env(safe-area-inset-bottom))" }}
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.94 }}
-        aria-label={isOpen?"Collapse AI Chat":"Open AI Chat"} aria-expanded={isOpen}
+        aria-label={isOpen ? "Collapse AI Chat" : "Open AI Chat"}
+        aria-expanded={isOpen}
       >
         <div className="chat-launch">
           <AnimatePresence mode="wait">

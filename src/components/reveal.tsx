@@ -42,7 +42,8 @@ export function Reveal({
 
   return (
     <motion.div
-      initial={reduce?false:{opacity:.87,...from[direction]}}
+      initial={{ opacity: 0.9, ...from[direction] }}
+      data-reveal=""
       whileInView={{ opacity: 1, x: 0, y: 0, filter: "blur(0px)" }}
       viewport={{ once: true, amount: "some" }}
       transition={{

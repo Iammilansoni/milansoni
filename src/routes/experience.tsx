@@ -25,4 +25,6 @@ export const Route = createFileRoute("/experience")({
   component: ExperiencePage,
 });
 
-function ExperiencePage(){return <ExperienceTimeline standalone/>}
+function ExperiencePage() {
+  return <ExperienceTimeline standalone />;
+}

@@ -233,8 +233,9 @@ function BlogIndex() {
 
   // Client-side fetch — runs from the user's browser, no Vercel IP blocking
   useEffect(() => {
-    setIsLoading(true); const controller = new AbortController();
-    const deadline = setTimeout(()=>controller.abort(),5000);
+    setIsLoading(true);
+    const controller = new AbortController();
+    const deadline = setTimeout(() => controller.abort(), 5000);
     (async () => {
       try {
         const res = await fetch(
@@ -277,7 +278,10 @@ function BlogIndex() {
         setIsLoading(false);
       }
     })();
-    return () => { clearTimeout(deadline);controller.abort() };
+    return () => {
+      clearTimeout(deadline);
+      controller.abort();
+    };
   }, []);
 
   const allCategories = useMemo(() => {
@@ -348,7 +352,11 @@ function BlogIndex() {
         </Reveal>
 
         <div className="mt-16">
-          {isLoading&&<div role="status" className="feed-progress"><span className="sr-only">Checking Medium for new articles</span></div>}
+          {isLoading && (
+            <div role="status" className="feed-progress">
+              <span className="sr-only">Checking Medium for new articles</span>
+            </div>
+          )}
           {filteredPosts.length === 0 ? (
             <div className="glass rounded-2xl p-10 text-center">
               <p className="text-muted-foreground">No articles found matching your criteria.</p>

@@ -50,7 +50,7 @@ function CardInner({ article, isFeatured }: { article: Article; isFeatured: bool
             }`}
           >
             <img
-              src={article.coverImage}
+              src={article.coverImage.replace(/\.png$/, ".webp")}
               alt=""
               loading="lazy"
               className={`w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] ${

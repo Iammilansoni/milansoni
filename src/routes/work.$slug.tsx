@@ -1,4 +1,4 @@
-import {ProjectMedia} from "@/components/project-media"
+import { ProjectMedia } from "@/components/project-media";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, Github, ExternalLink, FileText } from "lucide-react";
 import { Reveal } from "@/components/reveal";
@@ -103,7 +103,10 @@ function CaseStudy() {
           <span className="mt-10 inline-block text-xs font-mono border border-hairline rounded-full px-3 py-1 text-muted-foreground">
             {p.tag}
           </span>
-          <h1 className="mt-5 font-display text-5xl md:text-7xl leading-none">{p.name}</h1><div style={{viewTransitionName:"art-"+p.slug}} className="case-art"><ProjectMedia project={p}/></div>
+          <h1 className="mt-5 font-display text-5xl md:text-7xl leading-none">{p.name}</h1>
+          <div style={{ viewTransitionName: "art-" + p.slug }} className="case-art">
+            <ProjectMedia project={p} />
+          </div>
           <p className="mt-6 text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed">
             {p.description}
           </p>
@@ -182,11 +185,10 @@ function CaseStudy() {
               </p>
             </div>
           )}
-
         </Reveal>
 
-        <div className="mt-24 grid lg:grid-cols-12 gap-16 lg:gap-24">
-          <div className="lg:col-span-8 space-y-20">
+        <div className="mt-24 grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-9">
+          <div className="lg:col-span-8 min-w-0 space-y-20">
             <Section title="The Problem">{p.problem}</Section>
             <Section title="The Solution">{p.solution}</Section>
 
@@ -229,7 +231,11 @@ function CaseStudy() {
                       const [title, ...descParts] = t.split(":");
                       return (
                         <li key={i} className="glass rounded-2xl p-6">
-                          <strong className="text-foreground block mb-2">{title}:</strong>
+                          {descParts.length > 0 ? (
+                            <strong className="text-foreground block mb-2">{title}</strong>
+                          ) : (
+                            title
+                          )}
                           <span className="text-muted-foreground leading-relaxed">
                             {descParts.join(":")}
                           </span>
@@ -273,7 +279,7 @@ function CaseStudy() {
             )}
           </div>
 
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-4 min-w-0">
             <div className="sticky top-32 space-y-12">
               <Reveal delay={0.1}>
                 <div className="space-y-6">
