@@ -1,52 +1,86 @@
+import { useEffect, useRef } from "react";
 import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
 import { SITE } from "@/lib/site";
 import { Magnetic } from "@/components/ui/magnetic";
-import { TextRoll } from "@/components/ui/text-roll";
-import { WebGLBackground } from "@/components/webgl-background";
+import { mountLens } from "@/lib/portrait-lens";
 
-export function Hero({ progress }: { progress: { value: number } }) {
+export function Hero() {
+  const opening = useRef<HTMLElement>(null);
+  useEffect(() => mountLens(opening.current!), []);
   return (
-    <section className="opening" aria-labelledby="name">
-      <div className="hero-copy">
-        <p className="signal micro">Available for work</p>
-        <h1 id="name">
-          <span>MILAN</span> <span>SONI</span>
+    <section ref={opening} className="opening" aria-labelledby="name">
+      <div className="lens-frame">
+        <canvas aria-hidden="true" />
+        <img
+          className="person"
+          src="/milan-profile.jpg"
+          alt=""
+          fetchPriority="high"
+          width="1024"
+          height="1006"
+        />
+        <h1 id="name" className="identity">
+          <span>Milan</span> <em>Soni</em>
         </h1>
-        <p className="role">
-          AI Engineer <em>&amp;</em> Backend Developer
-        </p>
-        <p className="pitch">I build AI products and the backend systems behind them.</p>
-        <div className="actions">
-          <Magnetic>
-            <a href="#work" className="pill">
-              <TextRoll text="Selected work" />
-              <ArrowDown className="down-icon" size={18} />
-            </a>
-          </Magnetic>
-          <a className="line-link" href="/Milan_Soni_Resume.pdf" download>
-            Résumé <Download size={16} className="down-icon" />
-          </a>
+        <div className="credits">
+          <div className="intro">
+            <h2>
+              AI Engineer <em>&amp;</em> <br />
+              Backend Developer
+            </h2>
+            <p>I build AI products and the backend systems behind them.</p>
+          </div>
+          <div className="actions">
+            <Magnetic>
+              <a className="down" href="#work">
+                Selected work{" "}
+                <span className="arrow">
+                  <ArrowDown strokeWidth={1.4} />
+                </span>
+              </a>
+            </Magnetic>
+            <div className="links">
+              <a href={SITE.socials.github} target="_blank" rel="noreferrer">
+                GitHub <ArrowUpRight />
+              </a>
+              <a href={SITE.socials.linkedin} target="_blank" rel="noreferrer">
+                LinkedIn <ArrowUpRight />
+              </a>
+              <a href="/Milan_Soni_Resume.pdf" download>
+                Résumé <Download />
+              </a>
+            </div>
+          </div>
         </div>
-      </div>
-      <WebGLBackground progress={progress} />
-      <div className="hero-bottom">
-        <div className="socials">
-          {(["github", "linkedin"] as const).map((s, i) => (
-            <a
-              key={s}
-              className="line-link"
-              href={SITE.socials[s]}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {i ? "LinkedIn" : "GitHub"}
-              <ArrowUpRight size={15} />
-            </a>
-          ))}
+        <div className="caption micro" aria-hidden="true">
+          <i />
+          Scroll
         </div>
-        <a className="scroll-link micro" href="#index">
-          <ArrowDown size={15} /> Scroll to explore
-        </a>
+        <div className="type-break" aria-hidden="true">
+          <div>
+            <span>
+              ARTIFICIAL <em>INTELLIGENCE</em>
+            </span>{" "}
+            — <b>BACKEND</b> ENGINEERING —
+          </div>
+          <div>
+            <span>
+              <b>RETRIEVAL</b> SYSTEMS
+            </span>{" "}
+            — <em>AI AGENTS</em> — SOFTWARE —
+          </div>
+        </div>
+        <div className="sequence" aria-hidden="true">
+          <div>
+            <small className="micro">MiningNiti &nbsp; / &nbsp; Retrieval simulation</small>
+            <p>
+              Which rule covers <em>excess methane?</em>
+            </p>
+          </div>
+          <div className="micro" data-count>
+            20 candidate passages
+          </div>
+        </div>
       </div>
     </section>
   );

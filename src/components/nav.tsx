@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { useState } from "react";
 import { NAV } from "@/lib/site";
 import { useScroll, useMotionValueEvent } from "framer-motion";
@@ -14,6 +14,7 @@ import {
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 
 export function Nav({ onOpenCommand }: { onOpenCommand: () => void }) {
+  const home = useLocation({ select: (location) => location.pathname === "/" });
   const [scrolled, setScrolled] = useState(false);
   const { scrollY } = useScroll();
   useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 24));
@@ -25,6 +26,7 @@ export function Nav({ onOpenCommand }: { onOpenCommand: () => void }) {
           <path d="M65 3H47c-7 0-10 10-6 14l8 7H37l-2 7h18c7 0 10-10 6-14l-8-7h12Z" />
         </svg>
       </Link>
+      {home && !scrolled && <span className="signal micro availability">Available for work</span>}
       <nav className="primary-nav" aria-label="Main">
         {NAV.slice(1, -1).map((n) => (
           <Link key={n.to} to={n.to} className="line-link">

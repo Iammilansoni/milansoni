@@ -1,3 +1,4 @@
+import { WebGLBackground } from "@/components/webgl-background";
 import { useState, useRef, useEffect } from "react";
 import { ArrowLeft, ArrowRight, RotateCcw, ArrowDown } from "lucide-react";
 import {
@@ -208,8 +209,8 @@ function Diagram({ step }: { step: number }) {
         return (
           <circle
             key={i}
-            cx={240 + Math.cos(a) * r * 1.26}
-            cy={110 + Math.sin(a) * r * 0.62}
+            cx={(240 + Math.cos(a) * r * 1.26).toFixed(3)}
+            cy={(110 + Math.sin(a) * r * 0.62).toFixed(3)}
             r={near ? 2.7 : 1.3}
             fill={near ? "var(--accent)" : "currentColor"}
             opacity={near ? 1 : 0.48}
@@ -247,6 +248,7 @@ function Diagram({ step }: { step: number }) {
 
 export function SystemsLab() {
   const run = useRef<HTMLDivElement>(null);
+  const [showCore, setShowCore] = useState(false);
   const [step, select] = useState(0);
   const s = STAGES[step],
     [heading, description, input, output] = walkthrough[step];
@@ -320,8 +322,17 @@ export function SystemsLab() {
         </div>
         <div className="lab-body">
           <div className="machine">
-            <p className="micro">MiningNiti &nbsp; / &nbsp; Simulation</p>
-            <Diagram step={step} />
+            <div className="machine-title micro">
+              <p>MiningNiti &nbsp; / &nbsp; Simulation</p>
+              <button
+                aria-label="3D core"
+                aria-pressed={showCore}
+                onClick={() => setShowCore((v) => !v)}
+              >
+                {showCore ? "Diagram" : "3D core"}
+              </button>
+            </div>
+            {showCore ? <WebGLBackground step={step} /> : <Diagram step={step} />}
             <div className="io">
               {[input, output].map(([label, value]) => (
                 <div key={label}>

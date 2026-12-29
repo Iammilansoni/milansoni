@@ -111,10 +111,10 @@ export function ProjectIndex() {
 export function FeaturedProjects({ archive = false }: { archive?: boolean }) {
   const Title = archive ? "h1" : "h2";
   return (
-    <section id="work" className="paper chapter">
+    <section id={archive ? "work" : "more-work"} className="paper chapter">
       <div className="row">
         <Title className="headline">
-          {archive ? "All" : "Selected"} <em>work</em>
+          {archive ? "All" : "More"} <em>work</em>
         </Title>
         {!archive && (
           <Link className="line-link" to="/work">
@@ -123,44 +123,46 @@ export function FeaturedProjects({ archive = false }: { archive?: boolean }) {
         )}
       </div>
       <ProjectIndex />
-      {PROJECTS.slice(0, archive ? 4 : 3).map((p, i) => (
-        <article key={p.slug} className="feature">
-          <Link
-            to="/work/$slug"
-            params={{ slug: p.slug }}
-            viewTransition
-            className={"project-art art-" + i}
-            data-hint="View project"
-            aria-label={p.name + " interface and case study"}
-            style={{ viewTransitionName: "art-" + p.slug }}
-          >
-            <ProjectMedia project={p} />
-          </Link>
-          <div className="story">
-            <p className="micro">
-              0{i + 1} &nbsp; / &nbsp; {stories[i][1]}
-            </p>
-            <h3>{stories[i][0]}</h3>
-            <p>{stories[i][2]}</p>
-            <strong>{stories[i][3]}</strong>
-            <div className="row">
-              <Link to="/work/$slug" params={{ slug: p.slug }} className="line-link">
-                Case study <ArrowUpRight size={17} />
-              </Link>
-              {(p.demoUrl || p.githubUrl) && (
-                <a
-                  className="line-link"
-                  href={p.demoUrl || p.githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {p.demoUrl ? "Live demo" : "Source code"} <ArrowUpRight size={17} />
-                </a>
-              )}
+      {PROJECTS.slice(0, archive ? 4 : 3).map((p, i) =>
+        !archive && p.slug === "miningniti" ? null : (
+          <article key={p.slug} className="feature">
+            <Link
+              to="/work/$slug"
+              params={{ slug: p.slug }}
+              viewTransition
+              className={"project-art art-" + i}
+              data-hint="View project"
+              aria-label={p.name + " interface and case study"}
+              style={{ viewTransitionName: "art-" + p.slug }}
+            >
+              <ProjectMedia project={p} />
+            </Link>
+            <div className="story">
+              <p className="micro">
+                0{i + 1} &nbsp; / &nbsp; {stories[i][1]}
+              </p>
+              <h3>{stories[i][0]}</h3>
+              <p>{stories[i][2]}</p>
+              <strong>{stories[i][3]}</strong>
+              <div className="row">
+                <Link to="/work/$slug" params={{ slug: p.slug }} className="line-link">
+                  Case study <ArrowUpRight size={17} />
+                </Link>
+                {(p.demoUrl || p.githubUrl) && (
+                  <a
+                    className="line-link"
+                    href={p.demoUrl || p.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {p.demoUrl ? "Live demo" : "Source code"} <ArrowUpRight size={17} />
+                  </a>
+                )}
+              </div>
             </div>
-          </div>
-        </article>
-      ))}
+          </article>
+        ),
+      )}
     </section>
   );
 }

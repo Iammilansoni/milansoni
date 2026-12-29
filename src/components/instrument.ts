@@ -275,9 +275,7 @@ export function mountInstrument(
       uniforms.time.value += Math.min(delta, 0.04);
     }
     const clock = uniforms.time.value,
-      p = canvas.closest(".native-scroll")
-        ? Math.min(1, Math.max(0, window.scrollY / innerHeight))
-        : progress.value;
+      p = progress.value;
     uniforms.spread.value = p * 0.39;
     rig.rotation.set(
       0.475 + y * 0.23 + Math.sin(clock * 0.31) * 0.035 + p * 0.13,

@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useEffect } from "react";
+import { RetrievalExample } from "@/components/sections/retrieval-example";
 import { Hero } from "@/components/sections/hero";
 import { FeaturedProjects } from "@/components/sections/featured-projects";
 import { SystemsLab } from "@/components/sections/systems-lab";
@@ -33,7 +34,6 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const page = useRef<HTMLDivElement>(null);
-  const progress = useRef({ value: 0 });
   useEffect(() => {
     let cancelled = false;
     let cleanup: (() => void) | undefined;
@@ -43,7 +43,7 @@ function Index() {
       return;
     }
     import("@/lib/choreography").then(({ choreograph }) => {
-      if (!cancelled) cleanup = choreograph(page.current!, progress.current);
+      if (!cancelled) cleanup = choreograph(page.current!);
     });
     return () => {
       cancelled = true;
@@ -52,15 +52,8 @@ function Index() {
   }, []);
   return (
     <div className="film" ref={page}>
-      <Hero progress={progress.current} />
-      <div id="index" className="type-break" aria-hidden="true">
-        <div>
-          ARTIFICIAL <em>INTELLIGENCE</em> — <b>BACKEND</b> ENGINEERING —
-        </div>
-        <div>
-          <b>RETRIEVAL</b> SYSTEMS — <em>AI AGENTS</em> — SOFTWARE —
-        </div>
-      </div>
+      <Hero />
+      <RetrievalExample />
       <FeaturedProjects />
       <SystemsLab />
       <ExperienceTimeline />
