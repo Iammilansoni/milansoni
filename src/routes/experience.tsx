@@ -1,28 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { ExperienceTimeline } from "@/components/sections/experience-timeline";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/experience")({
-  head: () => ({
-    meta: [
-      { title: "Experience & Internships | Milan Soni" },
-      {
-        name: "description",
-        content:
-          "Explore Milan Soni's industry experience across AI testing platforms (nTheta), financial intelligence (OBG Outsourcing), and document automation (Om Logistics).",
-      },
-      { property: "og:title", content: "Experience & Internships | Milan Soni" },
-      {
-        property: "og:description",
-        content:
-          "Explore Milan Soni's industry experience across AI testing platforms (nTheta), financial intelligence (OBG Outsourcing), and document automation (Om Logistics).",
-      },
-      { property: "og:url", content: "https://milansoni.vercel.app/experience" },
-    ],
-    links: [{ rel: "canonical", href: "https://milansoni.vercel.app/experience" }],
-  }),
-  component: ExperiencePage,
+  beforeLoad: () => {
+    throw redirect({ to: "/", hash: "experience", replace: true });
+  },
 });
-
-function ExperiencePage() {
-  return <ExperienceTimeline standalone />;
-}

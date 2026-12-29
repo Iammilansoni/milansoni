@@ -66,20 +66,14 @@ export function Hero() {
         </div>
         <div className="caption micro" aria-hidden="true">
           <i />
-          Scroll
+          Scroll for highlights
         </div>
         <div className="type-break" aria-hidden="true">
           <div>
-            <span>
-              ARTIFICIAL <em>INTELLIGENCE</em>
-            </span>{" "}
-            — <b>BACKEND</b> ENGINEERING —
+            I turn documents into <em>cited answers</em>
           </div>
           <div>
-            <span>
-              <b>RETRIEVAL</b> SYSTEMS
-            </span>{" "}
-            — <em>AI AGENTS</em> — SOFTWARE —
+            and plain English into <em>API calls.</em>
           </div>
         </div>
       </div>

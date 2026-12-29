@@ -15,12 +15,13 @@ export const SITE = {
 } as const;
 
 export const NAV = [
-  { to: "/", label: "Home" },
-  { to: "/work", label: "Work" },
-  { to: "/experience", label: "Experience" },
-  { to: "/about", label: "About" },
-  { to: "/blog", label: "Writing" },
-  { to: "/contact", label: "Contact" },
+  { to: "/", hash: "", label: "Home" },
+  { to: "/", hash: "work", label: "Work" },
+  { to: "/", hash: "experience", label: "Experience" },
+  { to: "/", hash: "skills", label: "Skills" },
+  { to: "/about", hash: "", label: "About" },
+  { to: "/", hash: "articles", label: "Writing" },
+  { to: "/contact", hash: "", label: "Contact" },
 ] as const;
 
 export type Project = {
@@ -340,71 +341,3 @@ export const STATS = [
   { value: "91k+", label: "Stars · OmniRoute" },
   { value: "3", label: "Software Internships" },
 ] as const;
-
-export const TECH_STACK = {
-  Languages: ["Python", "SQL", "TypeScript", "JavaScript"],
-  Backend: [
-    "FastAPI 0.128",
-    "SQLAlchemy 2.0",
-    "Pydantic v2",
-    "uv",
-    "REST APIs",
-    "JWT",
-    "Clerk Auth",
-    "RBAC",
-    "Node.js",
-    "Express.js",
-    "GraphQL",
-    "Microservices",
-  ],
-  "AI / ML": [
-    "LangChain",
-    "LangGraph",
-    "Google ADK",
-    "RAG Pipelines",
-    "Hybrid Search (Vector + Full-Text)",
-    "Reciprocal Rank Fusion",
-    "Cross-Encoder Reranking",
-    "FlashRank",
-    "Ollama",
-    "AI Agents",
-    "Prompt Engineering",
-    "Retrieval Evaluation (Hit Rate / MRR / nDCG)",
-    "pgvector",
-  ],
-  "LLM Providers": [
-    "NVIDIA NIM (Nemotron 3.5 Super VL)",
-    "Groq (gpt-oss-120b)",
-    "Mistral (magistral-small)",
-    "Google Gemini",
-    "OpenAI",
-    "Anthropic",
-    "DeepSeek",
-    "HuggingFace",
-  ],
-  Databases: [
-    "PostgreSQL + pgvector",
-    "Supabase",
-    "Redis Stack 7.2 (HNSW)",
-    "Upstash Redis",
-    "MongoDB",
-    "Prisma ORM",
-  ],
-  "Cloud / DevOps": [
-    "Docker Compose",
-    "GitHub Actions CI/CD",
-    "Vercel",
-    "HuggingFace Spaces",
-    "Linux",
-    "Git",
-  ],
-  Frontend: [
-    "React 19",
-    "Next.js 16",
-    "Redux",
-    "Tailwind CSS v4",
-    "Framer Motion",
-    "Recharts",
-    "Radix UI / shadcn",
-  ],
-} as const;

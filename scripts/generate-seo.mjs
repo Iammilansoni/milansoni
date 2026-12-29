@@ -54,10 +54,8 @@ const projectSlugs = [...siteTs.matchAll(/^\s{4}slug:\s*"([^"]+)"/gm)].map((m) =
 /* ── Sitemap ────────────────────────────────────────────────────────────── */
 const staticRoutes = [
   { path: "/", priority: "1.0", changefreq: "weekly" },
-  { path: "/work", priority: "0.9", changefreq: "monthly" },
   { path: "/blog", priority: "0.9", changefreq: "weekly" },
   { path: "/about", priority: "0.8", changefreq: "monthly" },
-  { path: "/experience", priority: "0.7", changefreq: "monthly" },
   { path: "/contact", priority: "0.6", changefreq: "yearly" },
 ];
 

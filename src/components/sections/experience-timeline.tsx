@@ -1,16 +1,16 @@
 import { ProjectMedia } from "@/components/project-media";
 import { ArrowUpRight, Award, GitMerge, GraduationCap, Download } from "lucide-react";
-import { EXPERIENCE, PROJECTS, TECH_STACK } from "@/lib/site";
+import { EXPERIENCE, PROJECTS } from "@/lib/site";
 
 const internships = [
   {
     job: EXPERIENCE[0],
-    work: "I built semantic search for API test templates using Redis and FlashRank. I also connected eight LLM providers to FastAPI services and Next.js dashboards.",
+    work: "I built semantic search for API test templates using Redis and FlashRank. I connected eight LLM providers and shipped six services together with Docker Compose.",
     stack: ["FastAPI", "Redis HNSW", "FlashRank", "Next.js", "Docker"],
   },
   {
     job: EXPERIENCE[1],
-    work: "I built role-based APIs that kept each client’s ledger separate. My reconciliation dashboard flagged anomalies in financial records for review.",
+    work: "I implemented JWT authentication and role checks on multi-tenant REST endpoints. Each client could access only its own financial records.",
     stack: ["Node.js", "Express", "MongoDB", "React", "JWT"],
     href: "/work/finsageai360",
   },
@@ -31,22 +31,15 @@ const merged = [
 ] as const;
 const repo = "https://github.com/cheaper-inference/OmniRoute";
 
-export function ExperienceTimeline({ standalone = false }: { standalone?: boolean }) {
-  const Title = standalone ? "h1" : "h2";
+export function ExperienceTimeline() {
   const gateway = EXPERIENCE[3];
   return (
     <>
       <section className="paper chapter employment" id="experience">
         <div className="row">
-          <Title className="headline">
-            {standalone ? (
-              "Experience"
-            ) : (
-              <>
-                Industry <em>experience</em>
-              </>
-            )}
-          </Title>
+          <h2 className="headline">
+            Industry <em>experience</em>
+          </h2>
           <a className="line-link" href="/Milan_Soni_Resume.pdf" download>
             Download résumé <Download size={17} />
           </a>
@@ -73,16 +66,6 @@ export function ExperienceTimeline({ standalone = false }: { standalone?: boolea
                 <a href={href} className="line-link">
                   FinSageAI360 case study <ArrowUpRight size={16} />
                 </a>
-              )}
-              {standalone && (
-                <details>
-                  <summary>Technical details</summary>
-                  <ul>
-                    {job.highlights.map((h) => (
-                      <li key={h}>{h}</li>
-                    ))}
-                  </ul>
-                </details>
               )}
             </div>
           </article>
@@ -112,12 +95,10 @@ export function ExperienceTimeline({ standalone = false }: { standalone?: boolea
                 <ArrowUpRight size={16} />
               </a>
             ))}
-            {standalone && (
-              <p className="diagnosis">
-                I also <a href={repo + "/pull/6172"}>diagnosed a message ordering issue</a>. The
-                maintainer adopted my proposed schema in <a href={repo + "/pull/6225"}>#6225</a>.
-              </p>
-            )}
+            <p className="diagnosis">
+              I also <a href={repo + "/pull/6172"}>diagnosed a message ordering issue</a>. The
+              maintainer adopted my proposed schema in <a href={repo + "/pull/6225"}>#6225</a>.
+            </p>
           </div>
         </article>
       </section>
@@ -279,23 +260,6 @@ function Foundation() {
             in programming.
           </p>
         </div>
-      </div>
-      <div className="skill-set" id="skills">
-        <h2 className="headline">
-          Technical <em>skills</em>
-        </h2>
-        <dl>
-          {Object.entries(TECH_STACK).map(([name, stack]) => (
-            <div key={name}>
-              <dt>{name}</dt>
-              <dd>
-                {stack.map((t) => (
-                  <span key={t}>{t}</span>
-                ))}
-              </dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </section>
   );

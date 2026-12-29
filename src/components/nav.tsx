@@ -31,7 +31,13 @@ export function Nav({ onOpenCommand }: { onOpenCommand: () => void }) {
       )}
       <nav className="primary-nav" aria-label="Main">
         {NAV.slice(1, -1).map((n) => (
-          <Link key={n.to} to={n.to} className="line-link">
+          <Link
+            key={n.label}
+            to={n.to}
+            hash={n.hash}
+            activeOptions={{ exact: true, includeHash: true }}
+            className="line-link"
+          >
             {n.label}
           </Link>
         ))}
@@ -62,8 +68,13 @@ export function Nav({ onOpenCommand }: { onOpenCommand: () => void }) {
             <SheetTitle className="sr-only">Menu</SheetTitle>
             <SheetDescription className="sr-only">Site pages and quick links</SheetDescription>
             {NAV.map((n) => (
-              <SheetClose asChild key={n.to}>
-                <Link className="text-3xl py-2" to={n.to}>
+              <SheetClose asChild key={n.label}>
+                <Link
+                  className="text-3xl py-2"
+                  to={n.to}
+                  hash={n.hash}
+                  activeOptions={{ exact: true, includeHash: true }}
+                >
                   {n.label}
                 </Link>
               </SheetClose>

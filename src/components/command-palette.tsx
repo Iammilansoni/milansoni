@@ -33,9 +33,9 @@ export function CommandPalette({
     return () => window.removeEventListener("keydown", onKey);
   }, [open, onOpenChange]);
 
-  const go = (to: string) => {
+  const go = ({ to, hash }: (typeof NAV)[number]) => {
     onOpenChange(false);
-    navigate({ to });
+    navigate({ to, hash });
   };
 
   const copyEmail = () => {
@@ -90,7 +90,7 @@ export function CommandPalette({
 
         <CommandGroup heading="Navigation">
           {NAV.map((n) => (
-            <CommandItem key={n.to} onSelect={() => go(n.to)}>
+            <CommandItem key={n.label} onSelect={() => go(n)}>
               <FileText className="mr-2 h-4 w-4 opacity-50" />
               <span>{n.label}</span>
             </CommandItem>

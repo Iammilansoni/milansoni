@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Reveal } from "@/components/reveal";
 import { Magnetic } from "@/components/ui/magnetic";
 import { Portrait } from "@/components/ui/portrait";
-import { SITE, EXPERIENCE, TECH_STACK } from "@/lib/site";
+import { SITE } from "@/lib/site";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -156,57 +156,19 @@ function About() {
               caption="Off the clock"
             />
 
-            <Reveal delay={0.1}>
-              <div className="glass sticky top-32 rounded-3xl p-8">
-                <h3 className="mb-6 flex items-center gap-2 font-display text-2xl">
-                  <span className="h-2 w-2 rounded-full bg-aurora-2" /> Journey
-                </h3>
-                <div className="space-y-6">
-                  {EXPERIENCE.map((exp, i) => (
-                    <div key={i} className="relative border-l border-hairline pl-6">
-                      <span className="absolute -left-1.5 top-2 h-3 w-3 rounded-full border-2 border-aurora-3 bg-background" />
-                      <div className="mb-1 font-mono text-xs text-muted-foreground">
-                        {exp.period}
-                      </div>
-                      <div className="font-medium text-foreground">{exp.role}</div>
-                      <div className="text-sm text-muted-foreground">{exp.company}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </Reveal>
+            <nav
+              aria-label="Explore my work"
+              className="flex flex-wrap gap-6 border-t border-hairline pt-6"
+            >
+              <Link to="/" hash="experience" className="line-link">
+                Experience ↗
+              </Link>
+              <Link to="/" hash="skills" className="line-link">
+                Technical skills ↗
+              </Link>
+            </nav>
           </div>
         </div>
-
-        <Reveal delay={0.2}>
-          <div className="mt-20 border-t border-hairline pt-14">
-            <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-              Core Stack
-            </p>
-            <h2 className="mt-3 font-display text-3xl text-foreground">
-              Languages, frameworks &amp; infrastructure.
-            </h2>
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {Object.entries(TECH_STACK).map(([group, items]) => (
-                <div key={group} className="rounded-2xl border border-hairline bg-card/60 p-5">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
-                    {group}
-                  </p>
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    {items.map((item) => (
-                      <span
-                        key={item}
-                        className="rounded-md border border-hairline bg-secondary/50 px-2 py-0.5 font-mono text-[11px] text-foreground/90"
-                      >
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </Reveal>
 
         <Reveal delay={0.25}>
           <div className="mt-16 flex flex-wrap items-center gap-4 border-t border-hairline pt-10">

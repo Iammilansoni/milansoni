@@ -69,5 +69,11 @@ export function choreograph(page: HTMLElement) {
     },
     page,
   );
-  return () => media.revert();
+  // Switching project views or opening the tooling list moves all later triggers.
+  const observer = new ResizeObserver(() => ScrollTrigger.refresh());
+  observer.observe(page);
+  return () => {
+    observer.disconnect();
+    media.revert();
+  };
 }

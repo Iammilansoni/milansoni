@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useEffect } from "react";
 import { Hero } from "@/components/sections/hero";
 import { FeaturedProjects } from "@/components/sections/featured-projects";
+import { TechStackSection } from "@/components/sections/tech-stack";
 import { SystemsLab } from "@/components/sections/systems-lab";
 import { ExperienceTimeline } from "@/components/sections/experience-timeline";
 import { PortraitStage } from "@/components/sections/portrait-stage";
@@ -56,6 +57,7 @@ function Index() {
       <HiringGuide />
       <FeaturedProjects />
       <ExperienceTimeline />
+      <TechStackSection />
       <SystemsLab />
       <PortraitStage />
       <RecentArticles />

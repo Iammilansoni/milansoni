@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, List, PanelsTopLeft } from "lucide-react";
 import { motion, useMotionValue, useSpring, useTransform, useVelocity } from "framer-motion";
 import { PROJECTS } from "@/lib/site";
 import { ProjectMedia } from "@/components/project-media";
@@ -33,7 +33,7 @@ const stories = [
   {
     role: "Full-stack intern · OBG Outsourcing",
     summary:
-      "I built access controls to separate client ledgers and automated checks that flag unusual transactions for the finance team.",
+      "I replaced spreadsheet checks with a dashboard where finance teams can reconcile account balances and trace exceptions back to the ledger.",
     result: "RBAC",
     measure: "Role-based access to private financial data",
     tools: ["Node.js", "Express", "MongoDB", "React"],
@@ -117,22 +117,32 @@ export function ProjectIndex() {
   );
 }
 
-export function FeaturedProjects({ archive = false }: { archive?: boolean }) {
-  const Title = archive ? "h1" : "h2";
+export function FeaturedProjects() {
+  const [indexView, setIndexView] = useState(false);
   return (
-    <section id="work" className="paper chapter">
+    <section id="work" className="paper chapter" data-index={indexView}>
       <div className="row">
-        <Title className="headline">
-          {archive ? "All" : "Selected"} <em>projects</em>
-        </Title>
-        {!archive && (
-          <Link className="line-link" to="/work">
-            All projects <ArrowUpRight size={18} />
-          </Link>
-        )}
+        <h2 className="headline">
+          Selected <em>projects</em>
+        </h2>
+        <button
+          type="button"
+          className="line-link project-mode"
+          onClick={() => setIndexView(!indexView)}
+        >
+          {indexView ? (
+            <>
+              Show full projects <PanelsTopLeft size={18} />
+            </>
+          ) : (
+            <>
+              Show project index <List size={18} />
+            </>
+          )}
+        </button>
       </div>
       <ProjectIndex />
-      {PROJECTS.slice(0, archive ? 4 : 3).map((p, i) => {
+      {PROJECTS.map((p, i) => {
         const story = stories[i];
         return (
           <article key={p.slug} className="feature">

@@ -37,7 +37,6 @@ export function mountLens(root: HTMLElement) {
     x = 0,
     y = 0;
   let visible = true;
-  let centers = [0, 0];
   let lastScroll = 0,
     skew = 0;
   const grain = document.createElement("canvas");
@@ -63,7 +62,6 @@ export function mountLens(root: HTMLElement) {
     surface.width = W * ratio;
     surface.height = H * ratio;
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    centers = Array.from(lines, (line) => 50 - (line.querySelector("span")!.offsetWidth * 50) / W);
     if (motionOff.matches) x = y = px = py = skew = 0;
     schedule();
   }
@@ -91,10 +89,9 @@ export function mountLens(root: HTMLElement) {
     first.style.transform = "translateX(" + -fade * 37 + "%)";
     last.style.transform = "translateX(" + fade * 37 + "%)";
     type.style.opacity = String(t);
-    const distance = (smooth((p - 0.1) / 0.65) - 0.5) * (mobile ? 34 : 80);
+    const distance = (smooth((p - 0.2) / 0.44) - 0.5) * (mobile ? 10 : 14);
     lines.forEach((line, i) => {
-      line.style.transform =
-        "translateX(" + (centers[i] + (i ? -distance : distance)) + "vw) skewX(" + skew + "deg)";
+      line.style.transform = `translateX(calc(50vw - 50% + ${i ? -distance : distance}vw)) skewX(${skew}deg)`;
     });
     const reveal = runway ? smooth((p - 0.56) / 0.32) : 1;
     highlights.style.opacity = String(reveal);
@@ -212,7 +209,6 @@ export function mountLens(root: HTMLElement) {
   const sizes = new ResizeObserver(resize);
   observer.observe(root);
   sizes.observe(panel);
-  sizes.observe(lines[0]);
   window.addEventListener("scroll", schedule, { passive: true });
   root.addEventListener("pointermove", pointer);
   root.addEventListener("pointerleave", leave);

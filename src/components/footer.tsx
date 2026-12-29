@@ -113,7 +113,12 @@ export function Footer() {
         </span>
         <nav aria-label="Footer">
           {NAV.map((n) => (
-            <Link key={n.to} to={n.to}>
+            <Link
+              key={n.label}
+              to={n.to}
+              hash={n.hash}
+              activeOptions={{ exact: true, includeHash: true }}
+            >
               {n.label}
             </Link>
           ))}

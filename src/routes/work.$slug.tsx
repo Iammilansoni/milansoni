@@ -79,7 +79,7 @@ export const Route = createFileRoute("/work/$slug")({
   notFoundComponent: () => (
     <div className="mx-auto max-w-3xl px-6 py-32 text-center">
       <h1 className="font-display text-4xl">Project not found</h1>
-      <Link to="/work" className="mt-6 inline-block text-aurora hover:underline">
+      <Link to="/" hash="work" className="mt-6 inline-block text-aurora hover:underline">
         ← Back to work
       </Link>
     </div>
@@ -93,7 +93,8 @@ function CaseStudy() {
       <div className="aurora-bg opacity-50" />
       <div className="relative mx-auto max-w-4xl px-6 py-20">
         <Link
-          to="/work"
+          to="/"
+          hash="work"
           className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
         >
           <ArrowLeft className="h-4 w-4" /> All work
