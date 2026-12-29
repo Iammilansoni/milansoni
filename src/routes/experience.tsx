@@ -1,6 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Reveal } from "@/components/reveal";
-import { EXPERIENCE } from "@/lib/site";
 import { ExperienceTimeline } from "@/components/sections/experience-timeline";
 
 export const Route = createFileRoute("/experience")({

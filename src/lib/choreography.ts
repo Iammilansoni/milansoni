@@ -9,7 +9,7 @@ export function choreograph(page: HTMLElement) {
     () => {
       const small = matchMedia("(max-width: 760px)").matches;
       const select = gsap.utils.selector(page);
-      for (const [i, art] of select(".retrieval figure, .project-art").entries()) {
+      for (const [i, art] of select(".project-art").entries()) {
         gsap.from(art, {
           scrollTrigger: { trigger: art, start: "top 100%", end: "top 62%", scrub: true },
           clipPath: "inset(6% 8%)",
@@ -19,6 +19,17 @@ export function choreograph(page: HTMLElement) {
           ease: "none",
         });
       }
+      gsap.from(select(".laurel"), {
+        scrollTrigger: {
+          trigger: select(".winner")[0],
+          start: "top bottom",
+          end: "top 48%",
+          scrub: true,
+        },
+        scale: 0.78,
+        rotate: -9,
+        ease: "none",
+      });
       gsap.fromTo(
         select(".bio img"),
         { yPercent: -6, scale: 1.16 },
@@ -44,7 +55,9 @@ export function choreograph(page: HTMLElement) {
           scrub: true,
         },
       });
-      for (const text of select(".headline, .job h3, .bio-copy h2, .story h3")) {
+      for (const text of select(
+        ".chapter .headline, .lab .headline, .job h3, .bio-copy h2, .story h3",
+      )) {
         gsap.from(text, {
           scrollTrigger: { trigger: text, start: "top 100%", end: "top 82%", scrub: true },
           clipPath: "inset(0 -10% 65% -10%)",

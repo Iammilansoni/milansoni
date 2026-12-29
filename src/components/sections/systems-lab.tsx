@@ -45,14 +45,14 @@ const STAGES: Stage[] = [
     label: "Hybrid Retrieval",
     title: "Two independent signals, fused — because vectors alone miss clause numbers",
     blurb:
-      "Semantic search finds things that mean the same. It does not reliably find 30 CFR 75.323. So both run, and the results are merged.",
+      "Semantic search finds related language. Full-text search catches exact phrases and clause numbers. The pipeline combines both sets of results.",
     points: [
       "Embeddings: Gemini gemini-embedding-001 at 768 dimensions, into pgvector with an HNSW index for cosine similarity.",
       "Lexical arm: PostgreSQL full-text search — ts_rank_cd over a GIN tsvector.",
       "Fusion: Reciprocal Rank Fusion at k=60, which merges two ranked lists without needing their scores to be on a comparable scale.",
       "Over-fetch 20 candidates here, so the reranker downstream has something to actually choose between.",
     ],
-    note: 'The lexical arm is full-text search, not BM25. Everyone writes "hybrid BM25 + vector"; real BM25 needs an extension like pg_search. It started as pg_trgm trigram similarity and had to be replaced — a three-token question like "methane limits?" scored into the floor against a 1,000-word chunk.',
+    note: "Short questions scored poorly against long passages with trigram similarity. I switched to full-text search so exact terms still carry weight when the passage contains hundreds of other words.",
     tech: ["pgvector", "HNSW", "GIN tsvector", "RRF k=60"],
     source: { label: "MiningNiti", href: "/work/miningniti" },
   },
@@ -149,16 +149,16 @@ const STAGES: Stage[] = [
 
 const walkthrough = [
   [
-    "Which rule covers methane limits?",
+    "Find the safety inspection checklist.",
     "The pipeline checks the question before it spends time on retrieval.",
-    ["Subject", "methane"],
-    ["Intent", "find a rule"],
+    ["Subject", "Inspections"],
+    ["Intent", "Find checklist"],
   ],
   [
     "Find the right passages",
     "Vector search finds related language. Full-text search catches precise clause numbers.",
     ["Semantic", "768 dimensions"],
-    ["Lexical", "30 CFR 75.323"],
+    ["Lexical", "Inspection checklist"],
   ],
   [
     "Read the shortlist again",
@@ -181,7 +181,7 @@ const walkthrough = [
   [
     "Keep the source in view",
     "The answer must point back to a document and page. If the passage lacks the requested evidence, the system says so.",
-    ["Evidence", "30 CFR 75.323"],
+    ["Evidence", "Inspection checklist"],
     ["Output", "Cited passage"],
   ],
   [
@@ -304,7 +304,7 @@ export function SystemsLab() {
           <h2 className="headline">
             AI Systems <em>Lab</em>
           </h2>
-          <a className="line-link" href="#experience">
+          <a className="line-link" href="#about">
             Skip lab <ArrowDown size={16} />
           </a>
         </div>

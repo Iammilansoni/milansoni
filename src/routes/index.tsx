@@ -1,6 +1,6 @@
+import { HiringGuide } from "@/components/sections/hiring-guide";
 import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useEffect } from "react";
-import { RetrievalExample } from "@/components/sections/retrieval-example";
 import { Hero } from "@/components/sections/hero";
 import { FeaturedProjects } from "@/components/sections/featured-projects";
 import { SystemsLab } from "@/components/sections/systems-lab";
@@ -53,10 +53,10 @@ function Index() {
   return (
     <div className="film" ref={page}>
       <Hero />
-      <RetrievalExample />
+      <HiringGuide />
       <FeaturedProjects />
-      <SystemsLab />
       <ExperienceTimeline />
+      <SystemsLab />
       <PortraitStage />
       <RecentArticles />
     </div>

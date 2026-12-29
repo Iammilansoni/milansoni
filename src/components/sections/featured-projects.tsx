@@ -6,31 +6,40 @@ import { PROJECTS } from "@/lib/site";
 import { ProjectMedia } from "@/components/project-media";
 
 const stories = [
-  [
-    "MiningNiti",
-    "Document intelligence",
-    "Find a safety clause across mining regulations and trace the answer to a page. I rebuilt our winning hackathon prototype from scratch in Python.",
-    "0.958 recall@5 on 12 queries over 130 chunks",
-  ],
-  [
-    "HATF LMS Early Warning",
-    "Applied research",
-    "Flag dropout risk as early as week two. Advisors can inspect the behaviours behind each prediction and review uncertain cases.",
-    "0.789 week-two ROC-AUC on synthetic data",
-  ],
-  [
-    "NLPForge Tester",
-    "API infrastructure",
-    "Turn plain English into validated API calls. Removing the reranker improved routing for short commands.",
-    "Top-1 accuracy rose from 59% to 80% on 180 queries",
-  ],
-  [
-    "FinSageAI360",
-    "Financial software",
-    "I built access controls and automated checks for anomalies in financial ledgers at OBG Outsourcing.",
-    "JWT authentication and role-based access",
-  ],
+  {
+    role: "Solo rebuild · 2025–26",
+    summary:
+      "I rebuilt our SIH-winning prototype so mining teams can search regulations, check compliance and trace answers back to the original page. Five agents share the work.",
+    result: "0.958",
+    measure: "Recall@5 on 12 test queries across 130 document chunks",
+    tools: ["Python", "FastAPI", "pgvector", "Next.js"],
+  },
+  {
+    role: "Paper co-author · Product developer",
+    summary:
+      "I turned our dropout prediction research into an advisor dashboard. It explains each student’s risk score and flags uncertain predictions for human review.",
+    result: "0.789",
+    measure: "Week-two ROC-AUC on synthetic student data",
+    tools: ["PyTorch", "FastAPI", "Next.js", "pandas"],
+  },
+  {
+    role: "API design & implementation",
+    summary:
+      "I built a router that turns plain English into validated REST calls. Short commands worked better when I removed the second ranking step.",
+    result: "59 → 80%",
+    measure: "Top-choice routing accuracy on 180 test queries",
+    tools: ["FastAPI", "PostgreSQL", "Ollama", "Celery"],
+  },
+  {
+    role: "Full-stack intern · OBG Outsourcing",
+    summary:
+      "I built access controls to separate client ledgers and automated checks that flag unusual transactions for the finance team.",
+    result: "RBAC",
+    measure: "Role-based access to private financial data",
+    tools: ["Node.js", "Express", "MongoDB", "React"],
+  },
 ];
+
 export function ProjectIndex() {
   const [item, setItem] = useState<number | null>(null);
   const preview = useRef<HTMLDivElement>(null);
@@ -86,8 +95,8 @@ export function ProjectIndex() {
           onClick={() => setItem(null)}
         >
           <span className="micro">0{i + 1}</span>
-          <span>{stories[i][0]}</span>
-          <small>{stories[i][1]}</small>
+          <span>{p.name}</span>
+          <small>{stories[i].role}</small>
           <ArrowUpRight />
         </Link>
       ))}
@@ -111,10 +120,10 @@ export function ProjectIndex() {
 export function FeaturedProjects({ archive = false }: { archive?: boolean }) {
   const Title = archive ? "h1" : "h2";
   return (
-    <section id={archive ? "work" : "more-work"} className="paper chapter">
+    <section id="work" className="paper chapter">
       <div className="row">
         <Title className="headline">
-          {archive ? "All" : "More"} <em>work</em>
+          {archive ? "All" : "Selected"} <em>projects</em>
         </Title>
         {!archive && (
           <Link className="line-link" to="/work">
@@ -123,8 +132,9 @@ export function FeaturedProjects({ archive = false }: { archive?: boolean }) {
         )}
       </div>
       <ProjectIndex />
-      {PROJECTS.slice(0, archive ? 4 : 3).map((p, i) =>
-        !archive && p.slug === "miningniti" ? null : (
+      {PROJECTS.slice(0, archive ? 4 : 3).map((p, i) => {
+        const story = stories[i];
+        return (
           <article key={p.slug} className="feature">
             <Link
               to="/work/$slug"
@@ -132,37 +142,81 @@ export function FeaturedProjects({ archive = false }: { archive?: boolean }) {
               viewTransition
               className={"project-art art-" + i}
               data-hint="View project"
-              aria-label={p.name + " interface and case study"}
+              aria-label={p.name + " case study"}
               style={{ viewTransitionName: "art-" + p.slug }}
             >
+              {p.heroImage && <Engraving terrain={i === 0} />}
               <ProjectMedia project={p} />
             </Link>
             <div className="story">
               <p className="micro">
-                0{i + 1} &nbsp; / &nbsp; {stories[i][1]}
+                0{i + 1} &nbsp; / &nbsp; {story.role}
               </p>
-              <h3>{stories[i][0]}</h3>
-              <p>{stories[i][2]}</p>
-              <strong>{stories[i][3]}</strong>
+              <h3>{p.name}</h3>
+              <p>{story.summary}</p>
+              <div className="outcome">
+                <b>{story.result}</b>
+                <span>{story.measure}</span>
+              </div>
+              <ul className="tools">
+                {story.tools.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
               <div className="row">
                 <Link to="/work/$slug" params={{ slug: p.slug }} className="line-link">
-                  Case study <ArrowUpRight size={17} />
+                  Case study <ArrowUpRight size={16} />
                 </Link>
-                {(p.demoUrl || p.githubUrl) && (
+                {p.demoUrl && (
+                  <a className="line-link" href={p.demoUrl} target="_blank" rel="noreferrer">
+                    Live demo <ArrowUpRight size={16} />
+                  </a>
+                )}
+                {p.githubUrl && (
+                  <a className="line-link" href={p.githubUrl} target="_blank" rel="noreferrer">
+                    GitHub <ArrowUpRight size={16} />
+                  </a>
+                )}
+                {p.research && (
                   <a
                     className="line-link"
-                    href={p.demoUrl || p.githubUrl}
+                    href={p.research.paperUrl}
                     target="_blank"
                     rel="noreferrer"
                   >
-                    {p.demoUrl ? "Live demo" : "Source code"} <ArrowUpRight size={17} />
+                    Paper <ArrowUpRight size={16} />
                   </a>
                 )}
               </div>
             </div>
           </article>
-        ),
-      )}
+        );
+      })}
     </section>
+  );
+}
+
+function Engraving({ terrain }: { terrain: boolean }) {
+  return (
+    <svg
+      className="engraving"
+      viewBox="0 0 800 600"
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden
+      fill="none"
+      stroke="currentColor"
+    >
+      {Array.from({ length: 60 }, (_, i) => (
+        <path
+          key={i}
+          strokeWidth={i % 6 ? 0.8 : 1.8}
+          d={
+            terrain
+              ? `M-40 ${i * 13 - 250} Q100 ${420 - i * 3} 400 ${i * 13 - 135} T850 ${i * 17 - 180}`
+              : `M-10 ${i * 14} H${110 + i * 6} l275 -275 H810`
+          }
+        />
+      ))}
+    </svg>
   );
 }

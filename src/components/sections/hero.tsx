@@ -1,5 +1,13 @@
 import { useEffect, useRef } from "react";
-import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Download,
+  Trophy,
+  BriefcaseBusiness,
+  GitPullRequestArrow,
+  BookOpen,
+} from "lucide-react";
 import { SITE } from "@/lib/site";
 import { Magnetic } from "@/components/ui/magnetic";
 import { mountLens } from "@/lib/portrait-lens";
@@ -28,7 +36,11 @@ export function Hero() {
               AI Engineer <em>&amp;</em> <br />
               Backend Developer
             </h2>
-            <p>I build AI products and the backend systems behind them.</p>
+            <p>
+              Full-time or freelance · India
+              <br />
+              Open to remote work and relocation
+            </p>
           </div>
           <div className="actions">
             <Magnetic>
@@ -70,18 +82,35 @@ export function Hero() {
             — <em>AI AGENTS</em> — SOFTWARE —
           </div>
         </div>
-        <div className="sequence" aria-hidden="true">
-          <div>
-            <small className="micro">MiningNiti &nbsp; / &nbsp; Retrieval simulation</small>
-            <p>
-              Which rule covers <em>excess methane?</em>
-            </p>
-          </div>
-          <div className="micro" data-count>
-            20 candidate passages
-          </div>
-        </div>
       </div>
+      <nav className="highlights" aria-label="Career highlights">
+        <p className="micro">B.Tech CSE · Jaipur · Class of 2026</p>
+        <h2 className="headline">
+          Career <em>highlights</em>
+        </h2>
+        <div>
+          {(
+            [
+              [Trophy, "National winner", "SIH 2023", "#awards"],
+              [BriefcaseBusiness, "3 internships", "Software engineering", "#experience"],
+              [GitPullRequestArrow, "7 merged PRs", "OmniRoute", "#open-source"],
+              [BookOpen, "Research paper", "PiCET 2026", "#research"],
+            ] as const
+          ).map(([Icon, title, subtitle, target]) => (
+            <a key={target} href={target}>
+              <Icon aria-hidden strokeWidth={1.25} />
+              <span>
+                {title}
+                <small className="micro">{subtitle}</small>
+              </span>
+              <ArrowDown aria-hidden strokeWidth={1.3} />
+            </a>
+          ))}
+        </div>
+        <a href="#fit" className="line-link">
+          Where I fit <ArrowDown size={17} />
+        </a>
+      </nav>
     </section>
   );
 }

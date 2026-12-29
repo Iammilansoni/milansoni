@@ -1,18 +1,13 @@
+import { PortraitSpotlight } from "@/components/ui/portrait-spotlight";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import { TECH_STACK } from "@/lib/site";
 
 export function PortraitStage() {
   return (
-    <section className="bio chapter">
+    <section className="bio chapter" id="about">
       <figure>
-        <img
-          src="/milan-profile.jpg"
-          alt="Milan Soni in profile"
-          loading="lazy"
-          width="1024"
-          height="1006"
-        />
+        <img src="/milan-portrait.jpg" alt="Milan Soni" loading="lazy" width="1126" height="1397" />
+        <PortraitSpotlight />
       </figure>
       <div className="bio-copy">
         <p className="micro">About me &nbsp; / &nbsp; Rajasthan, India</p>
@@ -31,17 +26,6 @@ export function PortraitStage() {
         <Link to="/about" className="line-link">
           More about me <ArrowUpRight size={18} />
         </Link>
-        <details>
-          <summary>Technical toolkit</summary>
-          <dl>
-            {Object.entries(TECH_STACK).map(([name, stack]) => (
-              <div key={name}>
-                <dt>{name}</dt>
-                <dd>{stack.join(" · ")}</dd>
-              </div>
-            ))}
-          </dl>
-        </details>
       </div>
     </section>
   );

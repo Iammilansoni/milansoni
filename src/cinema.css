@@ -447,7 +447,7 @@ button {
   justify-content: space-between;
   align-items: center;
   gap: 30px;
-  margin-top: clamp(78px, 11vw, 240px);
+  margin-top: clamp(60px, 7vw, 160px);
 }
 .feature:nth-of-type(even) {
   grid-template-columns: 36% 56%;
@@ -462,18 +462,11 @@ button {
   text-wrap: balance;
 }
 .story > p:not(.micro),
-.story strong,
 .bio-copy > p:not(.micro) {
   font-size: clamp(16px, 1.29vw, 26px);
   line-height: 1.56;
   letter-spacing: -0.024em;
   color: var(--muted-foreground);
-}
-.story strong {
-  display: block;
-  font-weight: 550;
-  margin-top: 0.9em;
-  color: inherit;
 }
 .story .row {
   margin-top: 2em;
@@ -488,18 +481,20 @@ button {
   display: grid;
   place-items: center;
   aspect-ratio: 1.34;
-  background: linear-gradient(124deg, #72688b, #c1bdce 57%, #8c859c);
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 22% 12%, #655493, #28253b 62%, #141223);
   overflow: hidden;
 }
-.project-art > * {
+.project-art > :not(.engraving) {
   width: 86%;
   box-shadow: 0 2vw 4vw #06050655;
 }
 .art-1 {
-  background: #abc9a2;
+  background: #132821;
 }
 .art-2 {
-  background: linear-gradient(32deg, #647699, #bbc9e2 75%);
+  background: linear-gradient(135deg, #142b60, #2a5baa 65%, #141e36);
 }
 .art-3 {
   background: #82938e;
@@ -767,15 +762,11 @@ button {
 .job .micro {
   line-height: 2;
 }
-.job details,
-.credentials details,
-.bio details {
+.job details {
   margin-top: 16px;
   font-size: 0.92em;
 }
-.job summary,
-.credentials summary,
-.bio summary {
+.job summary {
   cursor: pointer;
   list-style: none;
   width: fit-content;
@@ -792,7 +783,7 @@ details[open] > *:not(summary) {
 details li {
   margin-top: 12px;
 }
-.job li {
+.job details li {
   list-style: disc;
   margin-left: 1em;
   color: var(--muted-foreground);
@@ -807,38 +798,6 @@ details li {
 summary:hover {
   color: var(--accent);
 }
-.credentials {
-  border-top: 1px solid var(--hairline);
-  padding-top: 6vw;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6vw;
-  font-size: clamp(15px, 1.1vw, 23px);
-  line-height: 1.6;
-  letter-spacing: -0.02em;
-}
-.credentials h3 {
-  margin-top: 24px;
-}
-.credentials .line-link {
-  margin-top: 12px;
-}
-.research {
-  position: relative;
-}
-.research aside {
-  display: none;
-}
-@media (hover: hover) and (min-width: 961px) {
-  .research:has(a:is(:hover, :focus-visible)) aside {
-    display: block;
-    position: absolute;
-    width: 80%;
-    bottom: 62px;
-    pointer-events: none;
-    animation: arrive 0.28s ease;
-  }
-}
 .bio {
   display: grid;
   grid-template-columns: 43% 48%;
@@ -851,7 +810,6 @@ summary:hover {
 }
 .bio img {
   width: 100%;
-  filter: grayscale(0.92);
   aspect-ratio: 4/5;
   object-fit: cover;
 }
@@ -870,17 +828,6 @@ summary:hover {
 }
 .bio-copy {
   font-size: clamp(16px, 1.16vw, 23px);
-}
-.bio details {
-  border-top: 1px solid var(--hairline);
-  padding-top: 1em;
-  margin-top: 2em;
-}
-.bio dt {
-  margin-top: 1em;
-}
-.bio dd {
-  color: var(--muted-foreground);
 }
 .note-link {
   grid-template-columns: 16% 74% 4%;
@@ -1008,10 +955,6 @@ summary:hover {
     flex-wrap: wrap;
     gap: 18px;
   }
-  .credentials {
-    grid-template-columns: 1fr;
-    gap: 42px;
-  }
 }
 @media (max-width: 760px) {
   .bio,
@@ -1032,6 +975,7 @@ summary:hover {
     margin-bottom: 32px;
   }
   .bio img {
+    object-position: 50% 20%;
     aspect-ratio: 1;
   }
   .ending {
@@ -1210,7 +1154,7 @@ summary:hover {
       transform: scale(1.08) translateY(3%);
     }
   }
-  .native-scroll :is(.project-art, .retrieval figure, .headline) {
+  .native-scroll :is(.project-art, .chapter .headline, .lab .headline) {
     animation: frame linear both;
     animation-timeline: view();
     animation-range: entry 0% entry 80%;

@@ -1,3 +1,4 @@
+import { PortraitSpotlight } from "@/components/ui/portrait-spotlight";
 import { memo, useRef, type ReactNode } from "react";
 import { motion, useScroll, useSpring, useTransform, useReducedMotion } from "framer-motion";
 import { EASE_OUT_EXPO } from "@/lib/motion";
@@ -147,7 +148,11 @@ export const Portrait = memo(function Portrait({
             picks up the same surface texture as every other panel. */}
         <div aria-hidden className="noise pointer-events-none absolute inset-0 z-[1]" />
 
-        <div aria-hidden className="plinth-sheen" />
+        {src === "/milan-portrait.jpg" ? (
+          <PortraitSpotlight />
+        ) : (
+          <div aria-hidden className="plinth-sheen" />
+        )}
 
         {/* Crop marks — registration, not a border. */}
         <span aria-hidden className="crop-mark left-4 top-4 border-l border-t" />

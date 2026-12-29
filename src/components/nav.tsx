@@ -26,7 +26,9 @@ export function Nav({ onOpenCommand }: { onOpenCommand: () => void }) {
           <path d="M65 3H47c-7 0-10 10-6 14l8 7H37l-2 7h18c7 0 10-10 6-14l-8-7h12Z" />
         </svg>
       </Link>
-      {home && !scrolled && <span className="signal micro availability">Available for work</span>}
+      {home && !scrolled && (
+        <span className="signal micro availability">Available immediately</span>
+      )}
       <nav className="primary-nav" aria-label="Main">
         {NAV.slice(1, -1).map((n) => (
           <Link key={n.to} to={n.to} className="line-link">

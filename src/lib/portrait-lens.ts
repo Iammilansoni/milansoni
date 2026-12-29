@@ -7,7 +7,7 @@ function smooth(value: number) {
   return x * x * (3 - 2 * x);
 }
 
-// The portrait, type and retrieval example share the same reversible timeline.
+// The portrait, type and career highlights share the same reversible timeline.
 // Keep the content readable in normal flow until a canvas is available.
 export function mountLens(root: HTMLElement) {
   const find = (selector: string) => root.querySelector<HTMLElement>(selector)!;
@@ -25,8 +25,7 @@ export function mountLens(root: HTMLElement) {
     last = find(".identity em");
   const type = find(".type-break"),
     lines = type.querySelectorAll("div");
-  const sequence = find(".sequence"),
-    count = find("[data-count]");
+  const highlights = find(".highlights");
   let W = 0,
     H = 0,
     R = 0,
@@ -59,7 +58,7 @@ export function mountLens(root: HTMLElement) {
     if (!W || !H) return;
     mobile = W <= 760;
     R = Math.min(H * (mobile ? 0.26 : 0.34), W * (mobile ? 0.49 : 0.247));
-    runway = root.offsetHeight - H;
+    runway = motionOff.matches ? 0 : root.offsetHeight - H;
     const ratio = Math.min(2, devicePixelRatio, 2600 / W);
     surface.width = W * ratio;
     surface.height = H * ratio;
@@ -77,8 +76,7 @@ export function mountLens(root: HTMLElement) {
     const p = runway ? Math.max(0, Math.min(1, offset / runway)) : 0;
     const fade = smooth(p / 0.27),
       split = smooth((p - 0.08) / 0.45),
-      focus = smooth((p - 0.46) / 0.29),
-      rank = smooth((p - 0.81) / 0.165);
+      focus = smooth((p - 0.46) / 0.29);
     const t = smooth((p - 0.18) / 0.2) * (1 - smooth((p - 0.48) / 0.17));
     x = lerp(x, px, 0.14);
     y = lerp(y, py, 0.14);
@@ -98,14 +96,13 @@ export function mountLens(root: HTMLElement) {
       line.style.transform =
         "translateX(" + (centers[i] + (i ? -distance : distance)) + "vw) skewX(" + skew + "deg)";
     });
-    sequence.style.opacity = String(smooth((p - 0.57) / 0.15));
-    const label = rank < 0.5 ? "20 candidate passages" : "5 passages selected for the answer";
-    if (count.textContent !== label) count.textContent = label;
-    paint(split, focus, rank, t);
+    const reveal = runway ? smooth((p - 0.56) / 0.32) : 1;
+    highlights.style.opacity = String(reveal);
+    highlights.inert = reveal < 0.1;
+    highlights.style.transform = "translateY(" + (1 - reveal) * 70 + "px)";
+    paint(split, focus, t);
   }
-  // Seven optical rings separate into a field of candidates. The five indices
-  // below illustrate selection, not measured rankings from a live request.
-  function paint(split: number, focus: number, rank: number, t: number) {
+  function paint(split: number, focus: number, t: number) {
     ctx.clearRect(0, 0, W, H);
     ctx.save();
     ctx.translate(W / 2, H * lerp(mobile ? 0.365 : 0.466, 0.54, focus));
@@ -182,48 +179,8 @@ export function mountLens(root: HTMLElement) {
     ctx.restore();
     ctx.save();
     ctx.translate(W / 2, H * lerp(mobile ? 0.365 : 0.466, 0.54, focus));
-    const dx = Math.min(W * 0.043, H * 0.072);
-    const chosen = [1, 6, 9, 13, 17];
     for (let i = 0; i < 20; i++) {
       const angle = (i * turn) / 20 + split * 2.5;
-      const k = chosen.indexOf(i);
-      const X = lerp(
-        R * Math.cos(angle),
-        lerp(dx * (i - 9.5), k < 0 ? dx * (i - 9.5) : dx * 3.7 * (k - 2), rank),
-        focus,
-      );
-      const Y = lerp(
-        R * Math.sin(angle),
-        Math.sin(i * 0.9) * (1 - focus) * 45 + (k < 0 ? rank * H * 0.22 : 0),
-        focus,
-      );
-      const active = k >= 0 ? rank : 0;
-      const width = lerp(1.3, dx * (0.82 + active * 2.4), focus),
-        height = lerp(1.3, dx * ((mobile ? 6 : 4) + active * 1.2), focus);
-      ctx.save();
-      ctx.translate(X, Y);
-      ctx.globalAlpha = focus * (k < 0 ? 1 - rank : 1);
-      ctx.fillStyle = active > 0.45 ? "#12282d" : "#222629";
-      ctx.strokeStyle = active > 0.45 ? "#93f1fd" : "#869192";
-      ctx.lineWidth = 0.8;
-      ctx.fillRect(-width / 2, -height / 2, width, height);
-      ctx.strokeRect(-width / 2, -height / 2, width, height);
-      if (active > 0.6) {
-        ctx.fillStyle = "#aceaf2";
-        ctx.font = Math.min(19, dx * 0.74) + 'px "IBM Plex Mono",monospace';
-        ctx.fillText(String(i + 1).padStart(2, "0"), -width * 0.38, -height * 0.29);
-      }
-      for (let j = 0; j < 12; j++) {
-        ctx.fillStyle = j === (i % 8) + 1 && active > 0.2 ? "#91edfa" : "#ffffff55";
-        ctx.fillRect(
-          -width * 0.38,
-          (-0.17 + j * 0.047) * height,
-          width * (0.53 + 0.24 * Math.sin(j * 7 + i)),
-          j === (i % 8) + 1 ? 3 : 1,
-        );
-      }
-      ctx.restore();
-      if (focus === 1) continue;
       for (let j = 0; j < 70; j++) {
         const u = Math.sin(i * 334.45 + j * 3.781),
           v = Math.cos(j * 5.87 + i * 927);
@@ -232,12 +189,7 @@ export function mountLens(root: HTMLElement) {
         ctx.fillStyle = point ? "#90effa" : "#d7e1ea";
         const r = R * (0.97 + v * 0.1 + u * 0.1);
         const theta = angle + u * 0.3 + x * 0.05;
-        ctx.fillRect(
-          lerp(r * Math.cos(theta), X, focus),
-          lerp(r * Math.sin(theta), Y, focus),
-          point ? 2 : 1,
-          point ? 2 : 1,
-        );
+        ctx.fillRect(r * Math.cos(theta), r * Math.sin(theta), point ? 2 : 1, point ? 2 : 1);
       }
     }
     ctx.restore();
