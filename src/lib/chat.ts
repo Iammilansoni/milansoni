@@ -44,7 +44,7 @@ WORK EXPERIENCE & OPEN SOURCE:
 
 4. OmniRoute (91k★) — Open Source Contributor (Part-Time, Jul 2026 – Present, Remote)
    - Contributed 7 merged PRs across the 375+ provider universal AI gateway (21,000+ tests): parsed Claude thinking blocks in telemetry (#13969), enforced Gemini-Web reasoning/tool constraints (#9397), fixed quota reset-window routing (#9353), and fixed MITM dynamic imports eliminating Turbopack warnings (#6366)
-   - Built accessible "Configured Only" filter toggle mapping live /api/providers state (PR #6245, 168 additions, 9/9 tests, v3.8.45), integrated Claude 5 Sonnet (#6209), normalized docs across 42 locales (#6105), and diagnosed a strict-provider ordering regression (#6172 -> PR #6225)
+   - Built accessible "Configured Only" filter toggle mapping live /api/providers state (PR #6245, 168 additions, 9/9 tests, v3.8.45), integrated Claude 5 Sonnet (#6209), translated guides and cleaned up 38 localised READMEs (#6105), and diagnosed a strict-provider ordering regression (#6172 -> PR #6225)
 
 5. CodeFiesta — Organising Team & Sponsorship Head (2024–2025, GIT Jaipur)
    - Sponsors: 18+ — outreach, partnership negotiation, sponsor relationships across editions 3.0 and 4.0
@@ -92,7 +92,7 @@ KEY PROJECTS:
 
 3. NLPForge (Natural-Language to Validated REST API Router — GitHub: Iammilansoni/NLPForge)
    - Routes plain-English requests to OpenAPI-validated endpoints across 20+ providers using pgvector HNSW, strict schema rules + local Ollama fallback, and PostgreSQL Row-Level Security (RLS)
-   - Ablating away the cross-encoder reranker raised top-1 routing accuracy from 59% to 80% (97% top-3) on a 180-query CI gate; cut ungrounded values from 55 to 1 per 100 requests (98% precision)
+   - Offline first-choice routing accuracy was 58.9% with the original heuristic, 73.9% with a cross-encoder and 82.2% with dense search. The live API scored 80% top-1 and 96.7% top-3 on 180 queries. Cut ungrounded values from 55 to 1 per 100 requests (98% precision)
    - Stack: FastAPI, SQLAlchemy 2.0, Pydantic v2, PostgreSQL + pgvector (RLS), Celery, Redis, Next.js, Ollama, Docker, pytest
    - Results: 94 pytest tests (50 unit + 28 API + 16 PostgreSQL integration), 43 RLS tenancy endpoints
    - GitHub: https://github.com/Iammilansoni/NLPForge

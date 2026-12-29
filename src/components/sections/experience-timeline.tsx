@@ -1,12 +1,16 @@
 import { ProjectMedia } from "@/components/project-media";
-import { ArrowUpRight, Award, GitMerge, GraduationCap, Download } from "lucide-react";
+import { ArrowUpRight, Award, GraduationCap, Download } from "lucide-react";
 import { EXPERIENCE, PROJECTS } from "@/lib/site";
+
+import { Fragment } from "react";
+import { InternshipStudy } from "./internship-study";
+import { Contributions } from "./contributions";
 
 const internships = [
   {
     job: EXPERIENCE[0],
     id: "ntheta",
-    work: "I built a search tool for the QA team to find API test templates by intent. I connected eight model providers to one dashboard and deployed six services with health checks.",
+    work: "I built the backend, search and deployment workflow for an internal platform where QA engineers test language model APIs.",
     stack: ["FastAPI", "Redis HNSW", "FlashRank", "Next.js", "Docker"],
   },
   {
@@ -23,19 +27,7 @@ const internships = [
     stack: ["Python", "LangChain", "FAISS", "Node.js"],
   },
 ];
-const merged = [
-  [13969, "Claude usage telemetry"],
-  [9397, "Gemini tool validation"],
-  [9353, "Quota reset routing"],
-  [6366, "Turbopack imports"],
-  [6245, "Accessible provider filter"],
-  [6209, "Claude model integration"],
-  [6105, "Docs across 42 locales"],
-] as const;
-const repo = "https://github.com/cheaper-inference/OmniRoute";
-
 export function ExperienceTimeline() {
-  const gateway = EXPERIENCE[3];
   return (
     <>
       <section className="paper chapter employment" id="experience">
@@ -49,61 +41,34 @@ export function ExperienceTimeline() {
         </div>
         <p className="micro">Internships &nbsp; / &nbsp; 03</p>
         {internships.map(({ id, job, work, stack, href }) => (
-          <article id={id} className="job" key={job.company}>
-            <div className="micro">
-              {job.period}
-              <span>{job.location}</span>
-            </div>
-            <div>
-              <h3>{job.company}</h3>
-              <p>{job.role}</p>
-            </div>
-            <div>
-              <p>{work}</p>
-              <ul className="tools">
-                {stack.map((t) => (
-                  <li key={t}>{t}</li>
-                ))}
-              </ul>
-              {href && (
-                <a href={href} className="line-link">
-                  FinSageAI360 case study <ArrowUpRight size={16} />
-                </a>
-              )}
-            </div>
-          </article>
+          <Fragment key={id}>
+            <article id={id} className="job">
+              <div className="micro">
+                {job.period}
+                <span>{job.location}</span>
+              </div>
+              <div>
+                <h3>{job.company}</h3>
+                <p>{job.role}</p>
+              </div>
+              <div>
+                <p>{work}</p>
+                <ul className="tools">
+                  {stack.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
+                {href && (
+                  <a href={href} className="line-link">
+                    FinSageAI360 case study <ArrowUpRight size={16} />
+                  </a>
+                )}
+              </div>
+            </article>
+            {id === "ntheta" && <InternshipStudy />}
+          </Fragment>
         ))}
-        <article id="open-source">
-          <div>
-            <p className="micro">Open source · {gateway.period}</p>
-            <h3>{gateway.company}</h3>
-            <p>
-              {gateway.role} · {gateway.location}
-            </p>
-            <p>
-              Seven of my pull requests have been merged into this AI gateway. I worked on how it
-              handles provider limits, validates requests and reports model usage.
-            </p>
-            <a className="line-link" href={repo}>
-              View repository <ArrowUpRight size={16} />
-            </a>
-          </div>
-          <div>
-            <p className="micro">Merged pull requests</p>
-            {merged.map(([id, label]) => (
-              <a key={id} href={repo + "/pull/" + id}>
-                <GitMerge size={17} />
-                {label}
-                <span>#{id}</span>
-                <ArrowUpRight size={16} />
-              </a>
-            ))}
-            <p className="diagnosis">
-              I also <a href={repo + "/pull/6172"}>diagnosed a message ordering issue</a>. The
-              maintainer adopted my proposed schema in <a href={repo + "/pull/6225"}>#6225</a>.
-            </p>
-          </div>
-        </article>
+        <Contributions />
       </section>
       <Achievements />
       <Foundation />

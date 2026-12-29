@@ -66,11 +66,11 @@ An end-to-end early-warning system for student dropout, built from Milan's co-au
 
 > Standalone Open-Source Project (GitHub: Iammilansoni/NLPForge)
 
-A natural-language to validated REST API request router matching plain-English requests into schema-validated payloads across 20+ LLM and embedding providers. Built with pgvector HNSW, rule-based + local Ollama slot extraction, and PostgreSQL Row-Level Security (RLS). Benchmark ablation proved cross-encoder reranking degraded short-command API routing, so removing it lifted top-1 accuracy from 59% to 80% (97% top-3).
+A natural-language to validated REST API request router matching plain-English requests into schema-validated payloads across 20+ LLM and embedding providers. Built with pgvector HNSW, rule-based + local Ollama slot extraction, and PostgreSQL Row-Level Security (RLS). Offline first-choice routing accuracy was 58.9% with the original heuristic, 73.9% with a cross-encoder and 82.2% with dense search. The live API scored 80% top-1 and 96.7% top-3 on 180 queries.
 
 - **Pipeline**: pgvector HNSW retrieval → Pydantic v2 schema rules + local Ollama fallback (cutting ungrounded values from 55 to 1 per 100 requests, 98% precision) → PostgreSQL RLS tenant isolation
 - **Tech**: FastAPI, SQLAlchemy 2.0, Pydantic v2, PostgreSQL + pgvector (RLS), Celery, Redis, Next.js, Ollama, Docker, pytest
-- **Metrics**: 80% top-1 / 97% top-3 routing accuracy on 180-query CI gate, 98% precision (55 → 1 errors), 43 RLS tenancy endpoints, 94 pytest tests (50 unit + 28 API + 16 PostgreSQL integration), 20+ providers
+- **Metrics**: 80% top-1 / 96.7% top-3 on 180 live API queries, 98% precision (55 → 1 errors), 43 RLS tenancy endpoints, 94 pytest tests (50 unit + 28 API + 16 PostgreSQL integration), 20+ providers
 - **GitHub**: https://github.com/Iammilansoni/NLPForge
 
 ### FinSageAI360 — AI Financial Intelligence

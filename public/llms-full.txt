@@ -144,7 +144,7 @@ An async FastAPI platform that routes plain-English instructions (e.g., "refund 
 - Slot Guardrails: Schema rules + local Ollama fallback cutting ungrounded parameter values from 55 to 1 per 100 requests
 - Tenancy: PostgreSQL Row-Level Security (RLS) + owner-scoped queries verified across 43 cross-user endpoints
 
-**Tradeoffs & Results**: Ablating the cross-encoder reranker lifted top-1 routing accuracy from 59% to 80% (97% top-3) on the 180-query CI gate. Cut invented parameter values from 55 to 1 per 100 requests (98% precision). Verified across 94 pytest tests (50 unit + 28 API + 16 PostgreSQL integration).
+**Tradeoffs & Results**: Offline first-choice routing accuracy was 58.9% with the original heuristic, 73.9% with a cross-encoder and 82.2% with dense search. The live API scored 80% top-1 and 96.7% top-3 on 180 queries. Cut invented parameter values from 55 to 1 per 100 requests (98% precision). Verified across 94 pytest tests (50 unit + 28 API + 16 PostgreSQL integration).
 
 **Links**: [GitHub](https://github.com/Iammilansoni/NLPForge)
 
@@ -210,7 +210,7 @@ Designed and shipped an accessible "Configured Only" filter for the live provide
 Integrated Claude 5 Sonnet into the claude_web provider registry with a verified signed commit and regression test (PR #6209, v3.8.45).
 
 **Architecture & CI/CD Pipelines**:
-Audited 9 core docs and ~20 localized READMEs across 42 locales, fixing untranslated prose and stale architecture facts against the docs-sync-strict CI gate with zero regressions (PR #6105, v3.8.44).
+Translated technical guides and removed unrelated content from 38 localised READMEs (PR #6105).
 
 **Schema Design Proposal**:
 Diagnosed why strict LLM providers (e.g., Xiaomi MiMo) reject requests with HTTP 400 when a memory-injected system message lands at a non-zero array index (PR #6172). Proposed a declarative `systemMessageMustBeFirst` Zod schema flag design adopted by the maintainer into the shipped PR #6225 fix.

@@ -26,8 +26,8 @@ const stories = [
     role: "API design & implementation",
     summary:
       "I built a router that turns plain English into validated REST calls. Short commands worked better when I removed the second ranking step.",
-    result: "59 → 80%",
-    measure: "Top-choice routing accuracy on 180 test queries",
+    result: "80%",
+    measure: "First-choice accuracy across 180 live API queries",
     tools: ["FastAPI", "PostgreSQL", "Ollama", "Celery"],
   },
   {
@@ -177,6 +177,16 @@ export function FeaturedProjects() {
                 <Link to="/work/$slug" params={{ slug: p.slug }} className="line-link">
                   Case study <ArrowUpRight size={16} />
                 </Link>
+                {p.slug === "nlpforge-tester" && (
+                  <Link
+                    to="/work/$slug"
+                    params={{ slug: p.slug }}
+                    hash="evaluation"
+                    className="line-link"
+                  >
+                    Explore results <ArrowUpRight size={16} />
+                  </Link>
+                )}
                 {p.demoUrl && (
                   <a className="line-link" href={p.demoUrl} target="_blank" rel="noreferrer">
                     Live demo <ArrowUpRight size={16} />

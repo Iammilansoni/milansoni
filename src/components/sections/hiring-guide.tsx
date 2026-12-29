@@ -15,6 +15,7 @@ export function HiringGuide() {
         <nav aria-label="More about Milan">
           <a href="#education">Education &amp; certification</a>
           <a href="#skills">Technical skills</a>
+          <a href="#open-source">Open source</a>
         </nav>
       </div>
       <div className="guide-paths">

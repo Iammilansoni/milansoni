@@ -1,3 +1,5 @@
+import { Benchmark } from "@/components/sections/benchmark";
+import { ProjectPipeline } from "@/components/sections/project-pipeline";
 import { ProjectMedia } from "@/components/project-media";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, Github, ExternalLink, FileText } from "lucide-react";
@@ -91,7 +93,7 @@ function CaseStudy() {
   return (
     <article className="relative overflow-x-clip">
       <div className="aurora-bg opacity-50" />
-      <div className="relative mx-auto max-w-4xl px-6 py-20">
+      <div className="relative mx-auto max-w-5xl px-6 pt-28 pb-20">
         <Link
           to="/"
           hash="work"
@@ -188,66 +190,44 @@ function CaseStudy() {
           )}
         </Reveal>
 
-        <div className="mt-24 grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-9">
-          <div className="lg:col-span-8 min-w-0 space-y-20">
-            <Section title="The Problem">{p.problem}</Section>
-            <Section title="The Solution">{p.solution}</Section>
-
-            <Reveal>
-              <h2 className="font-display text-3xl mb-8 flex items-center gap-4">
-                <span className="h-px flex-1 bg-hairline" />
-                Architecture
-                <span className="h-px flex-1 bg-hairline" />
-              </h2>
-
-              {p.slug === "miningniti" && (
-                <div className="mb-12">
-                  <ArchitectureGraph />
-                </div>
-              )}
-
-              <ul className="space-y-4">
-                {p.architecture.map((a, i) => (
-                  <li
-                    key={i}
-                    className="flex gap-5 glass rounded-2xl p-6 relative overflow-hidden group"
-                  >
-                    <div className="absolute inset-0 bg-linear-to-r from-aurora-1/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                    <span className="font-mono text-xs text-aurora-1 pt-1.5">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="text-muted-foreground leading-relaxed relative">{a}</span>
-                  </li>
-                ))}
-              </ul>
-
-              {p.tradeoffs && p.tradeoffs.length > 0 && (
-                <div className="mt-16">
-                  <h3 className="font-display text-2xl mb-6 flex items-center gap-3">
-                    <span className="w-2 h-2 rounded-full bg-aurora-2" />
-                    Technical Trade-offs
-                  </h3>
-                  <ul className="space-y-4">
-                    {p.tradeoffs.map((t, i) => {
-                      const [title, ...descParts] = t.split(":");
-                      return (
-                        <li key={i} className="glass rounded-2xl p-6">
-                          {descParts.length > 0 ? (
-                            <strong className="text-foreground block mb-2">{title}</strong>
-                          ) : (
-                            title
-                          )}
-                          <span className="text-muted-foreground leading-relaxed">
-                            {descParts.join(":")}
-                          </span>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              )}
-            </Reveal>
-
+        <nav className="study-links" aria-label="In this case study">
+          {p.slug === "nlpforge-tester" && <a href="#evaluation">Evaluation</a>}
+          <a href="#architecture">Architecture</a>
+          <a href="#decisions">Engineering decisions</a>
+        </nav>
+        {p.slug === "nlpforge-tester" && <Benchmark />}
+        <div className="mt-16 space-y-9">
+          <Section title="The problem">{p.problem}</Section>
+          <Section title="My approach">{p.solution}</Section>
+          <section id="architecture" aria-label="Architecture">
+            <h2 className="font-display text-4xl mb-5">Architecture</h2>
+            {p.slug === "miningniti" ? <ArchitectureGraph /> : <ProjectPipeline slug={p.slug} />}
+            {p.architecture && (
+              <details className="implementation">
+                <summary>Implementation notes</summary>
+                <ul className="space-y-4 text-muted-foreground">
+                  {p.architecture.map((a) => (
+                    <li key={a}>{a}</li>
+                  ))}
+                </ul>
+              </details>
+            )}
+          </section>
+        </div>
+        <div className="mt-16 grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-9">
+          <div className="lg:col-span-8 min-w-0 space-y-16">
+            <section id="decisions">
+              <h2 className="font-display text-4xl mb-6">Engineering decisions</h2>
+              {p.decisions.map(({ title, detail }, i) => (
+                <details open={i === 0} key={title}>
+                  <summary>
+                    <span>0{i + 1}</span>
+                    {title}
+                  </summary>
+                  <p>{detail}</p>
+                </details>
+              ))}
+            </section>
             <Section title="Impact & Results">{p.results}</Section>
 
             {p.limits && p.limits.length > 0 && (
