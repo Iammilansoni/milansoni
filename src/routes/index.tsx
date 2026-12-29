@@ -11,20 +11,20 @@ import { RecentArticles } from "@/components/sections/recent-articles";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Milan Soni | AI Engineer & Backend Developer | SIH 2023 Winner" },
+      { title: "Milan Soni | Software Engineer · Backend & AI | SIH 2023 Winner" },
       {
         name: "description",
         content:
-          "Milan Soni is an AI engineer and Python backend developer based in Rajasthan. Explore his retrieval systems, research, and open-source contributions.",
+          "Milan Soni is a software engineer in Rajasthan building Python backends and multi-agent AI systems. Explore his API design, evaluations, deployments and open-source work.",
       },
       {
         property: "og:title",
-        content: "Milan Soni | AI Engineer & Backend Developer | SIH 2023 Winner",
+        content: "Milan Soni | Software Engineer · Backend & AI | SIH 2023 Winner",
       },
       {
         property: "og:description",
         content:
-          "Milan Soni is an AI engineer and Python backend developer based in Rajasthan. Explore his retrieval systems, research, and open-source contributions.",
+          "Milan Soni is a software engineer in Rajasthan building Python backends and multi-agent AI systems. Explore his API design, evaluations, deployments and open-source work.",
       },
       { property: "og:url", content: "https://milansoni.vercel.app/" },
     ],

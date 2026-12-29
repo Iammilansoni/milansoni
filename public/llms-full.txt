@@ -1,4 +1,4 @@
-# Milan Soni — AI Engineer & Full Stack Developer (Full Profile)
+# Milan Soni — Software Engineer · Backend & AI (Full Profile)
 
 > Building production RAG pipelines, multi-agent AI systems, and scalable enterprise platforms.
 > Portfolio: https://milansoni.vercel.app
@@ -9,7 +9,8 @@
 ## Profile
 
 - **Name**: Milan Soni
-- **Role**: AI Engineer & Full Stack Developer
+- **Role**: Software Engineer · Backend & AI
+- **Open to**: Software Engineer, Backend Developer, AI Engineer and Forward Deployed Engineer roles
 - **Location**: Churu, Rajasthan, India (Open to Relocation & Remote across India)
 - **Education**: B.Tech CSE, Global Institute of Technology, Jaipur (CGPA: 7.99, graduated May 2026 · Immediate Joiner)
 - **Email**: milansoni96946@gmail.com
@@ -22,7 +23,7 @@
 
 ## About
 
-Milan Soni is an AI Engineer and Full Stack Developer specializing in transforming complex real-world bottlenecks into intelligent, automated, and beautifully designed software systems.
+Milan Soni builds Python backend services, designs APIs, evaluates AI systems and automates deployments.
 
 - **SIH 2023 National Winner** — Top 1% out of 44,000+ teams, recognized by Coal India Limited & CMPDI
 - **Scopus-Indexed Researcher** — Peer-reviewed paper on hybrid attention-based temporal modeling (PICET-2026, IET Conference Proceedings)
@@ -36,7 +37,7 @@ Milan Soni is an AI Engineer and Full Stack Developer specializing in transformi
 | Area | What I Do |
 |------|-----------|
 | AI / LLM Engineering | Production RAG pipelines with hybrid search, multi-agent orchestration (5 agents), cross-encoder reranking, evaluation harnesses |
-| Full Stack | React 19 + TanStack Start frontends, FastAPI async backends, Clerk auth, enterprise RBAC |
+| Full Stack | React and Next.js interfaces, FastAPI async backends, Clerk auth, enterprise RBAC |
 | Data & Infrastructure | PostgreSQL + pgvector, Redis HNSW indexes, Docker orchestration, $0/month free-tier deployments |
 | Systems Thinking | Algorithm design, scalable backend architecture, multi-provider AI orchestration |
 
@@ -63,7 +64,7 @@ A document-intelligence platform for coal mining: four AI agents analyze every u
 - (An Orchestrator coordinates these; it is a coordinator, not a sixth agent.)
 
 **Architecture**:
-- Frontend: Next.js 16 App Router (Turbopack) + React 19 — Clerk auth, TanStack Query, Recharts, portal multi-format viewer + ⌘K palette
+- Frontend: Next.js and React dashboard with authentication, analytics and a multi-format document viewer
 - API: FastAPI 0.128+ (Python 3.14, uv), 11 routers (38 endpoints) under /api/v1, Clerk JWT verification via JWKS (PyJWT), slowapi at 120 req/min per IP, Pydantic v2
 - Ingestion: pdfplumber for layout and tables with Tesseract OCR fallback (capped 50 pages/doc at 200 DPI); ~1000-word chunks with 200 overlap under a hard 4,000-character ceiling; embedded 100 at a time
 - Retrieval: 23 prompt-injection guard patterns + 1,500-char query cap -> Gemini gemini-embedding-001 (768-dim) -> pgvector cosine (HNSW) fused with PostgreSQL full-text ts_rank_cd over a STORED GIN tsvector via Reciprocal Rank Fusion (k=60) -> over-fetch 20 -> ms-marco-MiniLM-L-6-v2 cross-encoder rerank to top 5 -> generation streamed over SSE with inline [Document, Page X] citations
@@ -120,7 +121,7 @@ A document-intelligence platform for coal mining: four AI agents analyze every u
 
 **Note on numbers**: the paper reports F1 94.2% / AUC 96.1% on 7,935 real students across 45 courses. This implementation runs on synthetic data and reports its own independently measured numbers. The two are not comparable and the POC does not reproduce the paper's results.
 
-**Tech**: PyTorch (CPU), FastAPI, Next.js 15, React 19, TypeScript, Tailwind CSS v4, pandas, scikit-learn, Streamlit, pytest, Docker, uv, Render, Vercel
+**Tech**: PyTorch (CPU), FastAPI, Next.js 15, React 19, TypeScript, pandas, scikit-learn, pytest, Docker, uv, Render, Vercel
 
 **Links**: [GitHub](https://github.com/Iammilansoni/hatf-lms-early-warning-poc) | [Live Demo](https://hatf-lms-early-warning-poc.vercel.app/) | [Paper](https://drive.google.com/file/d/11DTgnEqtFGIB-PpX-SKyheMCue5xRe-_/view?usp=sharing)
 
@@ -307,12 +308,12 @@ State machines over prompt engineering for production agents.
 
 ```
 Languages       : Python · SQL · TypeScript · JavaScript
-Backend         : FastAPI 0.128 · SQLAlchemy 2.0 · Pydantic v2 · JWT · Clerk Auth · RBAC · Node.js · Express.js · Microservices
-AI / ML         : LangChain · LangGraph · Google ADK · RAG Pipelines · Hybrid Search (Vector + Full-Text) · Cross-Encoder Reranking · FlashRank · Ollama · AI Agents · pgvector
+Backend         : FastAPI · REST APIs · OpenAPI · SQLAlchemy 2.0 · Pydantic v2 · asyncio · Celery · Uvicorn · dependency injection · JWT · RBAC · streaming APIs (SSE) · rate limiting · Node.js · Express.js
+AI / ML         : LangChain · LangGraph · LangSmith · FAISS · PyTorch · Google ADK · Hybrid RAG · Hybrid Search (Vector + Full-Text) · Cross-Encoder Reranking · FlashRank · Ollama · AI Agents · pgvector
 LLM Providers   : NVIDIA NIM (nemotron-3.5-super-vl-120b-a12b) · Groq (gpt-oss-120b) · Mistral (magistral-small) · Google Gemini · OpenAI · Anthropic · DeepSeek · HuggingFace
-Databases       : PostgreSQL + pgvector · Supabase · Redis Stack 7.2 (HNSW) · Upstash Redis · MongoDB · Prisma ORM
-Cloud / DevOps  : Docker Compose · GitHub Actions CI/CD · Vercel · Nitro · HuggingFace Spaces · Linux · Git
-Frontend        : React 19 · Next.js 16 · TanStack Start/Router/Query · Tailwind CSS v4 · Framer Motion · Recharts · Radix UI / shadcn · Three.js
+Databases       : PostgreSQL · pgvector · full-text search · indexing · row-level security · Alembic · connection pooling · transactions · Redis · MongoDB · Supabase
+Cloud / DevOps  : pytest · Vitest · Docker Compose · GitHub Actions CI/CD · structured logging · AWS · Vercel · Hugging Face Spaces · Linux · Git
+Frontend        : React · Next.js
 ```
 
 ---
@@ -330,9 +331,9 @@ This repository (milan-vision-labs) is a production-grade personal portfolio:
 - **Deploy**: Vercel (auto-deploy from main branch)
 
 **Key Features**:
-- Dynamic Hero Section with ambient drifting blobs, noise overlays, scroll-linked parallax
-- Bento Grid Layout with solid backdrops
-- Tech Marquee with infinite scrolling dual-row animation
+- Scroll-driven portrait and career highlights
+- Interactive technology keys linking tools to projects and internships
+- Six engineering categories with diagrams and case studies
 - Command Palette (Cmd+K) for quick navigation
 - Scroll Progress with aurora gradient
 

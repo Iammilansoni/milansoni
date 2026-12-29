@@ -5,17 +5,20 @@ import { EXPERIENCE, PROJECTS } from "@/lib/site";
 const internships = [
   {
     job: EXPERIENCE[0],
-    work: "I built semantic search for API test templates using Redis and FlashRank. I connected eight LLM providers and shipped six services together with Docker Compose.",
+    id: "ntheta",
+    work: "I built a search tool for the QA team to find API test templates by intent. I connected eight model providers to one dashboard and deployed six services with health checks.",
     stack: ["FastAPI", "Redis HNSW", "FlashRank", "Next.js", "Docker"],
   },
   {
     job: EXPERIENCE[1],
+    id: "obg",
     work: "I implemented JWT authentication and role checks on multi-tenant REST endpoints. Each client could access only its own financial records.",
     stack: ["Node.js", "Express", "MongoDB", "React", "JWT"],
     href: "/work/finsageai360",
   },
   {
     job: EXPERIENCE[2],
+    id: "om-logistics",
     work: "I built semantic search for logistics documents and automated record lookups through REST APIs so staff could find related records across different terms.",
     stack: ["Python", "LangChain", "FAISS", "Node.js"],
   },
@@ -45,8 +48,8 @@ export function ExperienceTimeline() {
           </a>
         </div>
         <p className="micro">Internships &nbsp; / &nbsp; 03</p>
-        {internships.map(({ job, work, stack, href }) => (
-          <article className="job" key={job.company}>
+        {internships.map(({ id, job, work, stack, href }) => (
+          <article id={id} className="job" key={job.company}>
             <div className="micro">
               {job.period}
               <span>{job.location}</span>

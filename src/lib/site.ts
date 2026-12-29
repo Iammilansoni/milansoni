@@ -1,8 +1,8 @@
 export const SITE = {
   name: "Milan Soni",
-  title: "Milan Soni — AI Engineer & Full Stack Developer",
+  title: "Milan Soni — Software Engineer | Backend & AI",
   description:
-    "AI Engineer and Full Stack Developer building production RAG pipelines, multi-agent orchestration systems, and multi-provider LLM infrastructure. Shipped code to the 91k★ open-source OmniRoute AI gateway (7 PRs merged, 21,000+ tests), rebuilt solo the Ministry of Coal document-intelligence platform a team of us won SIH 2023 National with (44,000+ teams), this time with retrieval quality gated in CI, and shipped it on pgvector with routing across 3 LLM providers + Gemini embeddings. Scopus-indexed researcher. B.Tech CSE '26.",
+    "Milan Soni is a software engineer building Python backends and multi-agent AI systems. Explore his API design, model evaluations, deployments and open-source contributions.",
   email: "milansoni96946@gmail.com",
   location: "Churu, Rajasthan · Open to Relocation & Remote",
   socials: {
@@ -93,7 +93,7 @@ export const PROJECTS: Project[] = [
     solution:
       "Four agents run on every upload: a classifier whose category feeds a safety analyzer, entity extractor and summarizer running concurrently under asyncio.gather(). A fifth audits compliance on demand, cross-referencing operational documents against regulations into a per-clause Pass / Fail / Not Addressed matrix. The safety analyzer is skipped entirely for non-safety categories, so an equipment manual never pays for a hazard screen it does not need. Questions go through a measured retrieval pipeline and every answer cites its document and page.",
     architecture: [
-      "Frontend: Next.js 16 App Router (Turbopack) + React 19 — Clerk auth, TanStack Query, Recharts analytics, portal multi-format viewer (PDF, plain text, images) + ⌘K command palette.",
+      "The Next.js and React dashboard supports authentication, analytics and a viewer for PDFs, text and images.",
       "API: FastAPI 0.128+ (Python 3.14, uv) with 11 routers (38 endpoints) under /api/v1, Clerk JWT verification via JWKS (PyJWT) with RS256 pinned, JWKS cached and azp validation, URL validation on ingestion, slowapi rate limiting at 120 req/min per IP, Pydantic v2 validation and audit logging.",
       "Agents: Classifier (Groq gpt-oss-120b ↔ NVIDIA NIM) runs first because its category feeds the rest; Safety Analyzer (Mistral magistral-small ↔ NVIDIA NIM/Groq), Entity Extractor and Summarizer (NVIDIA NIM nemotron-3.5-super-vl-120b-a12b ↔ Groq) run concurrently; Compliance Auditor (Groq ↔ NVIDIA NIM) runs on demand.",
       "Orchestration: no agent framework. Coordination is hand-written on asyncio.gather() with per-agent error isolation, per-call quota-aware provider failover (disabling thinking tokens on NIM for fast JSON), and a content-addressed Redis cache keyed by SHA-256 + PIPELINE_VERSION. Failure is loud: a degraded section lands on Document.processing_error and metadata.degraded_sections rather than a silent empty result.",
@@ -145,10 +145,8 @@ export const PROJECTS: Project[] = [
       "Next.js 15",
       "React 19",
       "TypeScript",
-      "Tailwind CSS v4",
       "pandas",
       "scikit-learn",
-      "Streamlit",
       "pytest",
       "Docker",
       "uv",

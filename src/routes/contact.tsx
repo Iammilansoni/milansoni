@@ -17,17 +17,17 @@ const Schema = z.object({
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact Milan Soni | Hire GenAI & Full Stack Engineer" },
+      { title: "Contact Milan Soni | Software, Backend & AI Engineering" },
       {
         name: "description",
         content:
-          "Get in touch with Milan Soni. I'm actively open to Software Engineering, Full Stack, and GenAI roles. Let's build production-grade systems.",
+          "Contact Milan Soni about software engineering, backend, AI and forward-deployed roles or freelance projects.",
       },
-      { property: "og:title", content: "Contact Milan Soni | Hire GenAI & Full Stack Engineer" },
+      { property: "og:title", content: "Contact Milan Soni | Software, Backend & AI Engineering" },
       {
         property: "og:description",
         content:
-          "Get in touch with Milan Soni. I'm actively open to Software Engineering, Full Stack, and GenAI roles. Let's build production-grade systems.",
+          "Contact Milan Soni about software engineering, backend, AI and forward-deployed roles or freelance projects.",
       },
       { property: "og:url", content: "https://milansoni.vercel.app/contact" },
     ],

@@ -33,8 +33,10 @@ export function Hero() {
         <div className="credits">
           <div className="intro">
             <h2>
-              AI Engineer <em>&amp;</em> <br />
-              Backend Developer
+              Software Engineer <br />
+              <span>
+                Backend <em>&amp;</em> AI
+              </span>
             </h2>
             <p>
               Full-time or freelance · India
@@ -70,10 +72,10 @@ export function Hero() {
         </div>
         <div className="type-break" aria-hidden="true">
           <div>
-            I turn documents into <em>cited answers</em>
+            I build backends and <em>multi-agent AI.</em>
           </div>
           <div>
-            and plain English into <em>API calls.</em>
+            I evaluate, deploy and <em>refine them.</em>
           </div>
         </div>
       </div>

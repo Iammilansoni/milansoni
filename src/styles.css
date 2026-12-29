@@ -4,6 +4,7 @@
 @import "./cinema.css";
 @import "./portrait.css";
 @import "./career.css";
+@import "./tool-keys.css";
 @plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:is(.dark *));

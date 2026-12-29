@@ -84,7 +84,7 @@ KEY PROJECTS:
    - Explanations: occlusion-based sensitivity, surfaced as raising risk only when model sensitivity and the student's deviation from the cohort agree — so an explanation cannot contradict itself
    - Results (held-out test students, synthetic data): ROC-AUC 0.789 at week 2 rising to 0.876 by week 8; pooled 0.845 (95% CI 0.751-0.924); expected calibration error 0.038; 28.4% of predictions escalated for human review; counterfactual invariance exactly 0.000000; 110 tests
    - Intellectual honesty is the headline: eleven models were trained under identical conditions and HATF finishes last on the demo cohort — the table is published anyway. It still ships because at statistically indistinguishable accuracy it is the only model that also produces the attention, uncertainty and window-usage the explanation layer needs. The fairness regulariser is reported as a measured no-op (0.0000 change), and attention came out flat so the system says so rather than faking importance
-   - Stack: PyTorch (CPU), FastAPI, Next.js 15, React 19, TypeScript, Tailwind v4, pandas, scikit-learn, Streamlit, pytest, Docker, uv
+   - Stack: PyTorch (CPU), FastAPI, Next.js 15, React 19, TypeScript, pandas, scikit-learn, pytest, Docker, uv
    - Deployment: FastAPI on Render (Docker), Next.js dashboard on Vercel
    - GitHub: https://github.com/Iammilansoni/hatf-lms-early-warning-poc
    - Demo: https://hatf-lms-early-warning-poc.vercel.app/
@@ -119,18 +119,18 @@ RESEARCH:
 
 TECHNICAL SKILLS:
 - Languages: Python, SQL, TypeScript, JavaScript
-- Backend: FastAPI 0.128, SQLAlchemy 2.0, Pydantic v2, JWT, Clerk Auth, RBAC, Node.js, Express.js, Microservices
-- AI/ML: LangChain, LangGraph, Google ADK, RAG Pipelines, Hybrid Search (Vector + Full-Text), Reciprocal Rank Fusion, Cross-Encoder Reranking, FlashRank, Ollama, AI Agents, Retrieval Evaluation (Hit Rate / MRR / nDCG), pgvector
+- Backend: FastAPI, REST APIs, OpenAPI, SQLAlchemy 2.0, Pydantic v2, asyncio, Celery, Uvicorn, dependency injection, JWT, RBAC, streaming APIs (SSE), rate limiting, Node.js, Express.js
+- AI/ML: LangChain, LangGraph, LangSmith, FAISS, PyTorch, Google ADK, hybrid RAG pipelines, Hybrid Search (Vector + Full-Text), Reciprocal Rank Fusion, Cross-Encoder Reranking, FlashRank, Ollama, AI Agents, Retrieval Evaluation (Hit Rate / MRR / nDCG), pgvector
 - LLM Providers: NVIDIA NIM (nemotron-3.5-super-vl-120b-a12b), Groq (gpt-oss-120b), Mistral (magistral-small), Google Gemini, OpenAI, Anthropic, DeepSeek, HuggingFace
-- Databases: PostgreSQL + pgvector, Supabase, Redis Stack 7.2 (HNSW), Upstash Redis, MongoDB, Prisma ORM
-- Cloud/DevOps: Docker Compose, GitHub Actions CI/CD, Vercel, Nitro, HuggingFace Spaces, Linux, Git
-- Frontend: React 19, Next.js 16, TanStack Start/Router/Query, Tailwind CSS v4, Framer Motion, Recharts, Radix UI/shadcn, Three.js
+- Databases: PostgreSQL, pgvector, full-text search, indexing, row-level security, Alembic, connection pooling, transactions, Redis, MongoDB, Supabase
+- Cloud/DevOps: pytest, Vitest, Docker Compose, GitHub Actions CI/CD, structured logging, AWS, Vercel, Hugging Face Spaces, Linux, Git
+- Frontend: React, Next.js
 
 JOB TARGETS (Open to work):
 - AI Engineer / GenAI Engineer
-- Full Stack Developer
-- Software Developer
+- Software Engineer
 - Backend Developer
+- Forward Deployed Engineer (target role, not a previous job title)
 Milan is a 2026 fresher actively looking for full-time roles and open to relocation.
 
 PERSONALITY / HOW TO DESCRIBE MILAN:

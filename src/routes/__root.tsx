@@ -178,7 +178,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               SITE.socials.instagram,
             ],
             knowsAbout: [
-              "Full Stack Development",
+              "Backend Engineering",
+              "PostgreSQL",
+              "Pydantic",
+              "SQLAlchemy",
+              "AI Evaluation",
+              "Deployment Automation",
               "Generative AI",
               "RAG",
               "Agentic AI",

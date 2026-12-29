@@ -9,7 +9,8 @@ export function HiringGuide() {
           Where I <em>fit</em>
         </h2>
         <p>
-          I build search tools, AI agents and the Python APIs that connect them to real workflows.
+          I start by learning how a team works. Then I build, test and deploy software around what
+          they need.
         </p>
         <nav aria-label="More about Milan">
           <a href="#education">Education &amp; certification</a>
@@ -20,8 +21,8 @@ export function HiringGuide() {
         <a href="#experience">
           <span className="micro">For recruiters</span>
           <p>
-            2026 computer science graduate with three internships. I’m looking for AI engineering,
-            backend and full-stack roles.
+            I’m a 2026 computer science graduate with three internships, open to software, backend,
+            AI and forward-deployed engineering roles.
           </p>
           <span>
             Review experience <ArrowUpRight />
@@ -30,8 +31,8 @@ export function HiringGuide() {
         <a href="#work">
           <span className="micro">For hiring managers</span>
           <p>
-            See how I test retrieval quality, handle uncertain predictions and choose between
-            competing API designs.
+            See how I design APIs, coordinate AI agents and use evaluations to decide whether a
+            change is ready to ship.
           </p>
           <span>
             Explore case studies <ArrowUpRight />
@@ -40,8 +41,8 @@ export function HiringGuide() {
         <Link to="/contact">
           <span className="micro">For freelance clients</span>
           <p>
-            I can turn your documents into a searchable library, connect your existing APIs or build
-            an internal dashboard.
+            Show me where your team loses time. I can connect your existing tools, automate a manual
+            step or build a custom service.
           </p>
           <span>
             Discuss a project <ArrowUpRight />

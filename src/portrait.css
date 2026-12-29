@@ -182,7 +182,7 @@
   top: 49%;
   translate: 0 -50%;
   width: 100%;
-  font: 450 5.85vw/1.09 var(--font-sans);
+  font: 450 5.4vw/1.09 var(--font-sans);
   letter-spacing: -0.068em;
   opacity: 0;
 }
@@ -284,6 +284,9 @@ body:has(.opening) .mast .primary-nav {
   .intro h2 {
     font-size: clamp(17px, 4.8vw, 28px);
   }
+  .intro h2 span::before {
+    content: " · ";
+  }
   .intro h2 br {
     display: none;
   }
@@ -320,7 +323,7 @@ body:has(.opening) .mast .primary-nav {
     display: none;
   }
   .type-break {
-    font-size: 10vw;
+    font-size: 9vw;
     line-height: 1.04;
   }
   .type-break div {

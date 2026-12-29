@@ -1,3 +1,4 @@
+import { ToolKeys } from "./tool-keys";
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import {
@@ -13,20 +14,9 @@ import {
 
 const skills = [
   {
-    name: "Search & AI agents",
-    icon: Layers3,
-    tools: ["LangGraph", "pgvector", "FlashRank"],
-    layers: ["Source documents", "Hybrid search", "Cited answer"],
-    title: "Finding the right page",
-    detail:
-      "I combined full-text and vector search so a clause number and a plain-language question can both lead to the same passage.",
-    project: "MiningNiti",
-    slug: "miningniti",
-  },
-  {
     name: "Backend & APIs",
     icon: Server,
-    tools: ["Python", "FastAPI", "Node.js", "Pydantic"],
+    tools: ["REST APIs", "OpenAPI", "asyncio", "Node.js"],
     layers: ["User request", "Schema validation", "REST call"],
     title: "Checking every API call",
     detail:
@@ -35,9 +25,20 @@ const skills = [
     slug: "nlpforge-tester",
   },
   {
-    name: "Machine learning",
+    name: "Multi-agent AI",
+    icon: Layers3,
+    tools: ["Hybrid RAG", "LangGraph", "LangSmith", "FAISS"],
+    layers: ["Document upload", "Parallel agents", "Compliance audit"],
+    title: "Coordinating five agents",
+    detail:
+      "A classifier chooses which checks to run. Three agents handle safety, entities and summaries in parallel. A fifth compares documents with regulations on request.",
+    project: "MiningNiti",
+    slug: "miningniti",
+  },
+  {
+    name: "ML & evaluation",
     icon: BrainCircuit,
-    tools: ["PyTorch", "pandas", "scikit-learn"],
+    tools: ["pandas", "scikit-learn", "ROC-AUC", "Recall@5"],
     layers: ["Course activity", "Risk estimate", "Advisor review"],
     title: "When to ask an advisor",
     detail:
@@ -48,7 +49,7 @@ const skills = [
   {
     name: "Data & security",
     icon: Database,
-    tools: ["SQL", "PostgreSQL", "Redis", "MongoDB"],
+    tools: ["SQL", "pgvector", "MongoDB", "JWT", "RBAC"],
     layers: ["User identity", "Row policy", "Permitted records"],
     title: "Keeping client data separate",
     detail:
@@ -57,9 +58,9 @@ const skills = [
     slug: "nlpforge-tester",
   },
   {
-    name: "Frontend engineering",
+    name: "Product interfaces",
     icon: Monitor,
-    tools: ["TypeScript", "React", "Next.js", "Tailwind CSS"],
+    tools: ["React", "Next.js"],
     layers: ["Ledger entries", "Anomaly checks", "Review dashboard"],
     title: "Making exceptions visible",
     detail:
@@ -68,9 +69,9 @@ const skills = [
     slug: "finsageai360",
   },
   {
-    name: "Testing & delivery",
+    name: "Testing & deployment",
     icon: Workflow,
-    tools: ["pytest", "Docker", "GitHub Actions", "Vercel"],
+    tools: ["CI/CD", "AWS", "Vitest", "Vercel", "Linux"],
     layers: ["Labelled queries", "Recall check", "Build decision"],
     title: "Catching search regressions",
     detail:
@@ -138,6 +139,7 @@ export function TechStackSection() {
           Explore the AI lab <ArrowRight size={17} />
         </a>
       </div>
+      <ToolKeys />
       <div className="skill-browser">
         <div role="group" aria-label="Choose a skill to see an example" className="skill-list">
           {skills.map(({ name, icon: Icon, tools }, i) => (
@@ -167,7 +169,6 @@ export function TechStackSection() {
             </div>
             <StackDiagram layers={skill.layers} />
             <h3>{skill.title}</h3>
-            <small className="mobile-tools">{skill.tools.join(" · ")}</small>
             <p>{skill.detail}</p>
             <Link className="line-link" to="/work/$slug" params={{ slug: skill.slug }}>
               Read case study <ArrowUpRight size={17} />
@@ -175,33 +176,40 @@ export function TechStackSection() {
           </article>
         </div>
       </div>
-      <details className="other-tools">
-        <summary>Additional tools &amp; frameworks</summary>
+      <div className="other-tools">
         <dl>
           <div>
-            <dt>Retrieval &amp; orchestration</dt>
+            <dt>API design</dt>
+            <dd>Express.js, Uvicorn, dependency injection, streaming APIs (SSE), rate limiting</dd>
+          </div>
+          <div>
+            <dt>Database operations</dt>
             <dd>
-              RAG pipelines, LangChain, Google ADK, FAISS, Ollama, reciprocal rank fusion,
-              cross-encoder reranking
+              Alembic migrations, full-text search, indexing, row-level security, transactions,
+              connection pooling, Supabase
             </dd>
           </div>
           <div>
-            <dt>Model providers</dt>
-            <dd>NVIDIA NIM, Groq, Mistral, Gemini, OpenAI, Anthropic, DeepSeek, Hugging Face</dd>
+            <dt>LLM APIs</dt>
+            <dd>OpenAI, Anthropic, Gemini, Groq, NVIDIA NIM, Ollama</dd>
           </div>
           <div>
-            <dt>Services &amp; security</dt>
-            <dd>JavaScript, Express, GraphQL, JWT, Clerk, SQLAlchemy, Prisma, Supabase, Upstash</dd>
-          </div>
-          <div>
-            <dt>Interface &amp; tooling</dt>
+            <dt>Retrieval &amp; quality</dt>
             <dd>
-              Redux, Framer Motion, Recharts, Radix UI, shadcn/ui, Git, Linux, uv, Hugging Face
-              Spaces
+              Vector search, reranking with FlashRank, retrieval evaluation, unit and integration
+              testing
             </dd>
+          </div>
+          <div>
+            <dt>Operations</dt>
+            <dd>Docker Compose, structured logging, Git, Hugging Face Spaces</dd>
+          </div>
+          <div>
+            <dt>Additional languages</dt>
+            <dd>TypeScript, JavaScript</dd>
           </div>
         </dl>
-      </details>
+      </div>
     </section>
   );
 }

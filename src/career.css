@@ -443,25 +443,14 @@
 .skills .headline {
   font-size: clamp(44px, 6.2vw, 130px);
 }
-.mobile-tools {
-  display: none;
-}
-.other-tools {
-  margin-top: 22px;
-}
-.other-tools summary {
-  cursor: pointer;
-  width: fit-content;
-  font-size: clamp(15px, 1.18vw, 22px);
-  list-style: none;
-}
 .other-tools dl {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1.5em 6vw;
-  margin-top: 24px;
+  gap: 1.6em 6vw;
+  margin-top: clamp(28px, 3vw, 68px);
+  font-size: clamp(15px, 1.1vw, 23px);
   border-top: 1px solid var(--hairline);
-  padding-top: 24px;
+  padding-top: clamp(28px, 3vw, 68px);
 }
 .other-tools dt {
   font-weight: 550;
@@ -631,14 +620,16 @@
     height: 17px;
   }
   .skill-list small {
-    display: none;
+    font-size: 12px;
+    line-height: 1.36;
+    letter-spacing: -0.015em;
   }
-  .mobile-tools {
-    display: block;
-    margin-top: 10px;
-    font-size: 13px;
-    line-height: 1.35;
-    color: #a1e9ed;
+  .skill-list button {
+    align-items: start;
+    padding-block: 14px;
+  }
+  .skill-list button > svg:first-child {
+    margin-top: 0.06em;
   }
   .other-tools dl {
     grid-template-columns: 1fr;
