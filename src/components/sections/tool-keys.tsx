@@ -38,7 +38,8 @@ const tools = [
     color: "#c12f61",
     source: "NLPForge",
     href: "/work/nlpforge-tester",
-    example: "I validated extracted parameters against typed schemas before making API calls.",
+    example:
+      "I validated extracted values against typed schemas before returning a proposed API request.",
   },
   {
     name: "SQLAlchemy 2.0",

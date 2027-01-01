@@ -37,7 +37,10 @@ const STAGES: Stage[] = [
       "Rate limiting at 120 requests/minute per IP via slowapi, applied as a default limit rather than per-route opt-in.",
     ],
     tech: ["FastAPI", "Pydantic v2", "slowapi"],
-    source: { label: "MiningNiti", href: "/work/miningniti" },
+    source: {
+      label: "input validation",
+      href: "https://github.com/Iammilansoni/MiningNiti/blob/25eb01c056acf01999270c135c8f341b0831fe07/backend/app/services/guardrails.py",
+    },
   },
   {
     id: "retrieval",
@@ -54,7 +57,10 @@ const STAGES: Stage[] = [
     ],
     note: "Short questions scored poorly against long passages with trigram similarity. I switched to full-text search so exact terms still carry weight when the passage contains hundreds of other words.",
     tech: ["pgvector", "HNSW", "GIN tsvector", "RRF k=60"],
-    source: { label: "MiningNiti", href: "/work/miningniti" },
+    source: {
+      label: "search implementation",
+      href: "https://github.com/Iammilansoni/MiningNiti/blob/25eb01c056acf01999270c135c8f341b0831fe07/backend/app/services/hybrid_search.py",
+    },
   },
   {
     id: "reranking",
@@ -69,7 +75,10 @@ const STAGES: Stage[] = [
     ],
     note: "Reranking is also the single best way to hide a broken retriever. Disabling the lexical arm entirely left every aggregate retrieval metric unchanged — the cross-encoder simply compensated. A green dashboard could not tell working hybrid search from half-dead hybrid search.",
     tech: ["sentence-transformers", "ms-marco-MiniLM-L-6-v2"],
-    source: { label: "MiningNiti", href: "/work/miningniti" },
+    source: {
+      label: "reranking code",
+      href: "https://github.com/Iammilansoni/MiningNiti/blob/25eb01c056acf01999270c135c8f341b0831fe07/backend/app/services/reranker.py",
+    },
   },
   {
     id: "router",
@@ -84,7 +93,10 @@ const STAGES: Stage[] = [
       "The taxonomy was deliberately collapsed from nine categories to four. A finer label that nothing downstream branches on is just a more expensive label.",
     ],
     tech: ["Groq", "gpt-oss-120b", "asyncio"],
-    source: { label: "MiningNiti", href: "/work/miningniti" },
+    source: {
+      label: "classifier",
+      href: "https://github.com/Iammilansoni/MiningNiti/blob/25eb01c056acf01999270c135c8f341b0831fe07/backend/app/agents/classifier.py",
+    },
   },
   {
     id: "agents",
@@ -106,7 +118,10 @@ const STAGES: Stage[] = [
       { value: "$0/mo", label: "Free-Tier Infra" },
     ],
     tech: ["NVIDIA NIM", "Groq", "Mistral", "asyncio"],
-    source: { label: "MiningNiti", href: "/work/miningniti" },
+    source: {
+      label: "agent orchestration",
+      href: "https://github.com/Iammilansoni/MiningNiti/blob/25eb01c056acf01999270c135c8f341b0831fe07/backend/app/agents/orchestrator.py",
+    },
   },
   {
     id: "reasoning",
@@ -121,7 +136,10 @@ const STAGES: Stage[] = [
     ],
     note: "In the demo, asking about a manager's duties gets a model that says those duties are not in the retrieved context and offers the owner's duties instead — with citations. That looks like a miss and is actually the guardrail working: a near-miss is reported as a near-miss rather than confabulated into an answer.",
     tech: ["SSE streaming", "Citation grounding"],
-    source: { label: "MiningNiti", href: "/work/miningniti" },
+    source: {
+      label: "answer generation",
+      href: "https://github.com/Iammilansoni/MiningNiti/blob/25eb01c056acf01999270c135c8f341b0831fe07/backend/app/services/chat_service.py",
+    },
   },
   {
     id: "evaluation",
@@ -134,7 +152,6 @@ const STAGES: Stage[] = [
       "12 labelled queries over a 130-chunk corpus, scored on every CI run with a local sentence-transformers model — no API keys, deterministic.",
       "Direct guards that the lexical index returns rows and can distinguish 30 CFR 75.323 from 75.400. Those are the tests that fail when it actually breaks.",
       "Generation quality (faithfulness, answer relevancy) is LLM-judged and run on demand rather than in CI, because it needs a key.",
-      "On the research side: Monte Carlo Dropout over 30 passes produces a posterior that escalates uncertain cases to a human instead of guessing — 28.4% escalated, expected calibration error 0.038.",
     ],
     note: "A 130-chunk corpus is small, and perfect scores mean the gate is working, not that retrieval is solved. Its job is to fail loudly on a regression.",
     metrics: [
@@ -142,8 +159,11 @@ const STAGES: Stage[] = [
       { value: "0.958", label: "Recall@5 · floor 0.85" },
       { value: "0.968", label: "nDCG@5 · floor 0.75" },
     ],
-    tech: ["pytest", "GitHub Actions", "MC Dropout", "Platt scaling"],
-    source: { label: "HATF Early Warning", href: "/work/hatf-lms-early-warning" },
+    tech: ["pytest", "GitHub Actions", "pgvector"],
+    source: {
+      label: "retrieval tests",
+      href: "https://github.com/Iammilansoni/MiningNiti/blob/25eb01c056acf01999270c135c8f341b0831fe07/backend/tests/eval/test_retrieval_eval.py",
+    },
   },
 ];
 
@@ -304,7 +324,7 @@ export function SystemsLab() {
           <h2 className="headline">
             AI Systems <em>Lab</em>
           </h2>
-          <a className="line-link" href="#about">
+          <a className="line-link" href="#case-contact">
             Skip lab <ArrowDown size={16} />
           </a>
         </div>

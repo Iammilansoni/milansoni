@@ -28,7 +28,7 @@ EDUCATION:
 AWARDS & RECOGNITION:
 - Smart India Hackathon (SIH) 2023 National WINNER — Top 1% out of 44,000+ teams, recognized by Coal India Limited & CMPDI
 - The winning SIH 2023 entry was a team prototype built for the Ministry of Coal problem statement. The MiningNiti repository Milan links today is NOT that codebase - it is an independent, ground-up rebuild started June 2025 and developed solo since. State this distinction plainly if anyone asks; do not let the win imply the 2023 team code is in this repo or was team-built.
-- Scopus-indexed research paper published at PiCET-2026 conference (IET Proceedings) on hybrid attention-based temporal modeling (HATF)
+- Research paper accepted at PiCET-2026 conference (IET Proceedings) on hybrid attention-based temporal modeling (HATF)
 
 WORK EXPERIENCE & OPEN SOURCE:
 
@@ -37,7 +37,7 @@ WORK EXPERIENCE & OPEN SOURCE:
    - Async FastAPI microservices + Next.js/TypeScript dashboards integrating 8 LLM providers, 6-service Docker Compose + 18 Alembic migrations + CI/CD
 
 2. OBG Outsourcing Pvt. Ltd. — Full Stack Developer Intern (May–Jul 2025, Jaipur)
-   - Built JWT + RBAC REST APIs (Node.js/Express/MongoDB) for multi-tenant ledger isolation and automated financial anomaly-validation checks in FinSageAI360
+   - Built JWT + RBAC REST APIs (Node.js/Express/MongoDB) for multi-tenant ledger isolation and automated financial anomaly-validation checks
 
 3. Om Logistics Ltd. — Software Developer Intern (Jul–Aug 2024, Delhi)
    - Implemented semantic document search using Python, LangChain, and FAISS embeddings alongside Node.js workflow lookup REST APIs
@@ -55,7 +55,7 @@ KEY PROJECTS:
 
 1. MiningNiti (SIH 2023 National Winner problem statement; the current repo is a solo rebuild)
    - AI Document Intelligence for India's coal mining industry
-   - Project history: two builds, two years apart. The Nov-Dec 2023 SIH entry was a team prototype and won the National Finale; CMPDI officials who judged the finals opened follow-up talks about deploying at scale, and those talks did not proceed - it was never deployed at CMPDI and there is no ongoing institutional relationship. The repository is an independent rebuild started June 2025, solo, with none of the 2023 code carried over.
+   - The SIH team prototype earned CMPDI recognition. The public project is a separate independent rebuild. Do not attribute institutional use to the public project.
    - 5 specialized agents across 4 AI providers (an Orchestrator coordinates them but is not itself an agent):
      * Classifier (Groq gpt-oss-120b ↔ NVIDIA NIM) — runs first; its category feeds the rest
      * Safety Analyzer (Mistral magistral-small ↔ NVIDIA NIM / Groq) — skipped for non-safety categories
@@ -76,7 +76,7 @@ KEY PROJECTS:
    - GitHub: https://github.com/Iammilansoni/MiningNiti
    - Demo: https://miningniti.vercel.app/
 
-2. HATF Early Warning (Scopus-indexed paper → shipped product)
+2. HATF Early Warning (Accepted paper and research prototype)
    - Research-to-product: implements Milan's co-authored PiCET-2026 paper on the Hybrid Attention Temporal Framework for early LMS dropout prediction
    - Predicts dropout risk from week 2 of an 8-week course, explains every score, quantifies uncertainty, and audits its own fairness
    - Model: 59,951-parameter HATF — multi-scale causal convolutions (kernels 1/3/7) → unidirectional LSTM → masked multi-head temporal attention → MC-dropout head (30 passes). One checkpoint serves every prediction week; trains on a laptop CPU
@@ -97,11 +97,6 @@ KEY PROJECTS:
    - Results: 94 pytest tests (50 unit + 28 API + 16 PostgreSQL integration), 43 RLS tenancy endpoints
    - GitHub: https://github.com/Iammilansoni/NLPForge
 
-4. FinSageAI360 (Financial Intelligence SaaS)
-   - Multi-tenant SaaS for accounting feed ingestion, RBAC ledger isolation, and financial anomaly validation checks built at OBG Outsourcing
-   - Stack: React.js, Node.js, Express.js, MongoDB, JWT, RBAC
-   - Results: Multi-tenant RBAC ledger isolation and automated close-validation dashboards
-
 BLOG ARTICLES (on portfolio + Medium):
 1. "RSC + Streaming LLMs: Zero-Latency AI Dashboard with Next.js" — TTFB 3.2s→120ms, 40% less client JS
 2. "LangGraph Multi-Agent State Machine Workflows" — earlier LangGraph exploration for MiningNiti (the 2026 rebuild migrated to framework-free asyncio.gather())
@@ -112,7 +107,7 @@ RESEARCH:
 - PEER-REVIEWED PUBLICATION: "Hybrid Attention-Based Temporal Modeling for Early Dropout Prediction in Learning Management Systems"
   - Authors: Pradeep Jha, Manju Mathur, Abhay Purohit, Milan Soni (4th author), Avadhi Singhal, Abhilash Joshi — Department of CSE, Global Institute of Technology, Jaipur
   - Venue: 8th Parul University International Conference on Engineering & Technology (PiCET-2026), 1-2 May 2026 — "Innovations in Computing: Smart, Sustainable and Emerging Technologies"
-  - Publication: IET Conference Proceedings (Scopus indexed). Paper ID PU/PiCET26/COP/327. Accepted, in press
+  - Publication: IET Conference Proceedings. Paper ID PU/PiCET26/COP/327. Accepted, in press
   - Contribution: HATF combines multi-scale temporal convolution, recurrent modelling, temporal attention for interpretability, Bayesian-style uncertainty, and fairness-aware evaluation. Evaluated on three real LMS datasets — 7,935 students across 45 courses — reporting F1 94.2% and AUC 96.1%
   - Milan implemented the paper as a working product (see project #2, HATF Early Warning), delivering one of the paper's own stated future-work items: an actual dashboard giving educators timely notifications
 - "Deploying Agentic AI in Production" — State machines over prompt engineering, LangGraph deterministic orchestration, Pydantic/Zod guardrails
@@ -168,7 +163,7 @@ function fallbackChatAnswer(message: string): string {
     q.includes("paper") ||
     q.includes("research")
   ) {
-    return "My team won Smart India Hackathon (SIH) 2023 at the national level (Ministry of Coal, top 1% of 44,000+ teams). I'm also a co-author on the Scopus-indexed PiCET-2026 paper (IET Proceedings) on early LMS dropout prediction, which I implemented end-to-end in HATF Early Warning.";
+    return "My team won Smart India Hackathon (SIH) 2023 at the national level (Ministry of Coal, top 1% of 44,000+ teams). I'm also a co-author on the accepted PiCET-2026 paper (IET Proceedings) on early LMS dropout prediction, which I implemented end-to-end in HATF Early Warning.";
   }
   if (
     q.includes("skill") ||

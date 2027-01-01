@@ -64,9 +64,9 @@ export const PROJECTS: Project[] = [
     name: "MiningNiti",
     tag: "🏆 SIH 2023 National Winner · Solo Rebuild (2025–26)",
     blurb:
-      "AI-Powered Document Intelligence for the Mining Industry — transforming thousands of fragmented PDFs into an instantly queryable, citation-backed source of truth.",
+      "A search and compliance review tool for mine safety teams. Each answer links back to the page a reviewer can check.",
     description:
-      "A document-intelligence platform for coal mining: four AI agents analyse every uploaded regulation, a fifth audits compliance on demand, and a hybrid-retrieval chat answers questions with page-level citations. Retrieval quality is scored against a labelled golden set on every CI run, and the score blocks the build. Two builds, two years apart — the SIH 2023 winner was a team prototype; this is an independent, ground-up rebuild, solo since June 2025, sharing none of that code.",
+      "I built this version independently from June 2025. Our original team prototype won Smart India Hackathon 2023 for the Ministry of Coal problem statement and earned recognition from Coal India and CMPDI.",
     metrics: [
       { value: "5", label: "Specialized AI Agents" },
       { value: "CI-Gated", label: "12-Query / 130-Chunk Eval" },
@@ -89,9 +89,9 @@ export const PROJECTS: Project[] = [
       "Docker",
     ],
     problem:
-      "Coal mining generates thousands of critical documents — MSHA regulations, equipment manuals, safety protocols, environmental impact assessments, incident investigations — scattered across PDFs and siloed systems. Finding a specific clause across 500 pages takes hours, and a missed regulation update means violations, fines, or lives.",
+      "Before an inspection, a mine safety officer needs the exact clause behind a checklist item. A compliance reviewer needs to see which requirements an operating procedure covers and where the evidence is missing.",
     solution:
-      "Four agents run on every upload: a classifier whose category feeds a safety analyzer, entity extractor and summarizer running concurrently under asyncio.gather(). A fifth audits compliance on demand, cross-referencing operational documents against regulations into a per-clause Pass / Fail / Not Addressed matrix. The safety analyzer is skipped entirely for non-safety categories, so an equipment manual never pays for a hazard screen it does not need. Questions go through a measured retrieval pipeline and every answer cites its document and page.",
+      "I built a document pipeline that classifies uploads and runs the relevant checks in parallel. A reviewer can ask a question, open the cited page and compare a procedure with individual clauses. The audit flags gaps for a person to investigate.",
     architecture: [
       "The Next.js and React dashboard supports authentication, analytics and a viewer for PDFs, text and images.",
       "API: FastAPI 0.128+ (Python 3.14, uv) with 11 routers (38 endpoints) under /api/v1, Clerk JWT verification via JWKS (PyJWT) with RS256 pinned, JWKS cached and azp validation, URL validation on ingestion, slowapi rate limiting at 120 req/min per IP, Pydantic v2 validation and audit logging.",
@@ -131,14 +131,11 @@ export const PROJECTS: Project[] = [
       },
     ],
     results:
-      "Two builds, two years apart. The Smart India Hackathon 2023 entry — a team prototype against the Ministry of Coal problem statement — won the National Finale and was recognised by Coal India Limited & CMPDI. This is not that codebase: it is an independent, ground-up rebuild started June 2025 and developed solo since, and none of the 2023 code carried over. Retrieval is scored on every CI run against a labelled golden set of 12 queries over a 130-chunk mining corpus: Hit Rate@5 1.000 (floor 0.90), MRR 1.000 (floor 0.75), Recall@5 0.958 (floor 0.85), nDCG@5 0.968 (floor 0.75) — the gate blocks the build. 91 core pytest tests (39 unit & external-boundary checks, 48 PostgreSQL integration tests, 4 retrieval metric checks — plus 6 corpus retrieval-gate checks and optional RAG evals) span 11 API routers and 38 endpoints — all on pgvector rather than a managed vector database.",
+      "The independent rebuild retrieves relevant passages with 0.958 Recall@5 on a small labelled test set. The test guards against search regressions. It does not measure how often a generated answer is correct or certify compliance.",
     limits: [
       "Database access is synchronous inside async endpoints, so a query blocks the event loop and throughput per worker is bounded.",
       "The background queue is an in-process asyncio.Queue: queued work does not scale across replicas (startup Postgres advisory locks recover interrupted rows on restart).",
       "Analysis agents see roughly 15K characters of head and tail rather than the whole document. Retrieval still indexes the full text — the limit applies to the agents only.",
-      "The lexical arm is PostgreSQL full-text search, not true BM25. Everyone claims 'hybrid BM25 + vector'; real BM25 needs an extension like pg_search. Worth being precise about rather than rounding up.",
-      "The retrieval gate runs against a 130-chunk golden corpus. At that scale the metrics are directional — they catch a regression, they are not a claim about production-scale behaviour.",
-      "Lightweight Node.js frontend unit tests cover query cache/in-flight state helpers alongside TypeScript typechecking, ESLint, and a blocking Next.js production build (39 backend unit tests + 48 PostgreSQL integration tests).",
     ],
     githubUrl: "https://github.com/Iammilansoni/MiningNiti",
     demoUrl: "https://miningniti.vercel.app/",
@@ -149,7 +146,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "hatf-lms-early-warning",
     name: "HATF Early Warning",
-    tag: "📄 Scopus-Indexed Paper → Shipped Product · PiCET-2026 (IET Proceedings)",
+    tag: "PiCET 2026 · Accepted paper · Research prototype",
     blurb:
       "Turning a peer-reviewed research paper into a working AI product — early dropout prediction that reaches educators before students disappear.",
     description:
@@ -204,7 +201,7 @@ export const PROJECTS: Project[] = [
       authors:
         "Pradeep Jha, Manju Mathur, Abhay Purohit, Milan Soni, Avadhi Singhal, Abhilash Joshi — Department of CSE, Global Institute of Technology, Jaipur",
       venue:
-        "8th Parul University International Conference on Engineering & Technology (PiCET-2026), 1–2 May 2026 · IET Conference Proceedings (Scopus indexed)",
+        "8th Parul University International Conference on Engineering & Technology (PiCET-2026), 1–2 May 2026 · IET Conference Proceedings",
       paperId: "PU/PiCET26/COP/327",
       status: "Accepted · in press",
       paperUrl:
@@ -222,11 +219,11 @@ export const PROJECTS: Project[] = [
     blurb:
       "Natural-Language to Validated API Request Router — routing plain-English requests into OpenAPI-validated endpoints across 20+ providers with PostgreSQL RLS.",
     description:
-      "An async FastAPI platform that turns plain-English requests (e.g. 'refund order 8820') into schema-validated REST API calls across 20+ LLM and embedding providers using pgvector HNSW retrieval, deterministic extraction rules + local Ollama fallback, and PostgreSQL Row-Level Security.",
+      "A developer testing an integration can type “refund order 8820” to find the right endpoint. A QA engineer can inspect the proposed request body, see where each value came from and catch missing fields before calling the API.",
     metrics: [
       { value: "80% / 96.7%", label: "Top 1 / Top 3 · Live API" },
-      { value: "98%", label: "Extraction precision" },
-      { value: "94", label: "Pytest Tests (43 RLS Endpoints)" },
+      { value: "98.4%", label: "Extraction precision" },
+      { value: "94", label: "pytest tests · unit, API and database" },
     ],
     tech: [
       "FastAPI",
@@ -269,41 +266,6 @@ export const PROJECTS: Project[] = [
       "Full stack runs locally via docker compose up (Ollama + PostgreSQL/pgvector, zero API keys required); architecture, CI gates, and 13 product screenshots are documented in the repository.",
     heroImage: "/nlpforge-ui.webp",
   },
-  {
-    slug: "finsageai360",
-    name: "FinSageAI360",
-    tag: "Enterprise Internship · Private Codebase (OBG Outsourcing)",
-    blurb:
-      "Real-time financial intelligence dashboard built during my Full Stack Developer Internship at OBG Outsourcing.",
-    description:
-      "A multi-tenant SaaS that ingests accounting feeds, normalises them, and surfaces AI-generated cashflow, risk, and anomaly insights.",
-    metrics: [
-      { value: "JWT + RBAC", label: "Multi-Tenant Isolation" },
-      { value: "Ledger", label: "Anomaly Validation" },
-      { value: "MongoDB", label: "Express.js REST API" },
-    ],
-    tech: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT", "RBAC"],
-    problem:
-      "Mid-market finance teams patch reports together in spreadsheets, losing days every month and missing anomalies entirely.",
-    solution:
-      "Built JWT-authenticated REST APIs (Node.js/Express/MongoDB) with granular RBAC for multi-tenant ledger isolation and automated anomaly-validation checks over normalised financial feeds.",
-    decisions: [
-      {
-        title: "Why enforce permissions in the API?",
-        detail:
-          "A dashboard can hide a ledger, but a user can still request its URL. I checked the authenticated user’s role and client scope on the server before returning financial records.",
-      },
-      {
-        title: "How can a reviewer investigate a flagged entry?",
-        detail:
-          "A warning alone leaves the team searching for its source. I paired automated checks with audit logging so reviewers could trace a discrepancy back to the underlying feed.",
-      },
-    ],
-    results:
-      "Delivered multi-tenant RBAC ledger isolation and automated financial close validation checks replacing manual spreadsheet checks.",
-    demoNote:
-      "Proprietary software built during my Full Stack Developer Internship at OBG Outsourcing Pvt. Ltd. — source code and internal deployment remain private to the company.",
-  },
 ];
 
 export const EXPERIENCE = [
@@ -323,7 +285,7 @@ export const EXPERIENCE = [
     period: "May – Jul 2025",
     location: "Jaipur",
     highlights: [
-      "Built JWT-authenticated REST APIs (Node.js/Express/MongoDB) with granular RBAC for multi-tenant ledger isolation in FinSageAI360",
+      "Built JWT-authenticated REST APIs (Node.js/Express/MongoDB) with granular RBAC for multi-tenant ledger isolation at OBG Outsourcing",
       "Implemented automated financial anomaly-validation checks and interactive React.js reconciliation dashboards",
     ],
   },

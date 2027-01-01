@@ -1,15 +1,11 @@
 import {
   ChartNoAxesCombined,
   FileCheck2,
-  Network,
   Database,
   ScanSearch,
   Layers,
-  ShieldCheck,
   Server,
-  ListChecks,
   BrainCircuit,
-  PanelsTopLeft,
   MessagesSquare,
 } from "lucide-react";
 import { Pipeline, type Stage } from "./pipeline";
@@ -78,39 +74,6 @@ const paths: Record<string, { label: string; stages: Stage[] }> = {
         title: "Leave the decision to an advisor",
         detail:
           "A FastAPI service supplies risk scores and explanations to the Next.js dashboard. An advisor decides whether to follow up.",
-      },
-    ],
-  },
-  finsageai360: {
-    label: "Reconciliation workflow",
-    stages: [
-      {
-        name: "Feeds",
-        icon: Network,
-        title: "Collect the ledger entries",
-        detail:
-          "Accounting feeds supply financial records for each client. Normalising the entries makes the same checks usable across feeds.",
-      },
-      {
-        name: "Checks",
-        icon: ListChecks,
-        title: "Flag exceptions",
-        detail:
-          "Automated validation checks identify cash flow and ledger anomalies for the finance team to investigate.",
-      },
-      {
-        name: "API",
-        icon: ShieldCheck,
-        title: "Enforce access on the server",
-        detail:
-          "Express checks the user’s JWT and role before returning client records from MongoDB.",
-      },
-      {
-        name: "Review",
-        icon: PanelsTopLeft,
-        title: "Trace a discrepancy",
-        detail:
-          "The React dashboard lets finance staff review exceptions against the ledger and follow the audit trail.",
       },
     ],
   },

@@ -24,7 +24,7 @@ const measures = [
     label: "Correct API in the first three",
     sample: "180 queries · Offline routing",
     rows: [
-      ["Original heuristic", 85],
+      ["Original heuristic", 82.8],
       ["Cross-encoder", 94.4],
       ["Hybrid search", 95.6],
       ["Dense search", 98.3],
@@ -58,7 +58,7 @@ export function Benchmark() {
     <section id="evaluation" className="evaluation" aria-labelledby="benchmark-title">
       <div className="trace-caption">
         <span>NLPForge / Evaluation</span>
-        <a href="https://github.com/Iammilansoni/NLPForge/blob/main/evals/README.md">
+        <a href="https://github.com/Iammilansoni/NLPForge/blob/ec37e8bfb31f21fa219f7ceae84802ba379cd144/evals/README.md">
           Methodology <ArrowUpRight size={14} />
         </a>
       </div>
@@ -100,6 +100,28 @@ export function Benchmark() {
           <strong>{current.headline}</strong>
           <p>{current.insight}</p>
         </div>
+      </div>
+      <div className="timings">
+        <a
+          className="line-link"
+          href="https://github.com/Iammilansoni/NLPForge/blob/ec37e8bfb31f21fa219f7ceae84802ba379cd144/evals/results/BENCHMARK.md"
+        >
+          Offline routing time <ArrowUpRight size={15} />
+        </a>
+        <dl>
+          <div>
+            <dt>Median</dt>
+            <dd>174.9 ms</dd>
+          </div>
+          <div>
+            <dt>95th percentile</dt>
+            <dd>296.4 ms</dd>
+          </div>
+        </dl>
+        <p>
+          Dense search with BGE-small across 20 API templates. These timings exclude the HTTP
+          request and parameter extraction.
+        </p>
       </div>
       <p className="live-result">
         <strong>Live API</strong>With a different embedding model and the full HTTP request path,

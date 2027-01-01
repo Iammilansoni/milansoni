@@ -18,24 +18,7 @@ export function ProjectMedia({ project: p, small = false }: { project: Project; 
         sizes={small ? "360px" : "(max-width: 760px) 90vw, 60vw"}
       />
     );
-  if (!p.research)
-    return (
-      <svg viewBox="0 0 800 450" aria-label="FinSage ledger access diagram" role="img">
-        <rect width="800" height="450" fill="#142925" />
-        <g fill="#c4efdd" fontSize="30" textAnchor="middle">
-          <text x="400" y="99">
-            FinSageAI360
-          </text>
-          {["JWT", "Roles", "Ledger"].map((v, i) => (
-            <g transform={`translate(${i * 236 + 164} 240)`} key={v}>
-              <circle r="88" fill="none" stroke="#c4efdd" />
-              <text y="10">{v}</text>
-              {i < 2 && <path d="M88 0h60" stroke="#c4efdd" />}
-            </g>
-          ))}
-        </g>
-      </svg>
-    );
+  if (!p.research) return null;
   return (
     <svg
       viewBox="0 0 800 450"

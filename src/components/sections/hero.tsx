@@ -38,11 +38,14 @@ export function Hero() {
                 Backend <em>&amp;</em> AI
               </span>
             </h2>
-            <p>
-              Full-time or freelance · India
-              <br />
-              Open to remote work and relocation
-            </p>
+            <div className="hero-proof">
+              <a href="#awards">SIH 2023 winner</a>
+              <span>·</span>
+              <a href="#experience">3 internships</a>
+              <span>·</span>
+              <a href="#open-source">7 merged PRs</a>
+            </div>
+            <p>India · Remote or relocation · Full-time or freelance</p>
           </div>
           <div className="actions">
             <Magnetic>
@@ -87,10 +90,10 @@ export function Hero() {
         <div>
           {(
             [
-              [Trophy, "National winner", "SIH 2023", "#awards"],
-              [BriefcaseBusiness, "3 internships", "Software engineering", "#experience"],
-              [GitPullRequestArrow, "7 merged PRs", "OmniRoute", "#open-source"],
-              [BookOpen, "Research paper", "PiCET 2026", "#research"],
+              [Trophy, "Ministry of Coal", "SIH 2023 · Team win", "#awards"],
+              [BriefcaseBusiness, "Industry work", "QA · Finance · Logistics", "#experience"],
+              [GitPullRequestArrow, "OmniRoute", "Routing · Telemetry", "#open-source"],
+              [BookOpen, "Student dropout", "PiCET 2026 · Co-author", "#research"],
             ] as const
           ).map(([Icon, title, subtitle, target]) => (
             <a key={target} href={target}>
@@ -103,8 +106,8 @@ export function Hero() {
             </a>
           ))}
         </div>
-        <a href="#fit" className="line-link">
-          Where I fit <ArrowDown size={17} />
+        <a href="#work" className="line-link">
+          Explore projects <ArrowDown size={17} />
         </a>
       </nav>
     </section>

@@ -26,7 +26,7 @@
 Milan Soni builds Python backend services, designs APIs, evaluates AI systems and automates deployments.
 
 - **SIH 2023 National Winner** — Top 1% out of 44,000+ teams, recognized by Coal India Limited & CMPDI
-- **Scopus-Indexed Researcher** — Peer-reviewed paper on hybrid attention-based temporal modeling (PICET-2026, IET Conference Proceedings)
+- **Research co-author** — Peer-reviewed paper on hybrid attention-based temporal modeling (PICET-2026, IET Conference Proceedings)
 - **CS Graduate (2026)** — B.Tech CSE from Global Institute of Technology, Jaipur (CGPA: 7.99)
 - **3 Enterprise Internships + Open Source** — Shipped production systems at nTheta Works, OBG Outsourcing, and Om Logistics + contributed to OmniRoute
 
@@ -98,7 +98,7 @@ A document-intelligence platform for coal mining: four AI agents analyze every u
 
 ### HATF Early Warning — Research Paper to Shipped Product
 
-> Scopus-indexed publication (PiCET-2026, IET Conference Proceedings) implemented as a working AI product
+> Accepted paper (PiCET-2026, IET Conference Proceedings) implemented as a working AI product
 
 **Problem**: Roughly one in three students who enrol in an online course never finish, and institutions usually notice too late to help. The problem has an awkward shape most tutorials skip: the prediction has to be early to matter, time flows one way so leakage is silent and fatal, the costs are asymmetric (a missed student is real harm, an unnecessary check-in costs five minutes), advisor time is finite, and a risk score without a reason is something no educator can act on, argue with, or overrule.
 
@@ -150,26 +150,6 @@ An async FastAPI platform that routes plain-English instructions (e.g., "refund 
 
 ---
 
-### FinSageAI360 — AI Financial Intelligence
-
-> Built at OBG Outsourcing
-
-A multi-tenant SaaS that ingests accounting feeds, normalises them, and provides JWT/RBAC ledger isolation and automated anomaly-validation checks.
-
-**Problem**: Mid-market finance teams patch reports together in spreadsheets and manual reconciliation passes.
-
-**Solution**: A React.js + Node.js/Express platform with JWT auth, granular RBAC, and automated validation checks over normalised ledger data, exposed through interactive analytics dashboards.
-
-**Architecture**:
-- Multi-tenant data model on MongoDB with Express.js REST APIs
-- Stream ingestion of accounting feeds
-- Automated validation layer for cashflow and ledger anomalies
-- Role-based dashboards with audit trails
-
-**Scope**: Multi-tenant RBAC ledger isolation and automated financial close validation checks.
-
----
-
 ## Experience & Open Source
 
 ### nTheta Works Pvt. Ltd. — Full Stack Developer Intern (Oct – Dec 2025)
@@ -182,7 +162,7 @@ A multi-tenant SaaS that ingests accounting feeds, normalises them, and provides
 
 ### OBG Outsourcing Pvt. Ltd. — Full Stack Developer Intern (May – Jul 2025)
 
-- Built JWT-authenticated REST APIs (Node.js + Express.js + MongoDB) with granular RBAC for multi-tenant ledger isolation in FinSageAI360
+- Built JWT-authenticated REST APIs (Node.js + Express.js + MongoDB) with granular RBAC for multi-tenant ledger isolation
 - Implemented automated anomaly-validation checks and interactive React.js reconciliation dashboards
 
 ---
@@ -276,13 +256,13 @@ Architecture write-up for MiningNiti, updated in 2026 to match the current shipp
 
 ### Hybrid Attention-Based Temporal Modeling for Early Dropout Prediction in Learning Management Systems
 
-Peer-reviewed conference paper, **Scopus indexed**.
+Peer-reviewed conference paper, **accepted for publication**.
 
 **Authors**: Pradeep Jha, Manju Mathur, Abhay Purohit, **Milan Soni** (4th author), Avadhi Singhal, Abhilash Joshi — Department of Computer Science & Engineering, Global Institute of Technology, Jaipur, Rajasthan, India
 
 **Venue**: 8th Parul University International Conference on Engineering & Technology (PiCET-2026), 1–2 May 2026 — "Innovations in Computing: Smart, Sustainable and Emerging Technologies"
 
-**Publication**: IET Conference Proceedings (Scopus indexed) · Paper ID PU/PiCET26/COP/327 · Accepted, in press
+**Publication**: IET Conference Proceedings · Paper ID PU/PiCET26/COP/327 · Accepted, in press
 
 **Contribution**: Introduces the Hybrid Attention Temporal Framework (HATF), combining multi-scale temporal convolution for short-term behavioural change, recurrent modelling for longer-range dependency, temporal attention for interpretability, Bayesian-style uncertainty, and fairness-aware evaluation. Evaluated on three real LMS datasets totalling 7,935 students across 45 courses, reporting F1 94.2% and AUC 96.1%.
 

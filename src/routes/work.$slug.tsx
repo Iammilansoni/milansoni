@@ -1,3 +1,5 @@
+import { EngineeringChecks } from "@/components/sections/engineering-checks";
+import { SystemsLab } from "@/components/sections/systems-lab";
 import { Benchmark } from "@/components/sections/benchmark";
 import { ProjectPipeline } from "@/components/sections/project-pipeline";
 import { ProjectMedia } from "@/components/project-media";
@@ -192,13 +194,16 @@ function CaseStudy() {
 
         <nav className="study-links" aria-label="In this case study">
           {p.slug === "nlpforge-tester" && <a href="#evaluation">Evaluation</a>}
+          {p.slug === "miningniti" && <a href="#lab">AI Systems Lab</a>}
           <a href="#architecture">Architecture</a>
+          {p.slug !== "hatf-lms-early-warning" && <a href="#checks">Reliability checks</a>}
           <a href="#decisions">Engineering decisions</a>
         </nav>
         {p.slug === "nlpforge-tester" && <Benchmark />}
         <div className="mt-16 space-y-9">
           <Section title="The problem">{p.problem}</Section>
           <Section title="My approach">{p.solution}</Section>
+          <EngineeringChecks slug={p.slug} />
           <section id="architecture" aria-label="Architecture">
             <h2 className="font-display text-4xl mb-5">Architecture</h2>
             {p.slug === "miningniti" ? <ArchitectureGraph /> : <ProjectPipeline slug={p.slug} />}
@@ -303,9 +308,11 @@ function CaseStudy() {
             </div>
           </div>
         </div>
-
+      </div>
+      {p.slug === "miningniti" && <SystemsLab />}
+      <div className="relative mx-auto max-w-5xl px-6 pb-20" id="case-contact">
         <Reveal>
-          <div className="mt-32 border-t border-hairline pt-12 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+          <div className="mt-12 border-t border-hairline pt-12 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
             <div>
               <h3 className="font-display text-3xl">Want something similar?</h3>
               <p className="mt-2 text-muted-foreground">Let's build a production-grade system.</p>

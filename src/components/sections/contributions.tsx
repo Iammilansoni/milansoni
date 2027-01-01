@@ -31,7 +31,7 @@ const merged = [
   [
     6209,
     "Claude Web integration",
-    "I added Claude 5 Sonnet to the model registry and covered its availability with regression tests.",
+    "I added Claude 5 Sonnet to the model registry. The maintainer added a regression test for the entry.",
   ],
   [
     6105,
@@ -57,6 +57,17 @@ export function Contributions() {
         <a className="line-link" href={repo}>
           View repository <ArrowUpRight size={16} />
         </a>
+        <figure className="review-note">
+          <blockquote>
+            “The 'Configured Only' filter is a nice UX addition. Verified: your filter test suite
+            (9/9) is green and lint is clean.”
+          </blockquote>
+          <figcaption>
+            <a className="line-link" href={repo + "/pull/6245#issuecomment-4885432050"}>
+              Review by @diegosouzapw · #6245 <ArrowUpRight size={15} />
+            </a>
+          </figcaption>
+        </figure>
       </div>
       <div className="contribution-list">
         <p className="micro">Merged pull requests / 0{merged.length}</p>

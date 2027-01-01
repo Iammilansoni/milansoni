@@ -82,7 +82,7 @@ export function CommandPalette({
             }
           >
             <FileText className="mr-2 h-4 w-4" />
-            <span>Scopus Indexed Paper (PICET-26)</span>
+            <span>Accepted paper (PiCET 2026)</span>
           </CommandItem>
         </CommandGroup>
 

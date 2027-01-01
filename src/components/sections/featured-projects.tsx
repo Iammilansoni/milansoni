@@ -9,7 +9,7 @@ const stories = [
   {
     role: "Solo rebuild · 2025–26",
     summary:
-      "I rebuilt our SIH-winning prototype so mining teams can search regulations, check compliance and trace answers back to the original page. Five agents share the work.",
+      "Mine safety officers can find a regulation, open the cited page and check a procedure against it. I rebuilt this independently after our team won SIH 2023.",
     result: "0.958",
     measure: "Recall@5 on 12 test queries across 130 document chunks",
     tools: ["Python", "FastAPI", "pgvector", "Next.js"],
@@ -25,18 +25,10 @@ const stories = [
   {
     role: "API design & implementation",
     summary:
-      "I built a router that turns plain English into validated REST calls. Short commands worked better when I removed the second ranking step.",
+      "I built a router for developers and QA engineers. Describe a task in plain English to find the matching API, check the request body and see which fields are missing.",
     result: "80%",
     measure: "First-choice accuracy across 180 live API queries",
     tools: ["FastAPI", "PostgreSQL", "Ollama", "Celery"],
-  },
-  {
-    role: "Full-stack intern · OBG Outsourcing",
-    summary:
-      "I replaced spreadsheet checks with a dashboard where finance teams can reconcile account balances and trace exceptions back to the ledger.",
-    result: "RBAC",
-    measure: "Role-based access to private financial data",
-    tools: ["Node.js", "Express", "MongoDB", "React"],
   },
 ];
 

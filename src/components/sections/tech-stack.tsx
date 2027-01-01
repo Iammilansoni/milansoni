@@ -17,7 +17,7 @@ const skills = [
     name: "Backend & APIs",
     icon: Server,
     tools: ["REST APIs", "OpenAPI", "asyncio", "Node.js"],
-    layers: ["User request", "Schema validation", "REST call"],
+    layers: ["User request", "Schema validation", "Validated payload"],
     title: "Checking every API call",
     detail:
       "I used schema rules and a local model to extract API parameters. In testing, invented values fell from 55 to 1 per 100 requests.",
@@ -61,12 +61,12 @@ const skills = [
     name: "Product interfaces",
     icon: Monitor,
     tools: ["React", "Next.js"],
-    layers: ["Ledger entries", "Anomaly checks", "Review dashboard"],
-    title: "Making exceptions visible",
+    layers: ["Risk score", "Contributing signals", "Student profile"],
+    title: "Explaining a risk score",
     detail:
-      "I built a React dashboard that lets finance teams review ledger anomalies and follow the audit trail within their access level.",
-    project: "FinSageAI360",
-    slug: "finsageai360",
+      "I built a Next.js dashboard where advisors can trace a prediction to a student’s activity and see which scores need human review. The demo uses synthetic data.",
+    project: "HATF Early Warning",
+    slug: "hatf-lms-early-warning",
   },
   {
     name: "Testing & deployment",
@@ -135,7 +135,7 @@ export function TechStackSection() {
         <h2 className="headline" id="skills-heading">
           Technical <em>skills</em>
         </h2>
-        <a className="line-link" href="#lab">
+        <a className="line-link" href="/work/miningniti#lab">
           Explore the AI lab <ArrowRight size={17} />
         </a>
       </div>

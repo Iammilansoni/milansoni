@@ -41,13 +41,13 @@ export function InternshipStudy() {
           Finding the right <em>API test</em>
         </h4>
         <p>
-          QA engineers needed to reuse tests across eight model providers. I built a Next.js
-          dashboard backed by async FastAPI services, with Pydantic validating requests and Celery
-          handling longer jobs.
+          QA engineers knew the behaviour they wanted to test, but the saved template could use
+          different wording. Our dashboard brought eight model providers into one place.
         </p>
         <p>
-          I split search into two stages. Redis finds plausible matches quickly, then FlashRank
-          spends more time comparing just those templates.
+          I built async FastAPI services and a two-stage search. Pydantic checked the request, Redis
+          retrieved candidate templates and FlashRank reordered the shortlist. Celery handled
+          background work.
         </p>
       </div>
       <Pipeline label="Template search" stages={search} />

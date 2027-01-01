@@ -19,7 +19,7 @@ const PROOF_POINTS = [
     ],
   },
   {
-    kicker: "Scopus indexed",
+    kicker: "Accepted paper",
     headline: "PiCET-2026",
     sub: "IET Conference Proceedings · paper ID PU/PiCET26/COP/327",
     detail:

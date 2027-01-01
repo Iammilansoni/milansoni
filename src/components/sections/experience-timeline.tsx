@@ -10,15 +10,14 @@ const internships = [
   {
     job: EXPERIENCE[0],
     id: "ntheta",
-    work: "I built the backend, search and deployment workflow for an internal platform where QA engineers test language model APIs.",
+    work: "I worked on backend services, template search and deployment for an internal API testing dashboard.",
     stack: ["FastAPI", "Redis HNSW", "FlashRank", "Next.js", "Docker"],
   },
   {
     job: EXPERIENCE[1],
     id: "obg",
-    work: "I implemented JWT authentication and role checks on multi-tenant REST endpoints. Each client could access only its own financial records.",
+    work: "I built APIs that restrict access to each client’s records and added validation checks and audit logs so finance staff could investigate discrepancies.",
     stack: ["Node.js", "Express", "MongoDB", "React", "JWT"],
-    href: "/work/finsageai360",
   },
   {
     job: EXPERIENCE[2],
@@ -40,7 +39,7 @@ export function ExperienceTimeline() {
           </a>
         </div>
         <p className="micro">Internships &nbsp; / &nbsp; 03</p>
-        {internships.map(({ id, job, work, stack, href }) => (
+        {internships.map(({ id, job, work, stack }) => (
           <Fragment key={id}>
             <article id={id} className="job">
               <div className="micro">
@@ -58,11 +57,6 @@ export function ExperienceTimeline() {
                     <li key={t}>{t}</li>
                   ))}
                 </ul>
-                {href && (
-                  <a href={href} className="line-link">
-                    FinSageAI360 case study <ArrowUpRight size={16} />
-                  </a>
-                )}
               </div>
             </article>
             {id === "ntheta" && <InternshipStudy />}

@@ -1,10 +1,8 @@
-import { HiringGuide } from "@/components/sections/hiring-guide";
 import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useEffect } from "react";
 import { Hero } from "@/components/sections/hero";
 import { FeaturedProjects } from "@/components/sections/featured-projects";
 import { TechStackSection } from "@/components/sections/tech-stack";
-import { SystemsLab } from "@/components/sections/systems-lab";
 import { ExperienceTimeline } from "@/components/sections/experience-timeline";
 import { PortraitStage } from "@/components/sections/portrait-stage";
 import { RecentArticles } from "@/components/sections/recent-articles";
@@ -36,6 +34,11 @@ export const Route = createFileRoute("/")({
 function Index() {
   const page = useRef<HTMLDivElement>(null);
   useEffect(() => {
+    // Preserve shared links from before the lab moved into the case study.
+    if (window.location.hash === "#lab") {
+      window.location.replace("/work/miningniti#lab");
+      return;
+    }
     let cancelled = false;
     let cleanup: (() => void) | undefined;
     // Avoid downloading the desktop scroll engine where native view timelines suffice.
@@ -54,11 +57,9 @@ function Index() {
   return (
     <div className="film" ref={page}>
       <Hero />
-      <HiringGuide />
       <FeaturedProjects />
       <ExperienceTimeline />
       <TechStackSection />
-      <SystemsLab />
       <PortraitStage />
       <RecentArticles />
     </div>

@@ -99,41 +99,32 @@ function About() {
             </Reveal>
             <Reveal delay={0.05}>
               <p>
-                In 2023, my team won <span className="text-foreground">Smart India Hackathon</span>{" "}
-                as National Winners — for the Ministry of Coal problem statement — by building an AI
-                document intelligence platform for the Ministry of Coal. That was the moment I knew
-                I wanted to build at the intersection of{" "}
-                <span className="text-foreground">full-stack engineering</span> and{" "}
-                <span className="text-foreground">applied AI</span>.
+                My team won <span className="text-foreground">Smart India Hackathon 2023</span> for
+                the Ministry of Coal problem statement. Coal India and CMPDI recognised our
+                prototype. In June 2025, I started rebuilding MiningNiti independently so reviewers
+                could check each answer against a source page.
               </p>
             </Reveal>
             <Reveal delay={0.1}>
               <p>
-                Since then I've shipped production systems across three internships and independent
-                builds — an internal semantic API-template search platform on FastAPI + Redis
-                (nTheta Works), a multi-tenant financial intelligence SaaS on React.js +
-                Node.js/Express (FinSageAI360), a LangChain-powered document workflow engine for
-                logistics (Om Logistics), and standalone pgvector/RLS systems (MiningNiti and
-                NLPForge). My latest work includes deploying 5 specialized AI agents across 4 AI
-                providers (Groq, NVIDIA NIM, Mistral LLMs + Gemini embeddings) on pgvector rather
-                than a managed vector database, with retrieval quality scored against a labelled
-                golden set on every CI run.
+                At nTheta Works I helped QA engineers find reusable API tests. At OBG Outsourcing I
+                worked on access controls and audit logs for finance teams. At Om Logistics I built
+                search tools so staff could locate records even when the wording differed across
+                documents. I also work on standalone pgvector/RLS systems (MiningNiti and NLPForge).
               </p>
             </Reveal>
             <Reveal delay={0.15}>
               <p>
-                The pattern I keep coming back to:{" "}
-                <span className="text-foreground italic">
-                  most of the value isn't in the model — it's in the system around it.
-                </span>{" "}
-                Retrieval, evaluation, guardrails, UI, latency, auth, deploys. I'm here to build all
-                of it.
+                I like working backwards from a decision someone needs to make. If an engineer is
+                preparing for an inspection, a useful answer includes a page they can open. If a
+                student advisor sees a risk score, they need to know when the prediction is
+                uncertain.
               </p>
             </Reveal>
             <Reveal delay={0.2}>
               <p className="mt-12 border-l-2 border-aurora-1 pl-6 font-display text-3xl not-italic text-foreground">
-                Right now I'm looking for engineering roles where I can ship product end-to-end —
-                ideally somewhere that takes AI seriously as a craft, not a buzzword.
+                I’m available for software, backend, AI and forward-deployed engineering roles,
+                including work directly with customers.
               </p>
             </Reveal>
           </div>
