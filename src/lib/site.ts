@@ -128,7 +128,7 @@ export const PROJECTS: Project[] = [
     githubUrl: "https://github.com/Iammilansoni/MiningNiti",
     demoUrl: "https://miningniti.vercel.app/",
     demoNote:
-      "The backend runs on a free HuggingFace Space that sleeps when idle — a cold first request can take up to a minute.",
+      "The live API can take up to a minute to wake up. You can watch the walkthrough without signing in.",
     heroImage: "/miningniti-dashboard.webp",
   },
   {

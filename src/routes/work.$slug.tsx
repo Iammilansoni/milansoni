@@ -163,7 +163,30 @@ function CaseStudy() {
             {p.demoNote && <small>{p.demoNote}</small>}
           </div>
           <figure style={{ viewTransitionName: "art-" + p.slug }}>
-            <ProjectMedia project={p} />
+            {mine ? (
+              <>
+                <video
+                  aria-label="MiningNiti inspection walkthrough"
+                  className="block aspect-video bg-black"
+                  controls
+                  playsInline
+                  preload="none"
+                  poster={p.heroImage}
+                  src="/miningniti-demo.mp4"
+                />
+                <figcaption className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm">
+                  <span>51 seconds · Silent with captions</span>
+                  <a className="underline underline-offset-4" href="/miningniti-demo.mp4" download>
+                    Download MP4
+                  </a>
+                  <span className="w-full text-muted-foreground">
+                    Recorded with sample inspection data and scripted API responses.
+                  </span>
+                </figcaption>
+              </>
+            ) : (
+              <ProjectMedia project={p} />
+            )}
           </figure>
         </header>
         <dl className="stat-line">
