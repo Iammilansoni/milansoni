@@ -1,102 +1,11 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useState, useMemo, useEffect } from "react";
-import { Search } from "lucide-react";
-import { Reveal } from "@/components/reveal";
-import { ArticleCard } from "@/components/blog/article-card";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState, useEffect } from "react";
+import { Search, ArrowUpRight, ArrowRight } from "lucide-react";
+import { articles, articleDate } from "@/lib/articles";
+import { ArticleArt } from "@/components/blog/article-art";
 import type { Article } from "@/lib/blog";
-
-/* ─── Static articles (always available, no server function needed) ─── */
 const STATIC_ARTICLES: Article[] = [
-  {
-    slug: "opentelemetry-fastapi-async-tracing",
-    title:
-      "OpenTelemetry for FastAPI: How I Traced an Async Backend That Looked Fast and Wasn't",
-    description:
-      "A hands-on guide to instrumenting a FastAPI service with OpenTelemetry — auto-instrumentation, custom spans, event-loop lag metrics, trace-correlated logs, and sampling. Including the blocking database call that only a trace waterfall could find.",
-    publishedAt: "2026-09-03T00:00:00Z",
-    readingTime: "14 min read",
-    categories: ["Observability", "Python", "Backend"],
-    tags: ["OpenTelemetry", "FastAPI", "Distributed Tracing", "SigNoz"],
-    source: "local",
-    relatedProjectSlug: "miningniti",
-    badges: [
-      { label: "Signals", value: "Traces + Metrics + Logs" },
-      { label: "Setup", value: "<100 LOC" },
-      { label: "Export", value: "OTLP" },
-    ],
-  },
-  {
-    slug: "building-multi-agent-ai",
-    title: "How I Built a Production-Grade Multi-Agent AI System That Won a National Hackathon — and What It Taught Me About Real-World GenAI",
-    description:
-      "I built MiningNiti — an AI document intelligence platform for India's coal mining industry — using a multi-agent architecture, RAG-powered chat, and async background processing. Here's every technical and architectural decision that got us there.",
-    publishedAt: "2024-03-12T00:00:00Z",
-    readingTime: "25 min read",
-    categories: ["AI", "GenAI", "Software Engineering"],
-    tags: ["LangChain", "FastAPI", "Next.js", "RAG"],
-    source: "local",
-    coverImage: "/miningniti-dashboard.png",
-    relatedProjectSlug: "miningniti",
-    badges: [
-      { label: "Agents", value: "5" },
-      { label: "Providers", value: "4" },
-      { label: "Infra", value: "$0/mo" },
-    ],
-  },
-  {
-    slug: "hybrid-rag-pipeline-zero-cost",
-    title: "Stop Overpaying for Vector DBs: Building a Production-Ready Hybrid RAG Pipeline for $0/Month",
-    description:
-      "I replaced Pinecone and Weaviate with pgvector on Supabase's free tier and built a hybrid search pipeline pairing lexical scoring with cosine similarity via Reciprocal Rank Fusion. Here's the architecture, the code, and the gotchas nobody talks about — including why the keyword half was eventually rewritten.",
-    publishedAt: "2026-06-29T00:00:00Z",
-    readingTime: "12 min read",
-    categories: ["AI", "RAG", "PostgreSQL"],
-    tags: ["pgvector", "Hybrid Search", "RRF", "Supabase"],
-    source: "local",
-    coverImage: "/Hybrid RAG Pipeline.png",
-    relatedProjectSlug: "miningniti",
-    badges: [
-      { label: "Cost", value: "$0/mo" },
-      { label: "Hit Rate@5", value: "1.000" },
-      { label: "Gate", value: "CI-blocking" },
-    ],
-  },
-  {
-    slug: "langgraph-multi-agent-state-machine",
-    title: "The State Machine Paradigm: Why I Ditched Linear LLM Chains for LangGraph Multi-Agent Workflows",
-    description:
-      "LangChain's sequential chains broke down the moment I needed 5 AI agents to collaborate, retry on failure, and share state. LangGraph's state machine model gave me explicit control over agent orchestration.",
-    publishedAt: "2026-06-29T00:00:00Z",
-    readingTime: "14 min read",
-    categories: ["AI", "Agents", "LangGraph"],
-    tags: ["LangGraph", "Multi-Agent", "State Machine", "FastAPI"],
-    source: "local",
-    coverImage: "/LangGraph.png",
-    relatedProjectSlug: "miningniti",
-    badges: [
-      { label: "Agents", value: "5" },
-      { label: "Hit Rate@5", value: "1.000" },
-      { label: "Gate", value: "CI-blocking" },
-    ],
-  },
-  {
-    slug: "rsc-streaming-llms-nextjs",
-    title: "RSC + Streaming LLMs: Designing a Zero-Latency AI Dashboard with Next.js Server Actions",
-    description:
-      "Server Components eliminate the waterfall. Streaming responses eliminate the waiting. Combined, they create AI dashboards that feel instant even when the backend is calling multiple LLM providers.",
-    publishedAt: "2026-06-29T00:00:00Z",
-    readingTime: "13 min read",
-    categories: ["AI", "Next.js", "Performance"],
-    tags: ["React Server Components", "Streaming", "Server Actions"],
-    source: "local",
-    coverImage: "/RSC Streaming.png",
-    relatedProjectSlug: "miningniti",
-    badges: [
-      { label: "TTFB", value: "120ms" },
-      { label: "JS Bundle", value: "-40%" },
-      { label: "Perceived", value: "<500ms" },
-    ],
-  },
+  ...articles,
   {
     slug: "i-built-and-shipped-many-ai-agents-heres-the-uncomfortable-truth-about-agentic-ai",
     title: "I Built & Shipped 10+ AI Agents. Here Is the Uncomfortable Truth About the Hype.",
@@ -112,7 +21,8 @@ const STATIC_ARTICLES: Article[] = [
   },
   {
     slug: "the-ai-tools-that-will-actually-matter-in-2026-from-a-cs-student-building-real-projects",
-    title: "The AI Tools That Will Actually Matter in 2026 (From a CS Student Building Real Projects)",
+    title:
+      "The AI Tools That Will Actually Matter in 2026 (From a CS Student Building Real Projects)",
     description:
       "Not every AI tool earns a place in your workflow. As a CS student building production projects, here are the tools I keep coming back to and why they stand out.",
     publishedAt: "2025-12-25T12:50:38Z",
@@ -179,7 +89,7 @@ const TAG_CORRECTIONS: Record<string, string> = {
   artificalintelligence: "artificial-intelligence",
   "artifical-intellegence": "artificial-intelligence",
   "artificial-intellegence": "artificial-intelligence",
-  "startupş": "startups",
+  startupş: "startups",
   startup: "startups",
 };
 
@@ -203,9 +113,17 @@ export const Route = createFileRoute("/blog/")({
   head: () => ({
     meta: [
       { title: "Articles & Insights | Milan Soni" },
-      { name: "description", content: "Thoughts on Software Engineering, Full Stack Development, AI, GenAI, RAG Systems, Career Growth, and Real-World Projects." },
+      {
+        name: "description",
+        content:
+          "Engineering notes on search, AI agents, API design and debugging, with examples from my projects.",
+      },
       { property: "og:title", content: "Articles & Insights | Milan Soni" },
-      { property: "og:description", content: "Thoughts on Software Engineering, Full Stack Development, AI, GenAI, RAG Systems, Career Growth, and Real-World Projects." },
+      {
+        property: "og:description",
+        content:
+          "Engineering notes on search, AI agents, API design and debugging, with examples from my projects.",
+      },
       { property: "og:url", content: "https://milansoni.vercel.app/blog" },
     ],
     links: [{ rel: "canonical", href: "https://milansoni.vercel.app/blog" }],
@@ -215,13 +133,15 @@ export const Route = createFileRoute("/blog/")({
 
 function BlogIndex() {
   const [posts, setPosts] = useState<Article[]>(STATIC_ARTICLES);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
 
   // Client-side fetch — runs from the user's browser, no Vercel IP blocking
   useEffect(() => {
+    setIsLoading(true);
     const controller = new AbortController();
+    const deadline = setTimeout(() => controller.abort(), 5000);
     (async () => {
       try {
         const res = await fetch(
@@ -231,28 +151,32 @@ function BlogIndex() {
         if (!res.ok) throw new Error(`RSS fetch failed: ${res.status}`);
         const json = await res.json();
         if (json.status === "ok" && json.items?.length) {
-          const live: Article[] = json.items.map((item: MediumRssItem) => {
-            const slug = item.title
-              .toLowerCase()
-              .replace(/[^a-z0-9]+/g, "-")
-              .replace(/(^-|-$)/g, "");
-            const categories = normalizeCategories(item.categories);
-            return {
-              slug,
-              title: item.title.replace(/&amp;/g, "&"),
-              description: truncateAtWord(stripHtml(item.description || item.content || ""), 220),
-              publishedAt: item.pubDate,
-              readingTime: `${Math.max(1, Math.ceil(stripHtml(item.content || "").split(/\s+/).length / 200))} min read`,
-              categories,
-              tags: categories,
-              source: "medium" as const,
-              mediumUrl: item.link.split("?")[0], // strip tracking params
-            };
-          });
+          const live: Article[] = json.items
+            .filter((item: MediumRssItem) => item.link.startsWith("https://"))
+            .map((item: MediumRssItem) => {
+              const slug = item.title
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, "-")
+                .replace(/(^-|-$)/g, "");
+              const categories = normalizeCategories(item.categories);
+              return {
+                slug,
+                title: item.title.replace(/&amp;/g, "&"),
+                description: truncateAtWord(stripHtml(item.description || item.content || ""), 220),
+                publishedAt: item.pubDate,
+                readingTime: `${Math.max(1, Math.ceil(stripHtml(item.content || "").split(/\s+/).length / 200))} min read`,
+                categories,
+                tags: categories,
+                source: "medium" as const,
+                mediumUrl: item.link.split("?")[0], // strip tracking params
+              };
+            });
           // Keep local articles, replace Medium articles with live data
-          const localArticles = STATIC_ARTICLES.filter(a => a.source === "local");
-          const merged = [...localArticles, ...live];
-          merged.sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
+
+          const merged = [...articles, ...live];
+          merged.sort(
+            (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
+          );
           setPosts(merged);
         }
         // If fetch fails or returns empty, STATIC_ARTICLES remains
@@ -262,100 +186,130 @@ function BlogIndex() {
         setIsLoading(false);
       }
     })();
-    return () => controller.abort();
+    return () => {
+      clearTimeout(deadline);
+      controller.abort();
+    };
   }, []);
 
-  const allCategories = useMemo(() => {
-    const cats = new Set<string>();
-    posts.forEach(p => p.categories.forEach(c => cats.add(c)));
-    return Array.from(cats);
-  }, [posts]);
-
-  const filteredPosts = useMemo(() => {
-    return posts.filter(post => {
-      const matchesSearch =
-        post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        post.description.toLowerCase().includes(searchQuery.toLowerCase());
-      const matchesCategory = selectedCategory ? post.categories.includes(selectedCategory) : true;
-
-      return matchesSearch && matchesCategory;
-    });
-  }, [posts, searchQuery, selectedCategory]);
-
+  const query = searchQuery.toLowerCase().trim();
+  const topics = Array.from(new Set(articles.flatMap((a) => a.categories)));
+  const feature = articles.find((a) => a.slug === "hybrid-rag-pipeline-zero-cost") ?? articles[0];
+  const featured = !query && !selectedCategory;
+  const results = posts.filter((p) => {
+    if (featured && feature.slug === p.slug) return false;
+    if (selectedCategory === "Medium" && p.source !== "medium") return false;
+    if (
+      selectedCategory &&
+      selectedCategory !== "Medium" &&
+      !p.categories.some((c) => c.toLowerCase() === selectedCategory.toLowerCase())
+    )
+      return false;
+    return [p.title, p.description, ...p.tags, ...p.categories]
+      .join(" ")
+      .toLowerCase()
+      .includes(query);
+  });
   return (
-    <div className="relative min-h-screen">
-      <div className="aurora-bg opacity-40" />
-      <div className="relative mx-auto max-w-6xl px-6 py-32">
-        <Reveal>
-          <div className="max-w-3xl">
-            <p className="font-mono text-xs uppercase tracking-widest text-aurora">Writing</p>
-            <h1 className="mt-4 font-display text-5xl md:text-7xl">Articles & <span className="text-muted-foreground">Insights</span></h1>
-            <p className="mt-6 text-lg text-muted-foreground">
-              Thoughts on Software Engineering, Full Stack Development, AI, GenAI, RAG Systems, Career Growth, and Real-World Projects.
-            </p>
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.1}>
-          <div className="mt-12 flex flex-col md:flex-row md:items-center gap-4">
-            <div className="relative max-w-md w-full">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-              <input
-                type="text"
-                placeholder="Search articles..."
-                value={searchQuery}
-                onChange={e => setSearchQuery(e.target.value)}
-                className="w-full bg-secondary/50 border border-hairline rounded-full pl-11 pr-4 py-2.5 text-sm focus:outline-none focus:border-aurora transition-colors"
-              />
+    <div className="reader">
+      <div className="folio">
+        <div className="journal-intro">
+          <h1>
+            Field <em>notes</em>
+          </h1>
+          <p>
+            What I learned building search systems, testing AI agents and debugging APIs. Each guide
+            includes a diagram and a worked example.
+          </p>
+        </div>
+        {featured && (
+          <Link to="/blog/$slug" params={{ slug: feature.slug }} className="lead-story">
+            <ArticleArt slug={feature.slug} />
+            <div>
+              <p className="eyebrow">Featured · {feature.readingTime}</p>
+              <h2>{feature.title}</h2>
+              <p>{feature.description}</p>
+              <span>
+                Read the article <ArrowRight size={19} />
+              </span>
             </div>
-
-            <div className="flex flex-wrap gap-2 overflow-x-auto pb-2 scrollbar-none">
+          </Link>
+        )}
+        <div className="journal-tools">
+          <div role="group" aria-label="Filter writing">
+            {[null, ...topics, "Medium"].map((topic) => (
               <button
-                onClick={() => setSelectedCategory(null)}
-                className={`whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider transition-colors border ${selectedCategory === null ? 'bg-foreground text-background border-foreground' : 'bg-transparent border-hairline text-muted-foreground hover:border-aurora'}`}
+                key={topic ?? "all"}
+                aria-pressed={selectedCategory === topic}
+                onClick={() => setSelectedCategory(topic)}
               >
-                All
+                {topic ?? "All"}
               </button>
-              {allCategories.map(c => (
-                <button
-                  key={c}
-                  onClick={() => setSelectedCategory(c)}
-                  className={`whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider transition-colors border ${selectedCategory === c ? 'bg-foreground text-background border-foreground' : 'bg-transparent border-hairline text-muted-foreground hover:border-aurora'}`}
-                >
-                  {c}
-                </button>
-              ))}
-            </div>
+            ))}
           </div>
-        </Reveal>
-
-        <div className="mt-16">
-          {isLoading ? (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {Array.from({ length: 4 }).map((_, i) => (
-                <div key={i} className="glass rounded-2xl p-6 h-[400px] animate-pulse" />
-              ))}
-            </div>
-          ) : filteredPosts.length === 0 ? (
-            <div className="glass rounded-2xl p-10 text-center">
-              <p className="text-muted-foreground">
-                No articles found matching your criteria.
-              </p>
+          <label>
+            <Search size={17} />
+            <input
+              type="search"
+              placeholder="Search writing"
+              aria-label="Search writing"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+          </label>
+        </div>
+        <div aria-busy={isLoading}>
+          {results.map((p) => {
+            const row = (
+              <>
+                <div className="entry-date">
+                  <span>{articleDate(p.publishedAt)}</span>
+                  <span>{p.readingTime}</span>
+                </div>
+                <div>
+                  <p className="eyebrow">
+                    {p.source === "medium" ? "On Medium ↗" : p.categories.join(" / ")}
+                  </p>
+                  <h3>{p.title}</h3>
+                  <p>{p.description}</p>
+                </div>
+                {p.source === "local" ? <ArticleArt slug={p.slug} /> : <ArrowUpRight size={28} />}
+              </>
+            );
+            return p.mediumUrl ? (
+              <a className="journal-entry" href={p.mediumUrl} key={p.mediumUrl}>
+                {row}
+              </a>
+            ) : (
+              <Link
+                className="journal-entry"
+                key={p.slug}
+                to="/blog/$slug"
+                params={{ slug: p.slug }}
+              >
+                {row}
+              </Link>
+            );
+          })}
+          {!results.length && (
+            <p className="py-12" role="status">
+              No articles match.{" "}
               <button
-                onClick={() => { setSearchQuery(""); setSelectedCategory(null); }}
-                className="mt-4 text-sm text-aurora hover:underline"
+                className="text-link"
+                onClick={() => {
+                  setSelectedCategory(null);
+                  setSearchQuery("");
+                }}
               >
                 Clear filters
               </button>
-            </div>
-          ) : (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredPosts.map((p, i) => (
-                <ArticleCard key={p.slug} article={p} index={i} />
-              ))}
-            </div>
+            </p>
           )}
         </div>
+        <nav className="end-links">
+          <a href="/rss.xml">Subscribe via RSS ↗</a>
+          <a href="https://medium.com/@milansoni96946">More on Medium ↗</a>
+        </nav>
       </div>
     </div>
   );

@@ -15,7 +15,7 @@ export function TextRoll({ text, className = "" }: { text: string; className?: s
             key={i}
             variants={{
               initial: { y: 0 },
-              hover: { y: "-100%" }
+              hover: { y: "-100%" },
             }}
             transition={{ duration: 0.3, delay: i * 0.02, ease: [0.33, 1, 0.68, 1] }}
             className="inline-block whitespace-pre"
@@ -30,7 +30,7 @@ export function TextRoll({ text, className = "" }: { text: string; className?: s
             key={`clone-${i}`}
             variants={{
               initial: { y: "100%" },
-              hover: { y: 0 }
+              hover: { y: 0 },
             }}
             transition={{ duration: 0.3, delay: i * 0.02, ease: [0.33, 1, 0.68, 1] }}
             /* Inherit the button's colour — do NOT pin this to text-foreground.

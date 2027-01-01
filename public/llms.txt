@@ -1,11 +1,12 @@
-# Milan Soni — AI Engineer & Full Stack Developer
+# Milan Soni — Software Engineer · Backend & AI
 
-> AI Engineer and Full Stack Developer building production RAG pipelines, multi-agent orchestration systems, and multi-provider LLM infrastructure. Shipped code to a 91k★ open-source AI gateway (7 PRs merged, 21,000+ tests), built a 5-agent document intelligence platform that won SIH 2023 National (Ministry of Coal, 44,000+ teams) with retrieval quality gated in CI, and deployed $0/month production systems using free-tier AI providers. Scopus-indexed researcher. B.Tech CSE '26.
+> Milan builds Python backends and multi-agent AI systems. He has completed three software internships, contributed seven merged pull requests to OmniRoute and independently rebuilt the prototype his team won Smart India Hackathon 2023 with.
 
 ## Profile
 
 - **Name**: Milan Soni
-- **Role**: AI Engineer & Full Stack Developer
+- **Role**: Software Engineer · Backend & AI
+- **Open to**: Software Engineer, Backend Developer, AI Engineer and Forward Deployed Engineer roles
 - **Location**: Churu, Rajasthan, India (Open to Relocation & Remote across India)
 - **Education**: B.Tech CSE, Global Institute of Technology, Jaipur (CGPA: 7.99, graduated May 2026 · Immediate Joiner)
 - **Email**: milansoni96946@gmail.com
@@ -17,14 +18,14 @@
 ## Core Expertise
 
 - **AI / LLM Engineering**: Production RAG pipelines with hybrid search (vector + full-text), multi-agent orchestration (5 agents), cross-encoder reranking, evaluation harnesses
-- **Full Stack**: React 19, Next.js 16, TanStack Start, FastAPI, Clerk auth, enterprise RBAC
+- **Full Stack**: React 19, Next.js 16, FastAPI, Clerk auth, enterprise RBAC
 - **Data & Infrastructure**: PostgreSQL + pgvector, Redis HNSW indexes, Docker, $0/month free-tier deployments
 - **Systems Thinking**: Algorithm design, scalable backend architecture, multi-provider AI orchestration
 
 ## Awards & Recognition
 
 - **SIH 2023 National Winner** — Top 1% out of 44,000+ teams, recognized by Coal India Limited & CMPDI
-- **Scopus-Indexed Researcher** — Peer-reviewed paper on hybrid attention-based temporal modeling (PICET-2026, IET Conference Proceedings)
+- **Research co-author** — Peer-reviewed paper on hybrid attention-based temporal modeling (PICET-2026, IET Conference Proceedings)
 
 ## Projects
 
@@ -46,7 +47,7 @@ A document-intelligence platform for coal mining: four AI agents analyze every u
 
 ### HATF Early Warning — Research Paper to Shipped Product
 
-> Scopus-indexed publication (PiCET-2026, IET Conference Proceedings) implemented as a working AI product
+> Accepted paper (PiCET-2026, IET Conference Proceedings) implemented as a working AI product
 
 An end-to-end early-warning system for student dropout, built from Milan's co-authored paper on the Hybrid Attention Temporal Framework. Predicts risk from week 2 of an 8-week course, explains every score in behaviours an advisor can verify, quantifies its own uncertainty, and audits its own fairness.
 
@@ -55,7 +56,7 @@ An end-to-end early-warning system for student dropout, built from Milan's co-au
 - **Explanations**: occlusion-based sensitivity, shown as raising risk only when model sensitivity and the student's deviation from the cohort agree, so an explanation cannot contradict itself.
 - **Results** (held-out test students, synthetic data): ROC-AUC 0.789 at week 2 → 0.876 at week 8; pooled 0.845 (95% CI 0.751–0.924); expected calibration error 0.038; 28.4% escalated for human review; counterfactual invariance exactly 0.000000; 110 tests.
 - **Intellectual honesty**: eleven models trained under identical conditions and HATF finishes last on the demo cohort — the table is published anyway. It ships because at statistically indistinguishable accuracy it is the only model that also produces the attention, uncertainty and window-usage the explanation layer needs. The fairness regulariser is reported as a measured no-op (0.0000 change), and attention came out flat so the system says so rather than faking importance.
-- **Tech**: PyTorch (CPU), FastAPI, Next.js 15, React 19, TypeScript, Tailwind v4, pandas, scikit-learn, Streamlit, pytest, Docker, uv
+- **Tech**: PyTorch (CPU), FastAPI, Next.js 15, React 19, TypeScript, pandas, scikit-learn, pytest, Docker, uv
 - **Deployment**: FastAPI on Render (Docker), Next.js dashboard on Vercel
 - **GitHub**: https://github.com/Iammilansoni/hatf-lms-early-warning-poc
 - **Demo**: https://hatf-lms-early-warning-poc.vercel.app/
@@ -65,28 +66,19 @@ An end-to-end early-warning system for student dropout, built from Milan's co-au
 
 > Standalone Open-Source Project (GitHub: Iammilansoni/NLPForge)
 
-A natural-language to validated REST API request router matching plain-English requests into schema-validated payloads across 20+ LLM and embedding providers. Built with pgvector HNSW, rule-based + local Ollama slot extraction, and PostgreSQL Row-Level Security (RLS). Benchmark ablation proved cross-encoder reranking degraded short-command API routing, so removing it lifted top-1 accuracy from 59% to 80% (97% top-3).
+A natural-language to validated REST API request router matching plain-English requests into schema-validated payloads across 20+ LLM and embedding providers. Built with pgvector HNSW, rule-based + local Ollama slot extraction, and PostgreSQL Row-Level Security (RLS). Offline first-choice routing accuracy was 58.9% with the original heuristic, 73.9% with a cross-encoder and 82.2% with dense search. The live API scored 80% top-1 and 96.7% top-3 on 180 queries.
 
 - **Pipeline**: pgvector HNSW retrieval → Pydantic v2 schema rules + local Ollama fallback (cutting ungrounded values from 55 to 1 per 100 requests, 98% precision) → PostgreSQL RLS tenant isolation
 - **Tech**: FastAPI, SQLAlchemy 2.0, Pydantic v2, PostgreSQL + pgvector (RLS), Celery, Redis, Next.js, Ollama, Docker, pytest
-- **Metrics**: 80% top-1 / 97% top-3 routing accuracy on 180-query CI gate, 98% precision (55 → 1 errors), 43 RLS tenancy endpoints, 94 pytest tests (50 unit + 28 API + 16 PostgreSQL integration), 20+ providers
+- **Metrics**: 80% top-1 / 96.7% top-3 on 180 live API queries, 98% precision (55 → 1 errors), 43 RLS tenancy endpoints, 94 pytest tests (50 unit + 28 API + 16 PostgreSQL integration), 20+ providers
 - **GitHub**: https://github.com/Iammilansoni/NLPForge
-
-### FinSageAI360 — AI Financial Intelligence
-
-> Built at OBG Outsourcing
-
-A multi-tenant SaaS that ingests accounting feeds, normalises them, and provides JWT/RBAC ledger isolation and automated anomaly-validation checks.
-
-- **Tech**: React.js, Node.js, Express.js, MongoDB, JWT, RBAC
-- **Scope**: Multi-tenant RBAC ledger isolation and automated close-validation workflows
 
 ## Experience & Open Source
 
 | Role | Organization | Period | Key Impact |
 |------|--------------|--------|------------|
 | Full Stack Developer Intern | nTheta Works | Oct – Dec 2025 | Internal semantic API-template search (Redis HNSW + FlashRank), async FastAPI, 6-service Docker Compose, 18 Alembic migrations |
-| Full Stack Developer Intern | OBG Outsourcing | May – Jul 2025 | Built JWT/RBAC APIs and anomaly-validation checks for multi-tenant FinSageAI360 ledgers |
+| Full Stack Developer Intern | OBG Outsourcing | May – Jul 2025 | Built JWT/RBAC APIs and anomaly-validation checks for multi-tenant ledgers |
 | Software Developer Intern | Om Logistics | Jul – Aug 2024 | Implemented LangChain + FAISS document search and Node.js logistics lookup APIs |
 | Open Source Contributor (Part-Time) | OmniRoute (91k★) | Jul 2026 – Present | 7 PRs shipped across 375+ providers (#13969, #9397, #9353, #6366, #6245, #6209, #6105) + strict-provider fix (#6172 -> #6225) |
 | Organising Team & Sponsorship Head | CodeFiesta (national hackathon, GIT Jaipur) | 2024 – 2025 | 18+ sponsorships secured for editions 3.0 and 4.0; 2025 edition ran 200 teams from 30+ colleges through a 24-hour onsite build, 13 in the final round |
@@ -94,31 +86,39 @@ A multi-tenant SaaS that ingests accounting feeds, normalises them, and provides
 ## Tech Stack
 
 - **Languages**: Python, SQL, TypeScript, JavaScript
-- **Backend**: FastAPI 0.128, SQLAlchemy 2.0, Pydantic v2, JWT, Clerk Auth, RBAC, Node.js, Express.js, Microservices
-- **AI / ML**: LangChain, LangGraph, Google ADK, RAG Pipelines, Hybrid Search (Vector + Full-Text), Cross-Encoder Reranking, FlashRank, Ollama, AI Agents, pgvector
+- **Backend**: FastAPI, REST APIs, OpenAPI, SQLAlchemy 2.0, Pydantic v2, asyncio, Celery, Uvicorn, dependency injection, JWT, RBAC, streaming APIs (SSE), rate limiting, Node.js, Express.js
+- **AI / ML**: LangChain, LangGraph, LangSmith, FAISS, PyTorch, Google ADK, hybrid RAG pipelines, Hybrid Search (Vector + Full-Text), Cross-Encoder Reranking, FlashRank, Ollama, AI Agents, pgvector
 - **LLM Providers**: NVIDIA NIM (nemotron-3.5-super-vl-120b-a12b), Groq (gpt-oss-120b), Mistral (magistral-small), Google Gemini, OpenAI, Anthropic, DeepSeek, HuggingFace
-- **Databases**: PostgreSQL + pgvector, Supabase, Redis Stack 7.2 (HNSW), Upstash Redis, MongoDB, Prisma ORM
-- **Cloud / DevOps**: Docker Compose, GitHub Actions CI/CD, Vercel, Nitro, HuggingFace Spaces, Linux, Git
-- **Frontend**: React 19, Next.js 16, TanStack Start/Router/Query, Tailwind CSS v4, Framer Motion, Recharts, Radix UI / shadcn, Three.js
+- **Databases**: PostgreSQL, pgvector, full-text search, indexing, row-level security, Alembic, connection pooling, transactions, Redis, MongoDB, Supabase
+- **Cloud / DevOps**: pytest, Vitest, Docker Compose, GitHub Actions CI/CD, structured logging, AWS, Vercel, Hugging Face Spaces, Linux, Git
+- **Frontend**: React, Next.js
 
 ## Blog Articles
 
-### RSC + Streaming LLMs: Designing a Zero-Latency AI Dashboard with Next.js Server Actions
-React Server Components + chunked streaming for AI dashboards. TTFB dropped from 3.2s to 120ms. Client JS reduced by 40%. Covers Server Actions, Vercel AI SDK, progressive rendering with Framer Motion.
+### Why MiningNiti runs its agents in stages
+A document can be searchable while part of its analysis is missing. Here’s how I separate those outcomes for a reviewer.
+https://milansoni.vercel.app/blog/building-multi-agent-ai
 
-### The State Machine Paradigm: Why I Ditched Linear LLM Chains for LangGraph Multi-Agent Workflows
-Covers the earlier LangGraph state-machine stage for MiningNiti (conditional edges, per-agent error isolation, provider fallback). The shipped 2026 rebuild later replaced LangGraph with hand-written `asyncio.gather()`.
+### How a broken search passed my tests
+MiningNiti could find the right page even when keyword search returned nothing. Here’s the test that exposed the problem.
+https://milansoni.vercel.app/blog/hybrid-rag-pipeline-zero-cost
 
-### Stop Overpaying for Vector DBs: Building a Production-Ready Hybrid RAG Pipeline for $0/Month
-Replaced Pinecone ($400/mo) with pgvector on Supabase free tier. Hybrid retrieval (PostgreSQL full-text + cosine) fused with Reciprocal Rank Fusion, then cross-encoder reranking. Documents why the keyword arm was rewritten from pg_trgm trigram similarity to full-text search, and why neither should be called BM25.
+### When does an AI workflow need a graph?
+Compare a fixed set of Python tasks with a LangGraph workflow that has to pause for missing information.
+https://milansoni.vercel.app/blog/langgraph-multi-agent-state-machine
 
-### How I Built a Production-Grade Multi-Agent AI System That Won a National Hackathon
-Deep dive into MiningNiti's architecture, updated in 2026 to reflect the 5-agent `asyncio.gather()` pipeline, `asyncio.Queue` with Postgres advisory locks, and CI-gated retrieval evals.
+### Why a fast query can slow down FastAPI
+A practical guide to tracing database waits and checking whether synchronous work is blocking an async worker.
+https://milansoni.vercel.app/blog/opentelemetry-fastapi-async-tracing
+
+### What streams first in an AI dashboard?
+React can reveal a page in pieces. A separate HTTP stream delivers an answer. Here’s how to tell which one is making a reader wait.
+https://milansoni.vercel.app/blog/rsc-streaming-llms-nextjs
 
 ## Research
 
 ### Hybrid Attention-Based Temporal Modeling for Early Dropout Prediction in Learning Management Systems
-Peer-reviewed conference paper, **Scopus indexed**.
+Peer-reviewed conference paper, **accepted for publication**.
 
 - **Authors**: Pradeep Jha, Manju Mathur, Abhay Purohit, **Milan Soni** (4th author), Avadhi Singhal, Abhilash Joshi — Department of CSE, Global Institute of Technology, Jaipur
 - **Venue**: 8th Parul University International Conference on Engineering & Technology (PiCET-2026), 1–2 May 2026

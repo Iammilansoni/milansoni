@@ -1,8 +1,8 @@
 export const SITE = {
   name: "Milan Soni",
-  title: "Milan Soni — AI Engineer & Full Stack Developer",
+  title: "Milan Soni — Software Engineer | Backend & AI",
   description:
-    "AI Engineer and Full Stack Developer building production RAG pipelines, multi-agent orchestration systems, and multi-provider LLM infrastructure. Shipped code to the 91k★ open-source OmniRoute AI gateway (7 PRs merged, 21,000+ tests), rebuilt solo the Ministry of Coal document-intelligence platform a team of us won SIH 2023 National with (44,000+ teams), this time with retrieval quality gated in CI, and shipped it on pgvector with routing across 3 LLM providers + Gemini embeddings. Scopus-indexed researcher. B.Tech CSE '26.",
+    "Milan Soni is a software engineer building Python backends and multi-agent AI systems. Explore his API design, model evaluations, deployments and open-source contributions.",
   email: "milansoni96946@gmail.com",
   location: "Churu, Rajasthan · Open to Relocation & Remote",
   socials: {
@@ -15,11 +15,13 @@ export const SITE = {
 } as const;
 
 export const NAV = [
-  { to: "/", label: "Home" },
-  { to: "/about", label: "About" },
-  { to: "/work", label: "Projects" },
-  { to: "/blog", label: "Blog" },
-  { to: "/contact", label: "Contact" },
+  { to: "/", hash: "", label: "Home" },
+  { to: "/", hash: "work", label: "Work" },
+  { to: "/", hash: "experience", label: "Experience" },
+  { to: "/", hash: "skills", label: "Skills" },
+  { to: "/about", hash: "", label: "About" },
+  { to: "/", hash: "articles", label: "Writing" },
+  { to: "/contact", hash: "", label: "Contact" },
 ] as const;
 
 export type Project = {
@@ -32,8 +34,7 @@ export type Project = {
   tech: string[];
   problem: string;
   solution: string;
-  architecture: string[];
-  tradeoffs?: string[];
+  decisions: { title: string; detail: string }[];
   results: string;
   githubUrl?: string;
   demoUrl?: string;
@@ -62,57 +63,78 @@ export const PROJECTS: Project[] = [
     name: "MiningNiti",
     tag: "🏆 SIH 2023 National Winner · Solo Rebuild (2025–26)",
     blurb:
-      "AI-Powered Document Intelligence for the Mining Industry — transforming thousands of fragmented PDFs into an instantly queryable, citation-backed source of truth.",
+      "A search and compliance review tool for mine safety teams. Each answer links back to the page a reviewer can check.",
     description:
-      "A document-intelligence platform for coal mining: four AI agents analyse every uploaded regulation, a fifth audits compliance on demand, and a hybrid-retrieval chat answers questions with page-level citations. Retrieval quality is scored against a labelled golden set on every CI run, and the score blocks the build. Two builds, two years apart — the SIH 2023 winner was a team prototype; this is an independent, ground-up rebuild, solo since June 2025, sharing none of that code.",
+      "I built this version independently from June 2025. Our original team prototype won Smart India Hackathon 2023 for the Ministry of Coal problem statement and earned recognition from Coal India and CMPDI.",
     metrics: [
       { value: "5", label: "Specialized AI Agents" },
       { value: "CI-Gated", label: "12-Query / 130-Chunk Eval" },
       { value: "pgvector", label: "No Managed Vector DB" },
     ],
-    tech: ["Next.js 16", "React 19", "FastAPI", "Python 3.14", "uv", "PostgreSQL + pgvector", "Supabase", "Upstash Redis", "Clerk Auth", "NVIDIA NIM", "Groq", "Mistral", "Gemini", "Docker"],
-    problem:
-      "Coal mining generates thousands of critical documents — MSHA regulations, equipment manuals, safety protocols, environmental impact assessments, incident investigations — scattered across PDFs and siloed systems. Finding a specific clause across 500 pages takes hours, and a missed regulation update means violations, fines, or lives.",
-    solution:
-      "Four agents run on every upload: a classifier whose category feeds a safety analyzer, entity extractor and summarizer running concurrently under asyncio.gather(). A fifth audits compliance on demand, cross-referencing operational documents against regulations into a per-clause Pass / Fail / Not Addressed matrix. The safety analyzer is skipped entirely for non-safety categories, so an equipment manual never pays for a hazard screen it does not need. Questions go through a measured retrieval pipeline and every answer cites its document and page.",
-    architecture: [
-      "Frontend: Next.js 16 App Router (Turbopack) + React 19 — Clerk auth, TanStack Query, Recharts analytics, portal multi-format viewer (PDF, plain text, images) + ⌘K command palette.",
-      "API: FastAPI 0.128+ (Python 3.14, uv) with 11 routers (38 endpoints) under /api/v1, Clerk JWT verification via JWKS (PyJWT) with RS256 pinned, JWKS cached and azp validation, URL validation on ingestion, slowapi rate limiting at 120 req/min per IP, Pydantic v2 validation and audit logging.",
-      "Agents: Classifier (Groq gpt-oss-120b ↔ NVIDIA NIM) runs first because its category feeds the rest; Safety Analyzer (Mistral magistral-small ↔ NVIDIA NIM/Groq), Entity Extractor and Summarizer (NVIDIA NIM nemotron-3.5-super-vl-120b-a12b ↔ Groq) run concurrently; Compliance Auditor (Groq ↔ NVIDIA NIM) runs on demand.",
-      "Orchestration: no agent framework. Coordination is hand-written on asyncio.gather() with per-agent error isolation, per-call quota-aware provider failover (disabling thinking tokens on NIM for fast JSON), and a content-addressed Redis cache keyed by SHA-256 + PIPELINE_VERSION. Failure is loud: a degraded section lands on Document.processing_error and metadata.degraded_sections rather than a silent empty result.",
-      "Ingestion: pdfplumber for layout and tables with a Tesseract OCR fallback for pages yielding almost no extractable text (capped at 50 pages/doc at 200 DPI); chunks of ~1000 words with 200 overlap under a hard 4,000-character ceiling, embedded 100 at a time.",
-      "Retrieval: Input filtering and a 1,500-character query cap → Gemini gemini-embedding-001 (768-dim) → pgvector cosine (HNSW) fused with PostgreSQL full-text ts_rank_cd over a STORED GIN tsvector via Reciprocal Rank Fusion (k=60) → over-fetch 20 → ms-marco-MiniLM-L-6-v2 cross-encoder rerank to top 5 → generation streamed over SSE with inline [Document, Page X] citations.",
-      "Data: Supabase PostgreSQL 16 with pgvector HNSW + GIN, Supabase Storage for durable uploads, Upstash Redis caching completed analyses — failed or degraded runs are never cached.",
-      "CI: blocking checks for backend lint (black, isort), pytest unit & PostgreSQL integration suites, deterministic retrieval regression gate, frontend ESLint + Next.js production build, and Docker image validation, with Alembic migrations running before server startup and interrupted-job recovery on restart.",
-      "Evaluation & observability: retrieval and generation are scored separately, because a blended number hides which half failed. Retrieval runs in CI as a blocking gate on a local sentence-transformers model — deterministic, no API keys. Generation quality (faithfulness and relevancy, 0.70 thresholds) is Gemini-judged on demand. LangSmith traces the orchestrator, hybrid search and chat generation end to end.",
+    tech: [
+      "Next.js 16",
+      "React 19",
+      "FastAPI",
+      "Python 3.14",
+      "uv",
+      "PostgreSQL + pgvector",
+      "Supabase",
+      "Upstash Redis",
+      "Clerk Auth",
+      "NVIDIA NIM",
+      "Groq",
+      "Mistral",
+      "Gemini",
+      "Docker",
     ],
-    tradeoffs: [
-      "Chose the weaker PDF library on purpose: PyMuPDF extracts more reliably but is AGPL-3.0, and this project ships MIT — so pdfplumber it was. It then turned out to recover tables that PyMuPDF flattens, and mining regulations are largely tabular, which made the licence-driven choice the better technical one too.",
-      "A 400-row table became a single 14,703-character chunk. Chunk size was configured in words and grouped by sentence, but a Markdown table contains no sentence-ending punctuation, so the whole table emitted as one chunk. gemini-embedding-001 truncates silently past ~2,048 tokens, so most of that table was never indexed and nothing anywhere raised an error. Fix: a hard MAX_CHUNK_CHARS = 4000 applied after sentence grouping.",
-      "Aggregate metrics could not prove the lexical arm was alive. Making the keyword search return nothing left every aggregate retrieval metric unchanged — at a 130-chunk corpus the cross-encoder fully compensated, so a green dashboard could not distinguish working hybrid search from half-dead hybrid search. The suite now carries direct guards that the lexical index returns rows and can tell 30 CFR 75.323 from 75.400.",
-      "Two retry layers multiplied instead of adding. Backoff existed in both the orchestrator and the agent base class; composed, they reached up to nine attempts and minutes of sleep per agent on a single failure. Retry and per-call provider fallback now live in BaseAgent._generate_json and nowhere else.",
-      "Fallback routed around free-tier quota limits: Groq caps around 8K tokens/minute and Mistral quotas can exhaust per-request, so Entity Extractor and Summarizer run primary on NVIDIA NIM (nemotron-3.5-super-vl-120b-a12b with thinking disabled for fast JSON) with Groq fallback, while Classifier, Safety Analyzer, and Compliance Auditor automatically fail over to NVIDIA NIM / Groq when quota-limited.",
+    problem:
+      "Before an inspection, a mine safety officer needs the exact clause behind a checklist item. A compliance reviewer needs to see which requirements an operating procedure covers and where the evidence is missing.",
+    solution:
+      "I built a document pipeline that classifies uploads and runs the relevant checks in parallel. A reviewer can ask a question, open the cited page and compare a procedure with individual clauses. The audit flags gaps for a person to investigate.",
+    decisions: [
+      {
+        title: "Why did a 400-row table disappear from search?",
+        detail:
+          "The splitter looked for sentence endings. A table had none, so it became a single 14,703-character passage. The embedding model silently truncated it. I added a hard limit of 4,000 characters after sentence grouping.",
+      },
+      {
+        title: "How could a broken keyword search still pass CI?",
+        detail:
+          "The reranker compensated for missing keyword results on the small test corpus. I added separate checks that the index returns rows and distinguishes clauses 75.323 and 75.400.",
+      },
+      {
+        title: "Who should retry a failed model call?",
+        detail:
+          "The coordinator and each agent both retried failures. One error could trigger nine attempts. I moved retries and provider fallback into the agent so each call has one retry policy.",
+      },
+      {
+        title: "Why use pdfplumber?",
+        detail:
+          "I wanted a library compatible with the project’s MIT licence. In testing, pdfplumber also preserved rows that PyMuPDF flattened, which matters when a regulation puts limits in a table.",
+      },
+      {
+        title: "What happens when a provider runs out of quota?",
+        detail:
+          "Each agent can switch providers independently. For example, if NVIDIA NIM hits its limit during entity extraction, that task can move to Groq while the other agents continue.",
+      },
     ],
     results:
-      "Two builds, two years apart. The Smart India Hackathon 2023 entry — a team prototype against the Ministry of Coal problem statement — won the National Finale and was recognised by Coal India Limited & CMPDI. This is not that codebase: it is an independent, ground-up rebuild started June 2025 and developed solo since, and none of the 2023 code carried over. Retrieval is scored on every CI run against a labelled golden set of 12 queries over a 130-chunk mining corpus: Hit Rate@5 1.000 (floor 0.90), MRR 1.000 (floor 0.75), Recall@5 0.958 (floor 0.85), nDCG@5 0.968 (floor 0.75) — the gate blocks the build. 91 core pytest tests (39 unit & external-boundary checks, 48 PostgreSQL integration tests, 4 retrieval metric checks — plus 6 corpus retrieval-gate checks and optional RAG evals) span 11 API routers and 38 endpoints — all on pgvector rather than a managed vector database.",
+      "The independent rebuild retrieves relevant passages with 0.958 Recall@5 on a small labelled test set. The test guards against search regressions. It does not measure how often a generated answer is correct or certify compliance.",
     limits: [
       "Database access is synchronous inside async endpoints, so a query blocks the event loop and throughput per worker is bounded.",
-      "The background queue is an in-process asyncio.Queue: queued work does not scale across replicas (startup Postgres advisory locks recover interrupted rows on restart).",
-      "Analysis agents see roughly 15K characters of head and tail rather than the whole document. Retrieval still indexes the full text — the limit applies to the agents only.",
-      "The lexical arm is PostgreSQL full-text search, not true BM25. Everyone claims 'hybrid BM25 + vector'; real BM25 needs an extension like pg_search. Worth being precise about rather than rounding up.",
-      "The retrieval gate runs against a 130-chunk golden corpus. At that scale the metrics are directional — they catch a regression, they are not a claim about production-scale behaviour.",
-      "Lightweight Node.js frontend unit tests cover query cache/in-flight state helpers alongside TypeScript typechecking, ESLint, and a blocking Next.js production build (39 backend unit tests + 48 PostgreSQL integration tests).",
+      "Each server process has its own job queue. Restart recovery picks up interrupted work, but replicas cannot share a queue.",
+      "Agents read about 15,000 characters from the start and end of long documents. Search indexes the full text, so it can find passages the agents missed.",
     ],
     githubUrl: "https://github.com/Iammilansoni/MiningNiti",
     demoUrl: "https://miningniti.vercel.app/",
     demoNote:
       "The backend runs on a free HuggingFace Space that sleeps when idle — a cold first request can take up to a minute.",
-    heroImage: "/miningniti-dashboard.png",
+    heroImage: "/miningniti-dashboard.webp",
   },
   {
     slug: "hatf-lms-early-warning",
     name: "HATF Early Warning",
-    tag: "📄 Scopus-Indexed Paper → Shipped Product · PiCET-2026 (IET Proceedings)",
+    tag: "PiCET 2026 · Accepted paper · Research prototype",
     blurb:
       "Turning a peer-reviewed research paper into a working AI product — early dropout prediction that reaches educators before students disappear.",
     description:
@@ -122,26 +144,47 @@ export const PROJECTS: Project[] = [
       { value: "28.4%", label: "Escalated to Human Review" },
       { value: "11", label: "Models Benchmarked" },
     ],
-    tech: ["PyTorch", "FastAPI", "Next.js 15", "React 19", "TypeScript", "Tailwind CSS v4", "pandas", "scikit-learn", "Streamlit", "pytest", "Docker", "uv", "Render", "Vercel"],
-    problem:
-      "Roughly one in three students who enrol in an online course never finish, and institutions usually notice too late to help. The problem has an awkward shape most tutorials skip: the prediction has to be early to matter, time flows one way so leakage is silent and fatal, the costs are asymmetric (a missed student is real harm, an unnecessary check-in costs five minutes), advisor time is finite, and a risk score without a reason is something no educator can act on, argue with, or overrule.",
-    solution:
-      "A single 59,951-parameter HATF model — multi-scale causal convolutions (kernels 1/3/7), a unidirectional LSTM, masked temporal attention, and prediction-week embeddings — serves every prediction week from one checkpoint. Causality is structural rather than conventional: convolutions are left-padded and the LSTM is unidirectional, so future weeks are physically unreachable, proved by tests that overwrite masked weeks with noise 50×. Monte Carlo Dropout over 30 stochastic passes produces a posterior that escalates uncertain cases to a human instead of guessing, and Platt scaling puts the outputs back on a scale where 0.30 means roughly a 30% chance.",
-    architecture: [
-      "Data: synthetic LMS generator — 500 students, 8 weeks, 7 behavioural archetypes. Behaviour is simulated first and the label sampled from it with real noise, so the task is learnable but never separable. No real student data.",
-      "Features: 25 leakage-free weekly signals across activity, assessment, interaction and timing — every feature at week t computed from weeks ≤ t.",
-      "Model: multi-scale causal CNN → unidirectional LSTM → masked multi-head temporal attention → MC-dropout head (30 passes) on CPU.",
-      "Explanations: occlusion-based sensitivity, shown as raising risk only when model sensitivity and the student's deviation from the cohort agree — so an explanation can never contradict itself.",
-      "API: FastAPI with nine endpoints and OpenAPI docs, deployed on Render. No endpoint performs an action on a student.",
-      "Frontend: Next.js 15 App Router with React Server Components fetching server-side, deployed on Vercel — cohort triage, per-student reasoning, fairness report and model card.",
+    tech: [
+      "PyTorch",
+      "FastAPI",
+      "Next.js 15",
+      "React 19",
+      "TypeScript",
+      "pandas",
+      "scikit-learn",
+      "pytest",
+      "Docker",
+      "uv",
+      "Render",
+      "Vercel",
     ],
-    tradeoffs: [
-      "Published the baseline table even though the proposed model loses: eleven models trained under identical conditions, and HATF finishes last on the demo cohort. The whole table sits inside the noise (0.030 AUC spread against ±0.05 intervals on 82 test students), and it still ships — because at statistically indistinguishable accuracy it is the only model that also produces the attention, uncertainty and window-usage the explanation layer is built on. A product reason, not a metric one.",
-      "F2-optimal threshold with a 40% flag-rate cap over plain accuracy: missing a struggling student is a worse error than an unnecessary check-in, but a model that flags most of the cohort has produced a spreadsheet nobody opens, not a signal.",
-      "Reported a negative result rather than burying it: the in-batch demographic-parity regulariser moved every held-out fairness gap by exactly 0.0000, making it a free no-op rather than a trade-off. Attention also came out effectively uniform, so the system detects that condition and says the model draws on history evenly instead of highlighting the top bars of a flat distribution.",
+    problem:
+      "By the end of an eight-week course, there is little time to help someone who has fallen behind. In week two an advisor has time to act, but very little evidence to go on.",
+    solution:
+      "I built a dashboard that lets an advisor pick a week, check which behaviours contributed to a risk score and see where the model is uncertain. I used simulated activity so anyone can explore the workflow without seeing student records.",
+    decisions: [
+      {
+        title: "Why keep a model that finished last?",
+        detail:
+          "All 11 models fell within 0.030 ROC-AUC on just 82 test students. That gap was smaller than the uncertainty in the scores. I kept HATF because it could also show advisors how uncertain each prediction was.",
+      },
+      {
+        title: "How many alerts can an advisor use?",
+        detail:
+          "I chose a threshold that flagged at most 40% of the validation group. In week two of the separate test group it flagged 44 of 82 students. The threshold alone cannot guarantee a manageable queue.",
+      },
+      {
+        title: "Did the fairness adjustment work?",
+        detail:
+          "Switching off the regulariser changed the measured fairness gaps by 0.0000 on held-out synthetic data. I published the result so readers can see the limits of this experiment.",
+      },
     ],
     results:
-      "ROC-AUC rises from 0.789 at week 2 to 0.876 by week 8 (pooled 0.845, 95% CI 0.751–0.924) on held-out test students, with expected calibration error of 0.038 and 28.4% of predictions escalated for human review. Counterfactual invariance measures exactly 0.000000 — every sensitive attribute of every test student rewritten and the model re-run, verifying rather than asserting that demographics are excluded. 110 tests, a 240 KB checkpoint that trains on a laptop CPU, and the full API and dashboard live in production.",
+      "In week two, the model flagged 44 of the 82 simulated students in the test group. It caught 23 of the 28 who would leave, missed five and raised 21 false alarms. That’s why the dashboard shows the behaviour behind each alert for an advisor to check.",
+    limits: [
+      "The demo uses synthetic data. Its results cannot tell us whether an intervention will help real students.",
+      "Only 82 students were held out for testing. The scores are too close to call a clear winner among the eleven models.",
+    ],
     githubUrl: "https://github.com/Iammilansoni/hatf-lms-early-warning-poc",
     demoUrl: "https://hatf-lms-early-warning-poc.vercel.app/",
     research: {
@@ -150,7 +193,7 @@ export const PROJECTS: Project[] = [
       authors:
         "Pradeep Jha, Manju Mathur, Abhay Purohit, Milan Soni, Avadhi Singhal, Abhilash Joshi — Department of CSE, Global Institute of Technology, Jaipur",
       venue:
-        "8th Parul University International Conference on Engineering & Technology (PiCET-2026), 1–2 May 2026 · IET Conference Proceedings (Scopus indexed)",
+        "8th Parul University International Conference on Engineering & Technology (PiCET-2026), 1–2 May 2026 · IET Conference Proceedings",
       paperId: "PU/PiCET26/COP/327",
       status: "Accepted · in press",
       paperUrl:
@@ -158,7 +201,7 @@ export const PROJECTS: Project[] = [
       certificateUrl:
         "https://drive.google.com/file/d/1TbxYA73JiKCRnVgqTIqLMfLdVtKWDX_l/view?usp=sharing",
       relationship:
-        "The paper evaluates HATF on three real LMS datasets totalling 7,935 students across 45 courses, reporting F1 94.2% and AUC 96.1%. This implementation runs on synthetic data and reports its own, independently measured numbers — the two are not comparable, and nothing here reproduces the paper's results. What it adds is the other half of the job: the explanation layer, the uncertainty escalation, the fairness audit, and an interface a non-ML educator can actually use.",
+        "The study used three learning management datasets covering 7,935 students in 45 courses. I built the dashboard separately with synthetic data. All scores on this page come from the demo.",
     },
   },
   {
@@ -168,67 +211,58 @@ export const PROJECTS: Project[] = [
     blurb:
       "Natural-Language to Validated API Request Router — routing plain-English requests into OpenAPI-validated endpoints across 20+ providers with PostgreSQL RLS.",
     description:
-      "An async FastAPI platform that turns plain-English requests (e.g. 'refund order 8820') into schema-validated REST API calls across 20+ LLM and embedding providers using pgvector HNSW retrieval, deterministic extraction rules + local Ollama fallback, and PostgreSQL Row-Level Security.",
+      "A developer testing an integration can type “refund order 8820” to find the right endpoint. A QA engineer can inspect the proposed request body, see where each value came from and catch missing fields before calling the API.",
     metrics: [
-      { value: "80% / 97%", label: "Top-1 / Top-3 (180-Query CI)" },
-      { value: "98%", label: "Slot Precision (55 → 1 Errors)" },
-      { value: "94", label: "Pytest Tests (43 RLS Endpoints)" },
+      { value: "80% / 96.7%", label: "Top 1 / Top 3 · Live API" },
+      { value: "98.4%", label: "Extraction precision" },
+      { value: "94", label: "pytest tests · unit, API and database" },
     ],
-    tech: ["FastAPI", "PostgreSQL + pgvector", "PostgreSQL RLS", "SQLAlchemy 2.0", "Pydantic v2", "Celery", "Redis", "Next.js", "Ollama", "Docker", "pytest"],
+    tech: [
+      "FastAPI",
+      "PostgreSQL + pgvector",
+      "PostgreSQL RLS",
+      "SQLAlchemy 2.0",
+      "Pydantic v2",
+      "Celery",
+      "Redis",
+      "Next.js",
+      "Ollama",
+      "Docker",
+      "pytest",
+    ],
     problem:
-      "Mapping free-form natural-language instructions into executable REST calls frequently breaks in production: embeddings return plausible wrong routes, LLMs invent ungrounded parameter values, and multi-tenant workspaces leak template state without database-level enforcement.",
+      "A request to reset a password can look almost identical to one confirming the reset. Picking the wrong endpoint or guessing a missing value can turn a plausible match into a bad API call.",
     solution:
-      "Engineered a schema-validated NL-to-API router with pgvector HNSW retrieval over OpenAPI endpoint specs, rule + local Ollama slot extraction with Pydantic validation cutting invented parameter values from 55 to 1 per 100 requests (98% precision), and PostgreSQL Row-Level Security enforcing tenant boundaries across 43 tested endpoints.",
-    architecture: [
-      "API & Schema Engine: Async FastAPI with SQLAlchemy 2.0, Pydantic v2 strict parameter validation, and Celery + Redis background processing.",
-      "Retrieval: pgvector HNSW cosine search across 20+ supported LLM and embedding providers with a 180-query CI evaluation gate.",
-      "Slot Extraction & Guardrails: Schema-driven rule extraction + local Ollama fallback ensuring ungrounded values drop from 55 to 1 per 100 requests (98% precision).",
-      "Multi-Tenant Security: PostgreSQL Row-Level Security (RLS) policies + owner-scoped queries verified by a 43-endpoint cross-user tenancy test suite.",
-      "Testing & Frontend: 94 pytest tests (50 unit, 28 API, 16 PostgreSQL integration) paired with a Next.js workspace UI.",
-    ],
-    tradeoffs: [
-      "Ablated off cross-encoder reranking after benchmarking: adding a cross-encoder degraded short-command API routing compared to dense pgvector max-pooling, so disabling it lifted top-1 accuracy from 59% to 80% (97% top-3) on the 180-query CI gate.",
-      "pgvector HNSW + PostgreSQL RLS over a separate Redis vector store: consolidating vectors and tenant policies in PostgreSQL eliminated dual-store synchronization bugs across 43 RLS-protected endpoints.",
-      "Rules + local Ollama fallback before cloud LLMs: deterministic schema rules handle structured fields reliably, leaving zero room for invented IDs or ungrounded defaults.",
+      "I separated endpoint selection from parameter extraction so I could test each failure independently. The router searches only the user’s templates and validates each extracted field against the API schema.",
+    decisions: [
+      {
+        title: "Why leave the reranker off?",
+        detail:
+          "The extra model looked useful against a weak baseline. When I compared it with dense search on the same 180 requests, it pushed the correct API down the list for short commands. Removing it also saves a model call.",
+      },
+      {
+        title: "Where should tenant isolation live?",
+        detail:
+          "I kept vectors and ownership rules together in PostgreSQL. Row-level security adds a second check if an application query misses its owner filter, and there’s no separate vector store to keep in sync.",
+      },
+      {
+        title: "When does a request need a language model?",
+        detail:
+          "Order IDs and amounts are often explicit. I try schema rules first and call a model for harder fields. That lets 42% of the extraction benchmark skip the model entirely.",
+      },
     ],
     results:
-      "Raised top-1 API routing accuracy from 59% to 80% (97% top-3) on a 180-query CI gate after ablating a degrading reranker; cut ungrounded parameter values from 55 to 1 per 100 requests (98% precision); verified multi-tenant isolation across 43 RLS endpoints and 94 pytest tests (50 unit, 28 API, 16 PostgreSQL integration) across 20+ providers.",
+      "In an HTTP test with 180 queries, the right endpoint ranked first 80% of the time. Showing the first three options put it within reach 96.7% of the time. A shortlist gives the developer a way to catch a near miss.",
+    limits: [
+      "The offline test covers 20 API templates. A larger catalogue with similar operations needs its own benchmark.",
+      "A request can pass a schema check and still target the wrong order. The developer needs to confirm the action and values.",
+    ],
     githubUrl: "https://github.com/Iammilansoni/NLPForge",
     demoNote:
-      "Full stack runs locally via docker compose up (Ollama + PostgreSQL/pgvector, zero API keys required); architecture, CI gates, and 13 product screenshots are documented in the repository.",
-    heroImage: "/nlpforge-ui.png",
-  },
-  {
-    slug: "finsageai360",
-    name: "FinSageAI360",
-    tag: "Enterprise Internship · Private Codebase (OBG Outsourcing)",
-    blurb:
-      "Real-time financial intelligence dashboard built during my Full Stack Developer Internship at OBG Outsourcing.",
-    description:
-      "A multi-tenant SaaS that ingests accounting feeds, normalises them, and surfaces AI-generated cashflow, risk, and anomaly insights.",
-    metrics: [
-      { value: "JWT + RBAC", label: "Multi-Tenant Isolation" },
-      { value: "Ledger", label: "Anomaly Validation" },
-      { value: "MongoDB", label: "Express.js REST API" },
-    ],
-    tech: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT", "RBAC"],
-    problem:
-      "Mid-market finance teams patch reports together in spreadsheets, losing days every month and missing anomalies entirely.",
-    solution:
-      "Built JWT-authenticated REST APIs (Node.js/Express/MongoDB) with granular RBAC for multi-tenant ledger isolation and automated anomaly-validation checks over normalised financial feeds.",
-    architecture: [
-      "Multi-tenant data model on MongoDB with Express.js REST APIs",
-      "Stream ingestion of accounting feeds",
-      "Automated validation checks for cashflow and ledger anomalies",
-      "Role-based React.js dashboards with audit trails",
-    ],
-    results:
-      "Delivered multi-tenant RBAC ledger isolation and automated financial close validation checks replacing manual spreadsheet checks.",
-    demoNote:
-      "Proprietary software built during my Full Stack Developer Internship at OBG Outsourcing Pvt. Ltd. — source code and internal deployment remain private to the company.",
+      "Run locally with Docker Compose and Ollama. Setup instructions are in the repository.",
+    heroImage: "/nlpforge-ui.webp",
   },
 ];
-
 
 export const EXPERIENCE = [
   {
@@ -247,7 +281,7 @@ export const EXPERIENCE = [
     period: "May – Jul 2025",
     location: "Jaipur",
     highlights: [
-      "Built JWT-authenticated REST APIs (Node.js/Express/MongoDB) with granular RBAC for multi-tenant ledger isolation in FinSageAI360",
+      "Built JWT-authenticated REST APIs (Node.js/Express/MongoDB) with granular RBAC for multi-tenant ledger isolation at OBG Outsourcing",
       "Implemented automated financial anomaly-validation checks and interactive React.js reconciliation dashboards",
     ],
   },
@@ -270,7 +304,7 @@ export const EXPERIENCE = [
       "Authored 7 merged PRs in the 91k★ open-source universal AI gateway (375+ providers, 21,000+ tests), including parsing Claude-format thinking blocks into observed usage telemetry (PR #13969) and enforcing Gemini-Web reasoning/tool schemas to block malformed upstream requests (PR #9397)",
       "Fixed quota reset-window routing strategy prioritization under rate limits (PR #9353) and refactored MITM dynamic imports to eliminate Next.js Turbopack warnings (PR #6366)",
       "Built an accessible 'Configured Only' filter toggle mapping live /api/providers state (168 additions, 9/9 Vitest, PR #6245, v3.8.45) and integrated Claude 5 Sonnet into claude_web with regression coverage (PR #6209, v3.8.45)",
-      "Audited docs across 42 locales passing docs-sync-strict CI (PR #6105, v3.8.44), plus diagnosed a strict-provider system-message ordering regression (PR #6172) with a declarative systemMessageMustBeFirst Zod schema design later adopted by the maintainer into PR #6225",
+      "Translated technical guides and cleaned up 38 localised READMEs (PR #6105, v3.8.44), plus diagnosed a strict-provider system-message ordering regression (PR #6172) with a declarative systemMessageMustBeFirst Zod schema design later adopted by the maintainer into PR #6225",
     ],
   },
   {
@@ -298,13 +332,3 @@ export const STATS = [
   { value: "91k+", label: "Stars · OmniRoute" },
   { value: "3", label: "Software Internships" },
 ] as const;
-
-export const TECH_STACK = {
-  Languages: ["Python", "SQL", "TypeScript", "JavaScript"],
-  Backend: ["FastAPI 0.128", "SQLAlchemy 2.0", "Pydantic v2", "uv", "REST APIs", "JWT", "Clerk Auth", "RBAC", "Node.js", "Express.js", "GraphQL", "Microservices"],
-  "AI / ML": ["LangChain", "LangGraph", "Google ADK", "RAG Pipelines", "Hybrid Search (Vector + Full-Text)", "Reciprocal Rank Fusion", "Cross-Encoder Reranking", "FlashRank", "Ollama", "AI Agents", "Prompt Engineering", "Retrieval Evaluation (Hit Rate / MRR / nDCG)", "pgvector"],
-  "LLM Providers": ["NVIDIA NIM (Nemotron 3.5 Super VL)", "Groq (gpt-oss-120b)", "Mistral (magistral-small)", "Google Gemini", "OpenAI", "Anthropic", "DeepSeek", "HuggingFace"],
-  Databases: ["PostgreSQL + pgvector", "Supabase", "Redis Stack 7.2 (HNSW)", "Upstash Redis", "MongoDB", "Prisma ORM"],
-  "Cloud / DevOps": ["Docker Compose", "GitHub Actions CI/CD", "Vercel", "HuggingFace Spaces", "Linux", "Git"],
-  Frontend: ["React 19", "Next.js 16", "Redux", "Tailwind CSS v4", "Framer Motion", "Recharts", "Radix UI / shadcn"],
-} as const;

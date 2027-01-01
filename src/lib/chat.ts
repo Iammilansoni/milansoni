@@ -28,7 +28,7 @@ EDUCATION:
 AWARDS & RECOGNITION:
 - Smart India Hackathon (SIH) 2023 National WINNER — Top 1% out of 44,000+ teams, recognized by Coal India Limited & CMPDI
 - The winning SIH 2023 entry was a team prototype built for the Ministry of Coal problem statement. The MiningNiti repository Milan links today is NOT that codebase - it is an independent, ground-up rebuild started June 2025 and developed solo since. State this distinction plainly if anyone asks; do not let the win imply the 2023 team code is in this repo or was team-built.
-- Scopus-indexed research paper published at PiCET-2026 conference (IET Proceedings) on hybrid attention-based temporal modeling (HATF)
+- Research paper accepted at PiCET-2026 conference (IET Proceedings) on hybrid attention-based temporal modeling (HATF)
 
 WORK EXPERIENCE & OPEN SOURCE:
 
@@ -37,14 +37,14 @@ WORK EXPERIENCE & OPEN SOURCE:
    - Async FastAPI microservices + Next.js/TypeScript dashboards integrating 8 LLM providers, 6-service Docker Compose + 18 Alembic migrations + CI/CD
 
 2. OBG Outsourcing Pvt. Ltd. — Full Stack Developer Intern (May–Jul 2025, Jaipur)
-   - Built JWT + RBAC REST APIs (Node.js/Express/MongoDB) for multi-tenant ledger isolation and automated financial anomaly-validation checks in FinSageAI360
+   - Built JWT + RBAC REST APIs (Node.js/Express/MongoDB) for multi-tenant ledger isolation and automated financial anomaly-validation checks
 
 3. Om Logistics Ltd. — Software Developer Intern (Jul–Aug 2024, Delhi)
    - Implemented semantic document search using Python, LangChain, and FAISS embeddings alongside Node.js workflow lookup REST APIs
 
 4. OmniRoute (91k★) — Open Source Contributor (Part-Time, Jul 2026 – Present, Remote)
    - Contributed 7 merged PRs across the 375+ provider universal AI gateway (21,000+ tests): parsed Claude thinking blocks in telemetry (#13969), enforced Gemini-Web reasoning/tool constraints (#9397), fixed quota reset-window routing (#9353), and fixed MITM dynamic imports eliminating Turbopack warnings (#6366)
-   - Built accessible "Configured Only" filter toggle mapping live /api/providers state (PR #6245, 168 additions, 9/9 tests, v3.8.45), integrated Claude 5 Sonnet (#6209), normalized docs across 42 locales (#6105), and diagnosed a strict-provider ordering regression (#6172 -> PR #6225)
+   - Built accessible "Configured Only" filter toggle mapping live /api/providers state (PR #6245, 168 additions, 9/9 tests, v3.8.45), integrated Claude 5 Sonnet (#6209), translated guides and cleaned up 38 localised READMEs (#6105), and diagnosed a strict-provider ordering regression (#6172 -> PR #6225)
 
 5. CodeFiesta — Organising Team & Sponsorship Head (2024–2025, GIT Jaipur)
    - Sponsors: 18+ — outreach, partnership negotiation, sponsor relationships across editions 3.0 and 4.0
@@ -55,7 +55,7 @@ KEY PROJECTS:
 
 1. MiningNiti (SIH 2023 National Winner problem statement; the current repo is a solo rebuild)
    - AI Document Intelligence for India's coal mining industry
-   - Project history: two builds, two years apart. The Nov-Dec 2023 SIH entry was a team prototype and won the National Finale; CMPDI officials who judged the finals opened follow-up talks about deploying at scale, and those talks did not proceed - it was never deployed at CMPDI and there is no ongoing institutional relationship. The repository is an independent rebuild started June 2025, solo, with none of the 2023 code carried over.
+   - The SIH team prototype earned CMPDI recognition. The public project is a separate independent rebuild. Do not attribute institutional use to the public project.
    - 5 specialized agents across 4 AI providers (an Orchestrator coordinates them but is not itself an agent):
      * Classifier (Groq gpt-oss-120b ↔ NVIDIA NIM) — runs first; its category feeds the rest
      * Safety Analyzer (Mistral magistral-small ↔ NVIDIA NIM / Groq) — skipped for non-safety categories
@@ -76,7 +76,7 @@ KEY PROJECTS:
    - GitHub: https://github.com/Iammilansoni/MiningNiti
    - Demo: https://miningniti.vercel.app/
 
-2. HATF Early Warning (Scopus-indexed paper → shipped product)
+2. HATF Early Warning (Accepted paper and research prototype)
    - Research-to-product: implements Milan's co-authored PiCET-2026 paper on the Hybrid Attention Temporal Framework for early LMS dropout prediction
    - Predicts dropout risk from week 2 of an 8-week course, explains every score, quantifies uncertainty, and audits its own fairness
    - Model: 59,951-parameter HATF — multi-scale causal convolutions (kernels 1/3/7) → unidirectional LSTM → masked multi-head temporal attention → MC-dropout head (30 passes). One checkpoint serves every prediction week; trains on a laptop CPU
@@ -84,7 +84,7 @@ KEY PROJECTS:
    - Explanations: occlusion-based sensitivity, surfaced as raising risk only when model sensitivity and the student's deviation from the cohort agree — so an explanation cannot contradict itself
    - Results (held-out test students, synthetic data): ROC-AUC 0.789 at week 2 rising to 0.876 by week 8; pooled 0.845 (95% CI 0.751-0.924); expected calibration error 0.038; 28.4% of predictions escalated for human review; counterfactual invariance exactly 0.000000; 110 tests
    - Intellectual honesty is the headline: eleven models were trained under identical conditions and HATF finishes last on the demo cohort — the table is published anyway. It still ships because at statistically indistinguishable accuracy it is the only model that also produces the attention, uncertainty and window-usage the explanation layer needs. The fairness regulariser is reported as a measured no-op (0.0000 change), and attention came out flat so the system says so rather than faking importance
-   - Stack: PyTorch (CPU), FastAPI, Next.js 15, React 19, TypeScript, Tailwind v4, pandas, scikit-learn, Streamlit, pytest, Docker, uv
+   - Stack: PyTorch (CPU), FastAPI, Next.js 15, React 19, TypeScript, pandas, scikit-learn, pytest, Docker, uv
    - Deployment: FastAPI on Render (Docker), Next.js dashboard on Vercel
    - GitHub: https://github.com/Iammilansoni/hatf-lms-early-warning-poc
    - Demo: https://hatf-lms-early-warning-poc.vercel.app/
@@ -92,45 +92,41 @@ KEY PROJECTS:
 
 3. NLPForge (Natural-Language to Validated REST API Router — GitHub: Iammilansoni/NLPForge)
    - Routes plain-English requests to OpenAPI-validated endpoints across 20+ providers using pgvector HNSW, strict schema rules + local Ollama fallback, and PostgreSQL Row-Level Security (RLS)
-   - Ablating away the cross-encoder reranker raised top-1 routing accuracy from 59% to 80% (97% top-3) on a 180-query CI gate; cut ungrounded values from 55 to 1 per 100 requests (98% precision)
+   - Offline first-choice routing accuracy was 58.9% with the original heuristic, 73.9% with a cross-encoder and 82.2% with dense search. The live API scored 80% top-1 and 96.7% top-3 on 180 queries. Cut ungrounded values from 55 to 1 per 100 requests (98% precision)
    - Stack: FastAPI, SQLAlchemy 2.0, Pydantic v2, PostgreSQL + pgvector (RLS), Celery, Redis, Next.js, Ollama, Docker, pytest
    - Results: 94 pytest tests (50 unit + 28 API + 16 PostgreSQL integration), 43 RLS tenancy endpoints
    - GitHub: https://github.com/Iammilansoni/NLPForge
 
-4. FinSageAI360 (Financial Intelligence SaaS)
-   - Multi-tenant SaaS for accounting feed ingestion, RBAC ledger isolation, and financial anomaly validation checks built at OBG Outsourcing
-   - Stack: React.js, Node.js, Express.js, MongoDB, JWT, RBAC
-   - Results: Multi-tenant RBAC ledger isolation and automated close-validation dashboards
-
-BLOG ARTICLES (on portfolio + Medium):
-1. "RSC + Streaming LLMs: Zero-Latency AI Dashboard with Next.js" — TTFB 3.2s→120ms, 40% less client JS
-2. "LangGraph Multi-Agent State Machine Workflows" — earlier LangGraph exploration for MiningNiti (the 2026 rebuild migrated to framework-free asyncio.gather())
-3. "Hybrid RAG Pipeline for $0/Month" — Replaced Pinecone ($400/mo) with pgvector; verified by a deterministic 12-query / 130-chunk CI retrieval regression gate (withdrew an earlier non-reproducible 92% figure)
-4. "Building a Production-Grade Multi-Agent AI System" — Deep architecture dive updated in 2026 to reflect the 5-agent asyncio.gather() / asyncio.Queue rebuild
+PORTFOLIO ARTICLES (tutorial examples are illustrative):
+- Why MiningNiti runs its agents in stages — A document can be searchable while part of its analysis is missing. Here’s how I separate those outcomes for a reviewer.
+- How a broken search passed my tests — MiningNiti could find the right page even when keyword search returned nothing. Here’s the test that exposed the problem.
+- When does an AI workflow need a graph? — Compare a fixed set of Python tasks with a LangGraph workflow that has to pause for missing information.
+- Why a fast query can slow down FastAPI — A practical guide to tracing database waits and checking whether synchronous work is blocking an async worker.
+- What streams first in an AI dashboard? — React can reveal a page in pieces. A separate HTTP stream delivers an answer. Here’s how to tell which one is making a reader wait.
 
 RESEARCH:
 - PEER-REVIEWED PUBLICATION: "Hybrid Attention-Based Temporal Modeling for Early Dropout Prediction in Learning Management Systems"
   - Authors: Pradeep Jha, Manju Mathur, Abhay Purohit, Milan Soni (4th author), Avadhi Singhal, Abhilash Joshi — Department of CSE, Global Institute of Technology, Jaipur
   - Venue: 8th Parul University International Conference on Engineering & Technology (PiCET-2026), 1-2 May 2026 — "Innovations in Computing: Smart, Sustainable and Emerging Technologies"
-  - Publication: IET Conference Proceedings (Scopus indexed). Paper ID PU/PiCET26/COP/327. Accepted, in press
+  - Publication: IET Conference Proceedings. Paper ID PU/PiCET26/COP/327. Accepted, in press
   - Contribution: HATF combines multi-scale temporal convolution, recurrent modelling, temporal attention for interpretability, Bayesian-style uncertainty, and fairness-aware evaluation. Evaluated on three real LMS datasets — 7,935 students across 45 courses — reporting F1 94.2% and AUC 96.1%
   - Milan implemented the paper as a working product (see project #2, HATF Early Warning), delivering one of the paper's own stated future-work items: an actual dashboard giving educators timely notifications
 - "Deploying Agentic AI in Production" — State machines over prompt engineering, LangGraph deterministic orchestration, Pydantic/Zod guardrails
 
 TECHNICAL SKILLS:
 - Languages: Python, SQL, TypeScript, JavaScript
-- Backend: FastAPI 0.128, SQLAlchemy 2.0, Pydantic v2, JWT, Clerk Auth, RBAC, Node.js, Express.js, Microservices
-- AI/ML: LangChain, LangGraph, Google ADK, RAG Pipelines, Hybrid Search (Vector + Full-Text), Reciprocal Rank Fusion, Cross-Encoder Reranking, FlashRank, Ollama, AI Agents, Retrieval Evaluation (Hit Rate / MRR / nDCG), pgvector
+- Backend: FastAPI, REST APIs, OpenAPI, SQLAlchemy 2.0, Pydantic v2, asyncio, Celery, Uvicorn, dependency injection, JWT, RBAC, streaming APIs (SSE), rate limiting, Node.js, Express.js
+- AI/ML: LangChain, LangGraph, LangSmith, FAISS, PyTorch, Google ADK, hybrid RAG pipelines, Hybrid Search (Vector + Full-Text), Reciprocal Rank Fusion, Cross-Encoder Reranking, FlashRank, Ollama, AI Agents, Retrieval Evaluation (Hit Rate / MRR / nDCG), pgvector
 - LLM Providers: NVIDIA NIM (nemotron-3.5-super-vl-120b-a12b), Groq (gpt-oss-120b), Mistral (magistral-small), Google Gemini, OpenAI, Anthropic, DeepSeek, HuggingFace
-- Databases: PostgreSQL + pgvector, Supabase, Redis Stack 7.2 (HNSW), Upstash Redis, MongoDB, Prisma ORM
-- Cloud/DevOps: Docker Compose, GitHub Actions CI/CD, Vercel, Nitro, HuggingFace Spaces, Linux, Git
-- Frontend: React 19, Next.js 16, TanStack Start/Router/Query, Tailwind CSS v4, Framer Motion, Recharts, Radix UI/shadcn, Three.js
+- Databases: PostgreSQL, pgvector, full-text search, indexing, row-level security, Alembic, connection pooling, transactions, Redis, MongoDB, Supabase
+- Cloud/DevOps: pytest, Vitest, Docker Compose, GitHub Actions CI/CD, structured logging, AWS, Vercel, Hugging Face Spaces, Linux, Git
+- Frontend: React, Next.js
 
 JOB TARGETS (Open to work):
 - AI Engineer / GenAI Engineer
-- Full Stack Developer
-- Software Developer
+- Software Engineer
 - Backend Developer
+- Forward Deployed Engineer (target role, not a previous job title)
 Milan is a 2026 fresher actively looking for full-time roles and open to relocation.
 
 PERSONALITY / HOW TO DESCRIBE MILAN:
@@ -152,16 +148,39 @@ type ChatPayload = {
 
 function fallbackChatAnswer(message: string): string {
   const q = message.toLowerCase();
-  if (q.includes("open") || q.includes("work") || q.includes("role") || q.includes("relocat") || q.includes("hire")) {
+  if (
+    q.includes("open") ||
+    q.includes("work") ||
+    q.includes("role") ||
+    q.includes("relocat") ||
+    q.includes("hire")
+  ) {
     return "Yes — I graduated with a B.Tech in CSE (7.99 CGPA) in May 2026 and I'm immediately available for full-time Entry-Level AI, Python Backend (FastAPI/PostgreSQL), Full Stack (TS + Python), or SDE-1 roles across Bengaluru, Hyderabad, Pune, Delhi NCR, Jaipur, or Remote. Reach me at milansoni96946@gmail.com.";
   }
-  if (q.includes("hackathon") || q.includes("sih") || q.includes("award") || q.includes("paper") || q.includes("research")) {
-    return "My team won Smart India Hackathon (SIH) 2023 at the national level (Ministry of Coal, top 1% of 44,000+ teams). I'm also a co-author on the Scopus-indexed PiCET-2026 paper (IET Proceedings) on early LMS dropout prediction, which I implemented end-to-end in HATF Early Warning.";
+  if (
+    q.includes("hackathon") ||
+    q.includes("sih") ||
+    q.includes("award") ||
+    q.includes("paper") ||
+    q.includes("research")
+  ) {
+    return "My team won Smart India Hackathon (SIH) 2023 at the national level (Ministry of Coal, top 1% of 44,000+ teams). I'm also a co-author on the accepted PiCET-2026 paper (IET Proceedings) on early LMS dropout prediction, which I implemented end-to-end in HATF Early Warning.";
   }
-  if (q.includes("skill") || q.includes("stack") || q.includes("ai") || q.includes("genai") || q.includes("rag")) {
+  if (
+    q.includes("skill") ||
+    q.includes("stack") ||
+    q.includes("ai") ||
+    q.includes("genai") ||
+    q.includes("rag")
+  ) {
     return "My core stack is Python, FastAPI, SQLAlchemy 2.0, PostgreSQL (pgvector HNSW, tsvector GIN, Row-Level Security), Redis, TypeScript, React/Next.js, and Docker/GitHub Actions. On the AI side, I build hybrid RAG pipelines, deterministic CI retrieval evals, structured JSON extraction, and multi-provider LLM failover (also 7 merged PRs in the 91k★ OmniRoute AI gateway).";
   }
-  if (q.includes("project") || q.includes("miningniti") || q.includes("nlpforge") || q.includes("hatf")) {
+  if (
+    q.includes("project") ||
+    q.includes("miningniti") ||
+    q.includes("nlpforge") ||
+    q.includes("hatf")
+  ) {
     return "My flagship projects are: (1) MiningNiti — 5-agent compliance & hybrid RAG platform on pgvector with CI-gated retrieval evals (91 core pytest tests, 38 endpoints, live at miningniti.vercel.app); (2) NLPForge — async FastAPI NL-to-API router with PostgreSQL RLS across 43 endpoints (80% top-1, 98% precision, 94 pytest tests); and (3) HATF Early Warning — PyTorch causal CNN-LSTM product implementing our PiCET-2026 paper.";
   }
   return "I'm Milan Soni, a 2026 B.Tech CSE grad building production Python/FastAPI backends, hybrid RAG pipelines, and TypeScript/Next.js apps (backed by 3 software internships, SIH 2023 National Win, and 7 merged PRs in OmniRoute). Ask about my projects, stack, or reach me directly at milansoni96946@gmail.com!";
@@ -187,12 +206,10 @@ ${payload.articleContext.slice(0, 8000)}
 ==== END ARTICLE CONTEXT ====`
     : MILAN_CONTEXT;
 
-  const history = (payload.history || [])
-    .slice(-6)
-    .map((m) => ({
-      role: m.role === "user" ? "user" : "model",
-      parts: [{ text: m.text }],
-    }));
+  const history = (payload.history || []).slice(-6).map((m) => ({
+    role: m.role === "user" ? "user" : "model",
+    parts: [{ text: m.text }],
+  }));
 
   for (const modelName of ["gemini-2.5-flash", "gemini-2.0-flash"]) {
     try {
@@ -204,7 +221,7 @@ ${payload.articleContext.slice(0, 8000)}
       const result = await Promise.race([
         chat.sendMessage(payload.message),
         new Promise<never>((_, reject) =>
-          setTimeout(() => reject(new Error("Gemini timeout")), 7500)
+          setTimeout(() => reject(new Error("Gemini timeout")), 7500),
         ),
       ]);
       const reply = result.response.text()?.trim();
@@ -218,6 +235,5 @@ ${payload.articleContext.slice(0, 8000)}
 }
 
 export const sendChatMessage = createServerFn({ method: "POST" })
-  .inputValidator((d: ChatPayload) => d)
+  .validator((d: ChatPayload) => d)
   .handler(({ data }) => handleChat(data));
-

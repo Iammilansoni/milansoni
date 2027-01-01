@@ -15,7 +15,7 @@ export type Article = {
   readingTime: string;
   categories: string[];
   tags: string[];
-  source: 'local' | 'medium';
+  source: "local" | "medium";
   mediumUrl?: string;
   relatedProjectSlug?: string;
   badges?: { label: string; value: string }[];
@@ -38,7 +38,7 @@ export const getLocalPosts = createServerFn({ method: "GET" }).handler(
         const filePath = path.join(CONTENT_DIR, fileName);
         const fileContent = fs.readFileSync(filePath, "utf-8");
         const { data, content } = matter(fileContent);
-        
+
         const stats = readingTime(content);
 
         return {
@@ -51,7 +51,7 @@ export const getLocalPosts = createServerFn({ method: "GET" }).handler(
           readingTime: stats.text,
           categories: data.categories || [],
           tags: data.tags || [],
-          source: 'local',
+          source: "local",
           relatedProjectSlug: data.relatedProjectSlug,
         };
       });
@@ -61,10 +61,11 @@ export const getLocalPosts = createServerFn({ method: "GET" }).handler(
       console.error("Error reading local posts", e);
       return [];
     }
-  }
+  },
 );
 
 export const getPostBySlug = createServerFn({ method: "GET" })
+  .validator((slug: string) => slug)
   .handler(async ({ data: slug }: { data: string }): Promise<Article | null> => {
     // Check local posts first
     const localPosts = await getLocalPosts({});
@@ -76,13 +77,19 @@ export const getPostBySlug = createServerFn({ method: "GET" })
     const mediumPostsRaw = await fetchMediumPosts({});
     const mediumPost = mediumPostsRaw.find((p) => {
       // create a crude slug from medium title or use part of url
-      const mSlug = p.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+      const mSlug = p.title
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/(^-|-$)/g, "");
       return mSlug === slug;
     });
 
     if (mediumPost) {
       const stats = readingTime(mediumPost.description || "");
-      const mSlug = mediumPost.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+      const mSlug = mediumPost.title
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/(^-|-$)/g, "");
       return {
         slug: mSlug,
         title: mediumPost.title,
@@ -92,7 +99,7 @@ export const getPostBySlug = createServerFn({ method: "GET" })
         readingTime: stats.text,
         categories: mediumPost.categories || [],
         tags: mediumPost.categories || [],
-        source: 'medium',
+        source: "medium",
         mediumUrl: mediumPost.link,
       };
     }
@@ -106,7 +113,10 @@ export const getAllPosts = createServerFn({ method: "GET" }).handler(
     const mediumPostsRaw = await fetchMediumPosts({});
 
     const mediumPosts: Article[] = mediumPostsRaw.map((p) => {
-      const slug = p.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+      const slug = p.title
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/(^-|-$)/g, "");
       const stats = readingTime(p.description || "");
       return {
         slug,
@@ -116,7 +126,7 @@ export const getAllPosts = createServerFn({ method: "GET" }).handler(
         readingTime: stats.text, // medium desc reading time is short, but we don't have full body
         categories: p.categories || [],
         tags: p.categories || [],
-        source: 'medium',
+        source: "medium",
         mediumUrl: p.link,
       };
     });
@@ -127,5 +137,5 @@ export const getAllPosts = createServerFn({ method: "GET" }).handler(
     allPosts.sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
 
     return allPosts;
-  }
+  },
 );

@@ -8,7 +8,7 @@
  |_|  |_|___|_____/_/   \_\_| \_|     |____/ \___/|_| \_|___|     |_|    \___/|_| \_\|_| |_|   \___/|_____|___\___/ 
 ```
 
-**AI Engineer · Full Stack Developer · RAG Specialist**
+**Software Engineer · Backend & AI**
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-milansoni.vercel.app-aurora?style=for-the-badge)](https://milansoni.vercel.app)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-sonimilan-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/sonimilan/)
@@ -17,7 +17,7 @@
 
 ---
 
-# Milan Soni — AI Engineer & Full Stack Developer
+# Milan Soni — Software Engineer · Backend & AI
 
 **Building production RAG pipelines, multi-agent AI systems, and scalable enterprise platforms.**
 
@@ -25,12 +25,12 @@
 
 ## About Me
 
-I'm **Milan Soni**, an AI Engineer and Full Stack Developer. I ship production RAG pipelines, multi-agent orchestration systems, and multi-provider LLM infrastructure.
+I’m **Milan Soni**, a software engineer building Python services, multi-agent systems and evaluations for AI products.
 
 - **SIH 2023 National Winner** — Top 1% out of 44,000+ teams, recognized by Coal India Limited & CMPDI
 - **Open Source Contributor** — 7 PRs merged to OmniRoute (91k+★), 21,000+ tests, across multiple releases
-- **Scopus-Indexed Researcher** — Peer-reviewed paper on hybrid attention-based temporal modeling (PICET-2026, IET Conference Proceedings)
-- **CS Graduate (2026)** — B.Tech CSE from Global Institute of Technology, Jaipur (CGPA: 8.10)
+- **Research co-author** — Peer-reviewed paper on hybrid attention-based temporal modeling (PICET-2026, IET Conference Proceedings)
+- **CS Graduate (2026)** — B.Tech CSE from Global Institute of Technology, Jaipur (CGPA: 7.99)
 
 ---
 
@@ -39,7 +39,7 @@ I'm **Milan Soni**, an AI Engineer and Full Stack Developer. I ship production R
 | Area | What I Do |
 |------|-----------|
 | **AI / LLM Engineering** | Production RAG pipelines with hybrid search, multi-agent orchestration (5 agents, no framework), cross-encoder reranking, CI-gated evaluation harnesses |
-| **Full Stack** | React 19 + TanStack Start frontends, FastAPI async backends, Clerk auth, enterprise RBAC |
+| **Full Stack** | React and Next.js interfaces, FastAPI async backends, Clerk auth, enterprise RBAC |
 | **Data & Infrastructure** | PostgreSQL + pgvector, Redis HNSW indexes, Docker orchestration, $0/month free-tier deployments |
 | **Systems Thinking** | Algorithm design, scalable backend architecture, multi-provider AI orchestration |
 
@@ -52,9 +52,7 @@ I'm **Milan Soni**, an AI Engineer and Full Stack Developer. I ship production R
 > **SIH 2023 National Winner** (Ministry of Coal) | Recognized by Coal India Limited & CMPDI
 > **Independent solo rebuild, June 2025 → present**
 
-A document-intelligence platform for coal mining: four AI agents analyze every uploaded regulation, a fifth audits compliance on demand, and a hybrid-retrieval chat answers questions with page-level citations. Retrieval quality is scored in CI and the score blocks the build.
-
-**Two builds, two years apart.** The SIH 2023 entry was a team prototype and won the National Finale. This is not that codebase — it is an independent, ground-up rebuild started June 2025 and developed solo since, with none of the 2023 code carried over.
+Our team won SIH 2023 for a mining document prototype. I independently rebuilt the platform from June 2025. Safety officers can check requirements against the cited page, and compliance reviewers can compare procedures with regulations clause by clause.
 
 ```
     Document Upload
@@ -88,7 +86,7 @@ An Orchestrator coordinates these five; it is a coordinator, not a sixth agent.
 
 **Quality gate (CI):** Hit Rate@5 1.000 · MRR 1.000 · Recall@5 0.958 · nDCG@5 0.968 — against floors of 0.90 / 0.75 / 0.85 / 0.75 on 12 labelled queries over a 130-chunk corpus.
 
-**Results:** 5 AI agents across 4 providers, 37 REST endpoints, 321 unit tests (262 pytest unit + 59 pillar unittest) and 18 retrieval-metric checks offline (380 collected across unit, PostgreSQL integration, and LLM-eval suites), $0/month infrastructure. No agent framework — orchestration is hand-written on `asyncio.gather()` with per-agent error isolation and per-call quota-aware provider failover.
+**Verification** — 38 endpoints and 91 core pytest tests (39 unit, 48 PostgreSQL integration and 4 metric checks). [CI run 103](https://github.com/Iammilansoni/MiningNiti/actions/runs/48099588435) also ran the retrieval suite.
 
 **Links:** [GitHub](https://github.com/Iammilansoni/MiningNiti) | [Live Demo](https://miningniti.vercel.app/)
 
@@ -106,7 +104,7 @@ An async FastAPI platform that routes plain-English requests to OpenAPI-validate
                           ▼
   ┌─────────────────────────────────────────┐
   │  pgvector HNSW Endpoint Retrieval       │
-  │  (Cross-encoder ablated off: 59% → 80%) │
+  │  Offline dense Hit@1 82.2%              │
   ├─────────────────────────────────────────┤
   │  Schema Rules + Local Ollama Fallback   │
   │  + PostgreSQL RLS Tenant Isolation      │
@@ -118,21 +116,9 @@ An async FastAPI platform that routes plain-English requests to OpenAPI-validate
 
 **Tech:** FastAPI, SQLAlchemy 2.0, Pydantic v2, PostgreSQL + pgvector (RLS), Celery, Redis, Next.js, Ollama, Docker, pytest
 
-**Results:** 80% top-1 / 97% top-3 on 180-query CI gate, 98% precision (ungrounded values 55 → 1 per 100), 43 RLS tenancy endpoints, 229 pytest tests (197 unit + 32 PostgreSQL integration), 20+ providers.
+**Verification** — 80% top-1 and 96.7% top-3 on 180 live API requests. On a separate set of 100 requests, extraction precision reached 98.4% and invented values fell from 55 to 1. The repository includes 94 pytest tests and a separate manual 43-endpoint tenancy check. [CI run 73](https://github.com/Iammilansoni/NLPForge/actions/runs/48083461743) · [Offline timing results](https://github.com/Iammilansoni/NLPForge/blob/ec37e8bfb31f21fa219f7ceae84802ba379cd144/evals/results/BENCHMARK.md)
 
 **Links:** [GitHub](https://github.com/Iammilansoni/NLPForge)
-
----
-
-### FinSageAI360 — AI Financial Intelligence
-
-> Built at OBG Outsourcing
-
-A multi-tenant SaaS that ingests accounting feeds, normalises them, and provides JWT/RBAC ledger isolation and automated financial anomaly-validation checks.
-
-**Tech:** Next.js, Node.js, MongoDB, Prisma, JWT, RBAC
-
-**Scope:** Multi-tenant RBAC ledger isolation and automated financial close validation checks.
 
 ---
 
@@ -141,8 +127,8 @@ A multi-tenant SaaS that ingests accounting feeds, normalises them, and provides
 | Role | Organization | Period | Key Impact |
 |------|--------------|--------|------------|
 | Full Stack Developer Intern | nTheta Works | Oct – Dec 2025 | Internal semantic API-template search (Redis HNSW + FlashRank), async FastAPI, 6-service Docker Compose, 18 Alembic migrations |
-| Full Stack Developer Intern | OBG Outsourcing | May – Jul 2025 | Built JWT/RBAC APIs and automated financial anomaly-validation checks for FinSageAI360 |
-| Software Developer Intern | Om Logistics | Jun – Aug 2024 | Implemented LangChain + FAISS document search and Node.js logistics lookup APIs |
+| Full Stack Developer Intern | OBG Outsourcing | May – Jul 2025 | Built JWT/RBAC APIs and automated financial anomaly-validation checks |
+| Software Developer Intern | Om Logistics | Jul – Aug 2024 | Implemented LangChain + FAISS document search and Node.js logistics lookup APIs |
 | Open Source Contributor (Part-Time) | [OmniRoute](https://github.com/cheaper-inference/OmniRoute) (91k★) | Jul 2026 – Present | Merged logic & UI PRs across 375+ providers (#13969, #9397, #9353, #6366, #6245, #6209) + strict-provider schema design (#6172 -> #6225) |
 
 ---
@@ -163,11 +149,11 @@ Shipped an accessible **"Configured Only"** filter for the provider-rankings das
 
 ### API & Provider Integrations (Claude 5 Sonnet)
 
-Integrated **Claude 5 Sonnet** into the `claude_web` provider registry with a registry regression test, shipping a verified signed commit within hours of the model's release. **PR #6209, v3.8.45.**
+I added Claude 5 Sonnet to the provider registry. The maintainer added regression coverage in [PR #6209](https://github.com/cheaper-inference/OmniRoute/pull/6209).
 
 ### Architecture & CI/CD Pipelines
 
-Audited 9 core docs and ~20 localized READMEs across 42 locales, removing untranslated Portuguese/Chinese prose and correcting stale architecture facts (routing strategies **13→17**, service modules **36→134**). Passed `docs-sync-strict` CI gate — **zero regressions (PR #6105, v3.8.44).**
+Translated documentation and removed stray Portuguese sections from 38 localised READMEs in [PR #6105](https://github.com/cheaper-inference/OmniRoute/pull/6105).
 
 ### Core Backend Schema Design Proposal
 
@@ -198,9 +184,9 @@ milan-vision-labs/
 ├── src/
 │   ├── routes/                  # TanStack Router file-based routes
 │   │   ├── __root.tsx           # Root layout (nav, footer, AI chat, command palette)
-│   │   ├── index.tsx            # Home (Hero + Bento + Projects + Experience + Education + Marquee + Articles + Testimonials + CTA)
+│   │   ├── index.tsx            # Home (Hero, projects, experience, achievements, skills, portrait and writing)
 │   │   ├── about.tsx            # About page with journey timeline
-│   │   ├── work.index.tsx       # Projects listing
+│   │   ├── work.index.tsx       # Redirect to the homepage projects
 │   │   ├── work.$slug.tsx       # Individual project case studies
 │   │   ├── blog.index.tsx       # Blog listing (Medium + local articles)
 │   │   ├── blog.$slug.tsx       # Individual blog post with TOC + code blocks

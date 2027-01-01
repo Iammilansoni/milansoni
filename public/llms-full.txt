@@ -1,4 +1,4 @@
-# Milan Soni — AI Engineer & Full Stack Developer (Full Profile)
+# Milan Soni — Software Engineer · Backend & AI (Full Profile)
 
 > Building production RAG pipelines, multi-agent AI systems, and scalable enterprise platforms.
 > Portfolio: https://milansoni.vercel.app
@@ -9,7 +9,8 @@
 ## Profile
 
 - **Name**: Milan Soni
-- **Role**: AI Engineer & Full Stack Developer
+- **Role**: Software Engineer · Backend & AI
+- **Open to**: Software Engineer, Backend Developer, AI Engineer and Forward Deployed Engineer roles
 - **Location**: Churu, Rajasthan, India (Open to Relocation & Remote across India)
 - **Education**: B.Tech CSE, Global Institute of Technology, Jaipur (CGPA: 7.99, graduated May 2026 · Immediate Joiner)
 - **Email**: milansoni96946@gmail.com
@@ -22,10 +23,10 @@
 
 ## About
 
-Milan Soni is an AI Engineer and Full Stack Developer specializing in transforming complex real-world bottlenecks into intelligent, automated, and beautifully designed software systems.
+Milan Soni builds Python backend services, designs APIs, evaluates AI systems and automates deployments.
 
 - **SIH 2023 National Winner** — Top 1% out of 44,000+ teams, recognized by Coal India Limited & CMPDI
-- **Scopus-Indexed Researcher** — Peer-reviewed paper on hybrid attention-based temporal modeling (PICET-2026, IET Conference Proceedings)
+- **Research co-author** — Peer-reviewed paper on hybrid attention-based temporal modeling (PICET-2026, IET Conference Proceedings)
 - **CS Graduate (2026)** — B.Tech CSE from Global Institute of Technology, Jaipur (CGPA: 7.99)
 - **3 Enterprise Internships + Open Source** — Shipped production systems at nTheta Works, OBG Outsourcing, and Om Logistics + contributed to OmniRoute
 
@@ -36,7 +37,7 @@ Milan Soni is an AI Engineer and Full Stack Developer specializing in transformi
 | Area | What I Do |
 |------|-----------|
 | AI / LLM Engineering | Production RAG pipelines with hybrid search, multi-agent orchestration (5 agents), cross-encoder reranking, evaluation harnesses |
-| Full Stack | React 19 + TanStack Start frontends, FastAPI async backends, Clerk auth, enterprise RBAC |
+| Full Stack | React and Next.js interfaces, FastAPI async backends, Clerk auth, enterprise RBAC |
 | Data & Infrastructure | PostgreSQL + pgvector, Redis HNSW indexes, Docker orchestration, $0/month free-tier deployments |
 | Systems Thinking | Algorithm design, scalable backend architecture, multi-provider AI orchestration |
 
@@ -63,7 +64,7 @@ A document-intelligence platform for coal mining: four AI agents analyze every u
 - (An Orchestrator coordinates these; it is a coordinator, not a sixth agent.)
 
 **Architecture**:
-- Frontend: Next.js 16 App Router (Turbopack) + React 19 — Clerk auth, TanStack Query, Recharts, portal multi-format viewer + ⌘K palette
+- Frontend: Next.js and React dashboard with authentication, analytics and a multi-format document viewer
 - API: FastAPI 0.128+ (Python 3.14, uv), 11 routers (38 endpoints) under /api/v1, Clerk JWT verification via JWKS (PyJWT), slowapi at 120 req/min per IP, Pydantic v2
 - Ingestion: pdfplumber for layout and tables with Tesseract OCR fallback (capped 50 pages/doc at 200 DPI); ~1000-word chunks with 200 overlap under a hard 4,000-character ceiling; embedded 100 at a time
 - Retrieval: 23 prompt-injection guard patterns + 1,500-char query cap -> Gemini gemini-embedding-001 (768-dim) -> pgvector cosine (HNSW) fused with PostgreSQL full-text ts_rank_cd over a STORED GIN tsvector via Reciprocal Rank Fusion (k=60) -> over-fetch 20 -> ms-marco-MiniLM-L-6-v2 cross-encoder rerank to top 5 -> generation streamed over SSE with inline [Document, Page X] citations
@@ -97,7 +98,7 @@ A document-intelligence platform for coal mining: four AI agents analyze every u
 
 ### HATF Early Warning — Research Paper to Shipped Product
 
-> Scopus-indexed publication (PiCET-2026, IET Conference Proceedings) implemented as a working AI product
+> Accepted paper (PiCET-2026, IET Conference Proceedings) implemented as a working AI product
 
 **Problem**: Roughly one in three students who enrol in an online course never finish, and institutions usually notice too late to help. The problem has an awkward shape most tutorials skip: the prediction has to be early to matter, time flows one way so leakage is silent and fatal, the costs are asymmetric (a missed student is real harm, an unnecessary check-in costs five minutes), advisor time is finite, and a risk score without a reason is something no educator can act on, argue with, or overrule.
 
@@ -120,7 +121,7 @@ A document-intelligence platform for coal mining: four AI agents analyze every u
 
 **Note on numbers**: the paper reports F1 94.2% / AUC 96.1% on 7,935 real students across 45 courses. This implementation runs on synthetic data and reports its own independently measured numbers. The two are not comparable and the POC does not reproduce the paper's results.
 
-**Tech**: PyTorch (CPU), FastAPI, Next.js 15, React 19, TypeScript, Tailwind CSS v4, pandas, scikit-learn, Streamlit, pytest, Docker, uv, Render, Vercel
+**Tech**: PyTorch (CPU), FastAPI, Next.js 15, React 19, TypeScript, pandas, scikit-learn, pytest, Docker, uv, Render, Vercel
 
 **Links**: [GitHub](https://github.com/Iammilansoni/hatf-lms-early-warning-poc) | [Live Demo](https://hatf-lms-early-warning-poc.vercel.app/) | [Paper](https://drive.google.com/file/d/11DTgnEqtFGIB-PpX-SKyheMCue5xRe-_/view?usp=sharing)
 
@@ -143,29 +144,9 @@ An async FastAPI platform that routes plain-English instructions (e.g., "refund 
 - Slot Guardrails: Schema rules + local Ollama fallback cutting ungrounded parameter values from 55 to 1 per 100 requests
 - Tenancy: PostgreSQL Row-Level Security (RLS) + owner-scoped queries verified across 43 cross-user endpoints
 
-**Tradeoffs & Results**: Ablating the cross-encoder reranker lifted top-1 routing accuracy from 59% to 80% (97% top-3) on the 180-query CI gate. Cut invented parameter values from 55 to 1 per 100 requests (98% precision). Verified across 94 pytest tests (50 unit + 28 API + 16 PostgreSQL integration).
+**Tradeoffs & Results**: Offline first-choice routing accuracy was 58.9% with the original heuristic, 73.9% with a cross-encoder and 82.2% with dense search. The live API scored 80% top-1 and 96.7% top-3 on 180 queries. Cut invented parameter values from 55 to 1 per 100 requests (98% precision). Verified across 94 pytest tests (50 unit + 28 API + 16 PostgreSQL integration).
 
 **Links**: [GitHub](https://github.com/Iammilansoni/NLPForge)
-
----
-
-### FinSageAI360 — AI Financial Intelligence
-
-> Built at OBG Outsourcing
-
-A multi-tenant SaaS that ingests accounting feeds, normalises them, and provides JWT/RBAC ledger isolation and automated anomaly-validation checks.
-
-**Problem**: Mid-market finance teams patch reports together in spreadsheets and manual reconciliation passes.
-
-**Solution**: A React.js + Node.js/Express platform with JWT auth, granular RBAC, and automated validation checks over normalised ledger data, exposed through interactive analytics dashboards.
-
-**Architecture**:
-- Multi-tenant data model on MongoDB with Express.js REST APIs
-- Stream ingestion of accounting feeds
-- Automated validation layer for cashflow and ledger anomalies
-- Role-based dashboards with audit trails
-
-**Scope**: Multi-tenant RBAC ledger isolation and automated financial close validation checks.
 
 ---
 
@@ -181,7 +162,7 @@ A multi-tenant SaaS that ingests accounting feeds, normalises them, and provides
 
 ### OBG Outsourcing Pvt. Ltd. — Full Stack Developer Intern (May – Jul 2025)
 
-- Built JWT-authenticated REST APIs (Node.js + Express.js + MongoDB) with granular RBAC for multi-tenant ledger isolation in FinSageAI360
+- Built JWT-authenticated REST APIs (Node.js + Express.js + MongoDB) with granular RBAC for multi-tenant ledger isolation
 - Implemented automated anomaly-validation checks and interactive React.js reconciliation dashboards
 
 ---
@@ -209,7 +190,7 @@ Designed and shipped an accessible "Configured Only" filter for the live provide
 Integrated Claude 5 Sonnet into the claude_web provider registry with a verified signed commit and regression test (PR #6209, v3.8.45).
 
 **Architecture & CI/CD Pipelines**:
-Audited 9 core docs and ~20 localized READMEs across 42 locales, fixing untranslated prose and stale architecture facts against the docs-sync-strict CI gate with zero regressions (PR #6105, v3.8.44).
+Translated technical guides and removed unrelated content from 38 localised READMEs (PR #6105).
 
 **Schema Design Proposal**:
 Diagnosed why strict LLM providers (e.g., Xiaomi MiMo) reject requests with HTTP 400 when a memory-injected system message lands at a non-zero array index (PR #6172). Proposed a declarative `systemMessageMustBeFirst` Zod schema flag design adopted by the maintainer into the shipped PR #6225 fix.
@@ -225,63 +206,37 @@ Diagnosed why strict LLM providers (e.g., Xiaomi MiMo) reject requests with HTTP
 
 ## Blog Articles
 
-### RSC + Streaming LLMs: Designing a Zero-Latency AI Dashboard with Next.js Server Actions
+### Why MiningNiti runs its agents in stages
+A document can be searchable while part of its analysis is missing. Here’s how I separate those outcomes for a reviewer.
+https://milansoni.vercel.app/blog/building-multi-agent-ai
 
-React Server Components + chunked streaming for AI dashboards. Instead of the user staring at a spinner for 3-8 seconds, partial HTML arrives progressively — Agent 1's card appears at 1.2s, Agent 2 at 2.1s.
+### How a broken search passed my tests
+MiningNiti could find the right page even when keyword search returned nothing. Here’s the test that exposed the problem.
+https://milansoni.vercel.app/blog/hybrid-rag-pipeline-zero-cost
 
-**Performance**: TTFB dropped from 3.2s to 120ms. Client JS reduced by 40%. Perceived load under 500ms through progressive rendering.
+### When does an AI workflow need a graph?
+Compare a fixed set of Python tasks with a LangGraph workflow that has to pause for missing information.
+https://milansoni.vercel.app/blog/langgraph-multi-agent-state-machine
 
-**Architecture**: Server Component shell (zero client JS) → Server Action (concurrent LLM calls via Vercel AI SDK's createStreamableValue) → Client Component (Framer Motion animations).
+### Why a fast query can slow down FastAPI
+A practical guide to tracing database waits and checking whether synchronous work is blocking an async worker.
+https://milansoni.vercel.app/blog/opentelemetry-fastapi-async-tracing
 
-**Pitfalls covered**: No hooks in server components, mandatory Suspense boundaries, 1MB Server Action body cap, hydration mismatches, uneven framework maturity.
-
-**Tooling**: React Server Components, Next.js App Router, Vercel AI SDK (streamText, createStreamableValue), Groq, NVIDIA NIM, Google Gemini, Framer Motion.
-
-**Related project**: MiningNiti
-
----
-
-### The State Machine Paradigm: Why I Ditched Linear LLM Chains for LangGraph Multi-Agent Workflows
-
-Covers an earlier LangGraph state-machine stage of MiningNiti's five-agent document pipeline (conditional edges, per-agent error isolation, provider fallback routed by token budget). Note: an earlier version quoted 72% → 98.7% completion and 14s → 3.2s latency; those were non-reproducible and withdrawn. In the current 2026 rebuild, agent-framework overhead was removed altogether in favor of hand-written `asyncio.gather()`.
-
----
-
-### Stop Overpaying for Vector DBs: Building a Production-Ready Hybrid RAG Pipeline for $0/Month
-
-Replaced Pinecone ($400/mo) with pgvector on Supabase free tier.
-
-**Architecture**: User Query → PostgreSQL full-text search (ts_rank_cd over GIN tsvector) + Vector Search (pgvector cosine, HNSW) → Reciprocal Rank Fusion (k=60) → over-fetch 20 → cross-encoder reranking (ms-marco-MiniLM-L-6-v2) → Top-5 chunks → LLM generation.
-
-**Key insight**: Reciprocal Rank Fusion (RRF) works on rank positions, not scores. Formula: RRF_score = Σ (weight_i / (k + rank_i)) where k=60. Score-agnostic — doesn't matter if systems return different score ranges.
-
-**Schema**: PostgreSQL with pgvector extension (HNSW index) + a GIN tsvector index for full-text search. The original build used a pg_trgm trigram index and was migrated: trigram similarity scored short queries (e.g. "methane limits?") too low to contribute.
-
-**Results**: $0/month cost. Retrieval scored in CI against a labelled golden set (12 queries, 130-chunk corpus): Hit Rate@5 1.000, MRR 1.000, Recall@5 0.958, nDCG@5 0.968, against floors of 0.90 / 0.75 / 0.85 / 0.75. NOTE: an earlier version of this article reported 92% top-5 accuracy and ~120ms end-to-end latency; those were one-off measurements that could not be reproduced and have been withdrawn.
-
-**Gotchas**: pg_trgm is not BM25 and neither is Postgres full-text search (real BM25 needs an extension like pg_search); trigram similarity collapses on short queries; embedding dimension affects HNSW build time; Supabase free tier has a 50-connection limit; RRF k=60 may need tuning per domain; cross-encoder reranking can fully mask a dead lexical arm, so test retrieval components directly rather than trusting aggregate scores.
-
----
-
-### How I Built a Production-Grade Multi-Agent AI System That Won a National Hackathon
-
-Architecture write-up for MiningNiti, updated in 2026 to match the current shipped rebuild: Classifier runs first (sorting into 4 load-bearing categories: safety, regulatory, equipment, geological), Safety Analyzer / Entity Extractor / Summarizer fan out via `asyncio.gather()`, Compliance Auditor runs on demand, background ingestion uses an in-process `asyncio.Queue` recovered by PostgreSQL advisory locks (rather than Celery), and retrieval quality is enforced by a blocking CI evaluation gate.
-
-**Links**: See the live [MiningNiti case study](https://milansoni.vercel.app/work/miningniti).
-
----
+### What streams first in an AI dashboard?
+React can reveal a page in pieces. A separate HTTP stream delivers an answer. Here’s how to tell which one is making a reader wait.
+https://milansoni.vercel.app/blog/rsc-streaming-llms-nextjs
 
 ## Research
 
 ### Hybrid Attention-Based Temporal Modeling for Early Dropout Prediction in Learning Management Systems
 
-Peer-reviewed conference paper, **Scopus indexed**.
+Peer-reviewed conference paper, **accepted for publication**.
 
 **Authors**: Pradeep Jha, Manju Mathur, Abhay Purohit, **Milan Soni** (4th author), Avadhi Singhal, Abhilash Joshi — Department of Computer Science & Engineering, Global Institute of Technology, Jaipur, Rajasthan, India
 
 **Venue**: 8th Parul University International Conference on Engineering & Technology (PiCET-2026), 1–2 May 2026 — "Innovations in Computing: Smart, Sustainable and Emerging Technologies"
 
-**Publication**: IET Conference Proceedings (Scopus indexed) · Paper ID PU/PiCET26/COP/327 · Accepted, in press
+**Publication**: IET Conference Proceedings · Paper ID PU/PiCET26/COP/327 · Accepted, in press
 
 **Contribution**: Introduces the Hybrid Attention Temporal Framework (HATF), combining multi-scale temporal convolution for short-term behavioural change, recurrent modelling for longer-range dependency, temporal attention for interpretability, Bayesian-style uncertainty, and fairness-aware evaluation. Evaluated on three real LMS datasets totalling 7,935 students across 45 courses, reporting F1 94.2% and AUC 96.1%.
 
@@ -307,12 +262,12 @@ State machines over prompt engineering for production agents.
 
 ```
 Languages       : Python · SQL · TypeScript · JavaScript
-Backend         : FastAPI 0.128 · SQLAlchemy 2.0 · Pydantic v2 · JWT · Clerk Auth · RBAC · Node.js · Express.js · Microservices
-AI / ML         : LangChain · LangGraph · Google ADK · RAG Pipelines · Hybrid Search (Vector + Full-Text) · Cross-Encoder Reranking · FlashRank · Ollama · AI Agents · pgvector
+Backend         : FastAPI · REST APIs · OpenAPI · SQLAlchemy 2.0 · Pydantic v2 · asyncio · Celery · Uvicorn · dependency injection · JWT · RBAC · streaming APIs (SSE) · rate limiting · Node.js · Express.js
+AI / ML         : LangChain · LangGraph · LangSmith · FAISS · PyTorch · Google ADK · Hybrid RAG · Hybrid Search (Vector + Full-Text) · Cross-Encoder Reranking · FlashRank · Ollama · AI Agents · pgvector
 LLM Providers   : NVIDIA NIM (nemotron-3.5-super-vl-120b-a12b) · Groq (gpt-oss-120b) · Mistral (magistral-small) · Google Gemini · OpenAI · Anthropic · DeepSeek · HuggingFace
-Databases       : PostgreSQL + pgvector · Supabase · Redis Stack 7.2 (HNSW) · Upstash Redis · MongoDB · Prisma ORM
-Cloud / DevOps  : Docker Compose · GitHub Actions CI/CD · Vercel · Nitro · HuggingFace Spaces · Linux · Git
-Frontend        : React 19 · Next.js 16 · TanStack Start/Router/Query · Tailwind CSS v4 · Framer Motion · Recharts · Radix UI / shadcn · Three.js
+Databases       : PostgreSQL · pgvector · full-text search · indexing · row-level security · Alembic · connection pooling · transactions · Redis · MongoDB · Supabase
+Cloud / DevOps  : pytest · Vitest · Docker Compose · GitHub Actions CI/CD · structured logging · AWS · Vercel · Hugging Face Spaces · Linux · Git
+Frontend        : React · Next.js
 ```
 
 ---
@@ -330,9 +285,9 @@ This repository (milan-vision-labs) is a production-grade personal portfolio:
 - **Deploy**: Vercel (auto-deploy from main branch)
 
 **Key Features**:
-- Dynamic Hero Section with ambient drifting blobs, noise overlays, scroll-linked parallax
-- Bento Grid Layout with solid backdrops
-- Tech Marquee with infinite scrolling dual-row animation
+- Scroll-driven portrait and career highlights
+- Interactive technology keys linking tools to projects and internships
+- Six engineering categories with diagrams and case studies
 - Command Palette (Cmd+K) for quick navigation
 - Scroll Progress with aurora gradient
 

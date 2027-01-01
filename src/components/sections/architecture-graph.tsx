@@ -1,192 +1,180 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
-  ReactFlow,
-  useNodesState,
-  useEdgesState,
-  Handle,
-  Position,
-  Background,
-} from '@xyflow/react';
-import '@xyflow/react/dist/style.css';
-import { Button } from "@/components/ui/button";
-import { Bot, Database, Globe, Server, Play, Cpu, Layers } from "lucide-react";
-import { Reveal } from "@/components/reveal";
+  FileText,
+  Database,
+  Split,
+  ClipboardCheck,
+  Search,
+  Layers,
+  MessagesSquare,
+  Server,
+  Pause,
+  Play,
+  RotateCcw,
+  ArrowRight,
+} from "lucide-react";
+import { paths } from "./project-pipeline";
+import type { Stage } from "./pipeline";
 
-const CustomNode = ({ data }: any) => {
-  const Icon = data.icon;
-  return (
-    <div className={`px-4 py-3 shadow-md rounded-xl bg-background/80 backdrop-blur-md border border-aurora-1/20 flex items-center gap-3 w-56 ${data.isActive ? 'ring-2 ring-aurora-1 shadow-[0_0_30px_--theme(--color-aurora-1/40)]' : ''} transition-all duration-300`}>
-      <Handle type="target" position={Position.Top} className="w-2 h-2 bg-aurora-1! border-0" />
-      <div className={`p-2 rounded-lg ${data.isActive ? 'bg-aurora-1 text-white' : 'bg-aurora-1/10 text-aurora-1'} transition-colors duration-300`}>
-        {Icon && <Icon className="w-5 h-5" />}
-      </div>
-      <div>
-        <div className="text-xs font-bold text-foreground">{data.label}</div>
-        <div className="text-[10px] text-muted-foreground font-mono leading-tight">{data.subLabel}</div>
-      </div>
-      <Handle type="source" position={Position.Bottom} className="w-2 h-2 bg-aurora-1! border-0" />
-    </div>
-  );
-};
-
-const nodeTypes = {
-  custom: CustomNode,
-};
-
-const initialNodes = [
-  { id: 'frontend', type: 'custom', position: { x: 350, y: 20 }, data: { label: 'Frontend', subLabel: 'Next.js 16 + React 19', icon: Globe, isActive: false } },
-  { id: 'gateway', type: 'custom', position: { x: 350, y: 120 }, data: { label: 'API Gateway', subLabel: 'FastAPI 0.128 + Clerk RS256', icon: Server, isActive: false } },
-  { id: 'orchestrator', type: 'custom', position: { x: 350, y: 220 }, data: { label: 'Async Orchestrator', subLabel: 'Classifier → 3 Parallel', icon: Cpu, isActive: false } },
-  { id: 'db', type: 'custom', position: { x: 50, y: 340 }, data: { label: 'PostgreSQL + pgvector', subLabel: 'HNSW + tsvector GIN', icon: Database, isActive: false } },
-  { id: 'redis', type: 'custom', position: { x: 350, y: 340 }, data: { label: 'Queue & Cache', subLabel: 'asyncio.Queue + Upstash Redis', icon: Layers, isActive: false } },
-  { id: 'gemini', type: 'custom', position: { x: 650, y: 340 }, data: { label: 'Multi-Provider AI', subLabel: 'NIM · Groq · Mistral · Gemini', icon: Bot, isActive: false } },
+const mine: { label: string; stages: Stage[] }[] = [
+  {
+    label: "Process a file",
+    stages: [
+      {
+        name: "Upload",
+        icon: FileText,
+        title: "Save the original",
+        detail:
+          "The Next.js dashboard sends a file to FastAPI. The service verifies the user, stores the file and queues the work so the browser can return before analysis finishes.",
+      },
+      {
+        name: "Index pages",
+        icon: Database,
+        title: "Keep each passage tied to its page",
+        detail:
+          "The worker extracts text and tables, using OCR for scanned pages. PostgreSQL holds the passages, page numbers and vector embeddings used in search.",
+      },
+      {
+        name: "Classify",
+        icon: Split,
+        title: "Choose the checks",
+        detail:
+          "The classifier identifies the kind of document. The coordinator uses that category to decide whether the safety check applies.",
+      },
+      {
+        name: "Analyse",
+        icon: ClipboardCheck,
+        title: "Run independent tasks together",
+        detail:
+          "Entity extraction and summarisation run alongside any safety check. A separate compliance review compares a procedure with selected clauses when a reviewer requests it.",
+      },
+    ],
+  },
+  {
+    label: "Ask a question",
+    stages: [
+      {
+        name: "Question",
+        icon: Server,
+        title: "Check the request",
+        detail:
+          "FastAPI validates the question. The chat service looks for evidence in documents the user is allowed to search.",
+      },
+      {
+        name: "Search",
+        icon: Search,
+        title: "Combine two searches",
+        detail:
+          "PostgreSQL finds matching words and clause numbers. The pgvector extension finds passages with similar meaning. Reciprocal rank fusion combines their positions in both lists.",
+      },
+      {
+        name: "Rerank",
+        icon: Layers,
+        title: "Read the best matches together",
+        detail:
+          "A cross-encoder scores question and passage pairs. Up to five passages from the shortlist supply context to the language model.",
+      },
+      {
+        name: "Answer",
+        icon: MessagesSquare,
+        title: "Send the evidence first",
+        detail:
+          "FastAPI streams source details, then text, then a completion event. The reviewer can open the original page and compare the answer with the clause.",
+      },
+    ],
+  },
 ];
-
-const edgeStyle = { stroke: 'var(--muted-foreground)', strokeWidth: 2, opacity: 0.2 };
-const activeEdgeStyle = { stroke: '#a855f7', strokeWidth: 3, opacity: 1 };
-
-const initialEdges = [
-  { id: 'e-front-gate', source: 'frontend', target: 'gateway', type: 'smoothstep', animated: false, style: edgeStyle },
-  { id: 'e-gate-orch', source: 'gateway', target: 'orchestrator', type: 'smoothstep', animated: false, style: edgeStyle },
-  { id: 'e-orch-db', source: 'orchestrator', target: 'db', type: 'smoothstep', animated: false, style: edgeStyle },
-  { id: 'e-orch-redis', source: 'orchestrator', target: 'redis', type: 'smoothstep', animated: false, style: edgeStyle },
-  { id: 'e-orch-gemini', source: 'orchestrator', target: 'gemini', type: 'smoothstep', animated: false, style: edgeStyle },
-];
-
-export function ArchitectureGraph() {
-  const [nodes, setNodes, onNodesChange] = useNodesState(initialNodes);
-  const [edges, setEdges, onEdgesChange] = useEdgesState(initialEdges);
-  const [isSimulating, setIsSimulating] = useState(false);
-  const [stepText, setStepText] = useState("System idle. Ready for request.");
-
-  const simulate = async () => {
-    if (isSimulating) return;
-    setIsSimulating(true);
-
-    const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
-    const setNodeActive = (id: string, active: boolean) => {
-      setNodes(nds => nds.map(n => n.id === id ? { ...n, data: { ...n.data, isActive: active } } : n));
-    };
-    const setEdgeActive = (id: string, active: boolean) => {
-      setEdges(eds => eds.map(e => e.id === id ? { ...e, animated: active, style: active ? activeEdgeStyle : edgeStyle } : e));
-    };
-
-    // Reset
-    setNodes(initialNodes);
-    setEdges(initialEdges);
-    
-    // Step 1: Frontend sends request
-    setStepText("1. Client uploads document via Next.js frontend...");
-    setNodeActive('frontend', true);
-    await sleep(600);
-    setEdgeActive('e-front-gate', true);
-    await sleep(600);
-    setNodeActive('frontend', false);
-
-    // Step 2: Gateway
-    setStepText("2. FastAPI Gateway verifies Clerk RS256 JWT & routes to Queue...");
-    setNodeActive('gateway', true);
-    setEdgeActive('e-front-gate', false);
-    await sleep(800);
-    setEdgeActive('e-gate-orch', true);
-    await sleep(600);
-    setNodeActive('gateway', false);
-
-    // Step 3: Orchestrator
-    setStepText("3. Classifier runs first, then Safety · Entities · Summary run via gather()...");
-    setNodeActive('orchestrator', true);
-    setEdgeActive('e-gate-orch', false);
-    await sleep(1000);
-
-    // Step 4: Parallel Processing
-    setStepText("4. Agents & RAG query Redis cache, pgvector/GIN & NVIDIA NIM / Groq / Mistral...");
-    setEdgeActive('e-orch-db', true);
-    setEdgeActive('e-orch-redis', true);
-    setEdgeActive('e-orch-gemini', true);
-    await sleep(600);
-    
-    setNodeActive('db', true);
-    setNodeActive('redis', true);
-    setNodeActive('gemini', true);
-    await sleep(1800);
-
-    // Step 5: Compilation
-    setStepText("5. Results compiled and aggregated by Orchestrator...");
-    setNodeActive('db', false);
-    setNodeActive('redis', false);
-    setNodeActive('gemini', false);
-    setEdgeActive('e-orch-db', false);
-    setEdgeActive('e-orch-redis', false);
-    setEdgeActive('e-orch-gemini', false);
-    await sleep(1000);
-    
-    // Step 6: Return
-    setStepText("6. Response streamed back through Gateway to Client.");
-    setNodeActive('orchestrator', false);
-    setNodeActive('gateway', true);
-    setEdgeActive('e-gate-orch', true);
-    await sleep(600);
-    setNodeActive('gateway', false);
-    setEdgeActive('e-gate-orch', false);
-    setNodeActive('frontend', true);
-    setEdgeActive('e-front-gate', true);
-    await sleep(1000);
-
-    // End
-    setStepText("Pipeline execution completed successfully.");
-    setNodeActive('frontend', false);
-    setEdgeActive('e-front-gate', false);
-    setIsSimulating(false);
-  };
-
+const labels: Record<string, string[][]> = {
+  miningniti: [
+    ["FastAPI", "PostgreSQL", "Router", "Async tasks"],
+    ["FastAPI", "pgvector + text", "Cross-encoder", "SSE stream"],
+  ],
+  "nlpforge-tester": [["User request", "API templates", "Field rules + LLM", "Schema checks"]],
+  "hatf-lms-early-warning": [
+    ["Weekly features", "Temporal model", "30 passes", "Advisor dashboard"],
+  ],
+};
+export function ArchitectureGraph({ slug }: { slug: string }) {
+  const [branch, choose] = useState(0);
+  const [step, select] = useState(0);
+  const [playing, play] = useState(false);
+  const options = slug === "miningniti" ? mine : [paths[slug]];
+  const { label, stages } = options[branch];
+  const current = stages[step];
+  const last = step === stages.length - 1;
+  useEffect(() => {
+    if (!playing) return;
+    const timer = setTimeout(() => {
+      if (last) play(false);
+      else select(step + 1);
+    }, 4800);
+    return () => clearTimeout(timer);
+  }, [playing, step, last]);
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-hairline bg-background/50 shadow-2xl">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,var(--tw-gradient-stops))] from-aurora-1/5 via-transparent to-transparent pointer-events-none" />
-      
-      <div className="relative z-10 p-6 md:p-8 flex flex-col h-full">
-        <Reveal>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-widest text-aurora-1 mb-2">Interactive Node Graph</p>
-              <h2 className="font-display text-2xl md:text-3xl text-foreground">
-                MiningNiti Multi-Agent Pipeline.
-              </h2>
-            </div>
-            <div className="flex items-center gap-4 bg-secondary/50 backdrop-blur border border-hairline rounded-full pl-6 pr-2 py-2 w-full md:w-auto">
-              <span className="font-mono text-xs text-muted-foreground mr-4 truncate max-w-[200px] md:max-w-xs">
-                {stepText}
-              </span>
-              <Button 
-                onClick={simulate} 
-                disabled={isSimulating}
-                className="rounded-full gap-2 shrink-0 h-9 px-4 text-xs"
+    <div className="blueprint">
+      <div className="plan-head">
+        <div role="group" aria-label="Workflow">
+          {options.length === 1 ? (
+            <span>{label}</span>
+          ) : (
+            options.map(({ label }, i) => (
+              <button
+                key={label}
+                aria-pressed={i === branch}
+                onClick={() => {
+                  choose(i);
+                  select(0);
+                  play(false);
+                }}
               >
-                {isSimulating ? (
-                  <span className="w-3 h-3 rounded-full border-2 border-primary-foreground border-t-transparent animate-spin" />
-                ) : (
-                  <Play className="w-3 h-3" />
-                )}
-                {isSimulating ? "Simulating..." : "Simulate"}
-              </Button>
-            </div>
-          </div>
-        </Reveal>
-
-        <div className="w-full h-[500px] bg-foreground/[0.03] border border-hairline rounded-2xl overflow-hidden backdrop-blur-sm relative">
-          <ReactFlow
-            nodes={nodes}
-            edges={edges}
-            onNodesChange={onNodesChange}
-            onEdgesChange={onEdgesChange}
-            nodeTypes={nodeTypes}
-            fitView
-            fitViewOptions={{ padding: 0.2 }}
-            proOptions={{ hideAttribution: true }}
-            className="react-flow-glass"
-          >
-            <Background color="var(--muted-foreground)" gap={16} size={1} opacity={0.08} />
-          </ReactFlow>
+                {label}
+              </button>
+            ))
+          )}
         </div>
+        <button
+          onClick={() => {
+            if (last) select(0);
+            play(!playing);
+          }}
+        >
+          {playing ? <Pause size={15} /> : <Play size={15} />}
+          {playing ? "Pause" : "Simulate"}
+        </button>
+      </div>
+      <div className="plan-flow" role="group" aria-label={label}>
+        {stages.map(({ icon: Icon, name }, i) => (
+          <button
+            key={name}
+            onClick={() => {
+              select(i);
+              play(false);
+            }}
+            aria-pressed={i === step}
+            data-done={i < step}
+          >
+            <Icon size={26} strokeWidth={1.6} />
+            <b>{name}</b>
+            <small>{labels[slug][branch][i]}</small>
+            {i < stages.length - 1 && <ArrowRight className="edge" aria-hidden />}
+          </button>
+        ))}
+      </div>
+      <div className="plan-note">
+        <span className="eyebrow">0{step + 1} / 04</span>
+        <div aria-live="polite" key={current.name}>
+          <h3>{current.title}</h3>
+          <p>{current.detail}</p>
+        </div>
+        <button
+          aria-label={last ? "Restart diagram" : "Next component"}
+          onClick={() => {
+            play(false);
+            select(last ? 0 : step + 1);
+          }}
+        >
+          {last ? <RotateCcw /> : <ArrowRight />}
+        </button>
       </div>
     </div>
   );

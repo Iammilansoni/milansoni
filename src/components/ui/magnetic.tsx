@@ -10,13 +10,7 @@ import { motion, useMotionValue, useSpring, useReducedMotion } from "framer-moti
  * re-render. The hover tick sound it used to play is gone with the sound
  * system.
  */
-export function Magnetic({
-  children,
-  strength = 15,
-}: {
-  children: ReactNode;
-  strength?: number;
-}) {
+export function Magnetic({ children, strength = 15 }: { children: ReactNode; strength?: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
 

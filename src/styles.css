@@ -1,6 +1,12 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "./cinema.css";
+@import "./portrait.css";
+@import "./career.css";
+@import "./tool-keys.css";
+@import "./engineering.css";
+@import "./reading.css";
 @plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:is(.dark *));
@@ -17,8 +23,8 @@
 
 @theme inline {
   --font-display: "Instrument Serif", ui-serif, Georgia, serif;
-  --font-sans: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -26,10 +32,6 @@
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 8px);
 
-  /* ── Type scale ───────────────────────────────────────────────────
-     Capped deliberately. A headline that fills the viewport is a demo;
-     a headline set with authority is a portfolio. Hero tops out at
-     6.5rem rather than the previous 13rem. */
   --text-hero: clamp(3.25rem, 1.2rem + 11vw, 13rem);
   --text-hero--line-height: 0.82;
   --text-hero--letter-spacing: -0.045em;
@@ -84,7 +86,7 @@
 }
 
 /* ─────────────────────────────────────────────────────────────────────
-   LIGHT THEME — warm paper, deep ink, one indigo accent.
+   LIGHT THEME — warm paper, deep ink, one teal accent.
    ───────────────────────────────────────────────────────────────────── */
 :root {
   --radius: 0.625rem;
@@ -111,11 +113,11 @@
   --accent: oklch(0.45 0.17 274);
   --accent-foreground: oklch(0.99 0.003 265);
 
-  --destructive: oklch(0.53 0.20 25);
+  --destructive: oklch(0.53 0.2 25);
   --destructive-foreground: oklch(0.99 0 0);
 
-  --border: oklch(0.20 0.015 265 / 0.11);
-  --input: oklch(0.20 0.015 265 / 0.16);
+  --border: oklch(0.2 0.015 265 / 0.11);
+  --input: oklch(0.2 0.015 265 / 0.16);
   --ring: oklch(0.45 0.17 274 / 0.55);
 
   /* Compatibility layer — one hue, three quiet steps. */
@@ -124,11 +126,13 @@
   --aurora-3: oklch(0.44 0.05 265);
 
   --glass: oklch(1 0 0 / 0.66);
-  --hairline: oklch(0.20 0.015 265 / 0.10);
+  --hairline: oklch(0.2 0.015 265 / 0.1);
   --grain-opacity: 0.012;
   --wash-opacity: 0.05;
-  --elevated: 0 1px 2px 0 oklch(0.20 0.015 265 / 0.05), 0 12px 32px -20px oklch(0.20 0.015 265 / 0.18);
-  --elevated-hover: 0 2px 4px 0 oklch(0.20 0.015 265 / 0.07), 0 24px 48px -24px oklch(0.20 0.015 265 / 0.30);
+  --elevated:
+    0 1px 2px 0 oklch(0.2 0.015 265 / 0.05), 0 12px 32px -20px oklch(0.2 0.015 265 / 0.18);
+  --elevated-hover:
+    0 2px 4px 0 oklch(0.2 0.015 265 / 0.07), 0 24px 48px -24px oklch(0.2 0.015 265 / 0.3);
 
   --sidebar: oklch(0.99 0.003 265);
   --sidebar-foreground: oklch(0.24 0.018 265);
@@ -136,7 +140,7 @@
   --sidebar-primary-foreground: oklch(0.99 0.003 265);
   --sidebar-accent: oklch(0.945 0.005 265);
   --sidebar-accent-foreground: oklch(0.24 0.018 265);
-  --sidebar-border: oklch(0.20 0.015 265 / 0.11);
+  --sidebar-border: oklch(0.2 0.015 265 / 0.11);
   --sidebar-ring: oklch(0.45 0.17 274 / 0.55);
 }
 
@@ -149,25 +153,25 @@
   --background: oklch(0.115 0.008 265);
   --foreground: oklch(0.975 0.003 265);
 
-  --card: oklch(0.15 0.010 265);
+  --card: oklch(0.15 0.01 265);
   --card-foreground: oklch(0.975 0.003 265);
-  --popover: oklch(0.145 0.010 265);
+  --popover: oklch(0.145 0.01 265);
   --popover-foreground: oklch(0.975 0.003 265);
 
   --primary: oklch(0.74 0.15 277);
-  --primary-foreground: oklch(0.13 0.010 265);
+  --primary-foreground: oklch(0.13 0.01 265);
 
   --secondary: oklch(0.21 0.012 265);
   --secondary-foreground: oklch(0.96 0.003 265);
 
-  --muted: oklch(0.19 0.010 265);
+  --muted: oklch(0.19 0.01 265);
   /* 7.2:1 on the near-black canvas. */
   --muted-foreground: oklch(0.74 0.012 265);
 
   --accent: oklch(0.74 0.15 277);
-  --accent-foreground: oklch(0.13 0.010 265);
+  --accent-foreground: oklch(0.13 0.01 265);
 
-  --destructive: oklch(0.63 0.20 25);
+  --destructive: oklch(0.63 0.2 25);
   --destructive-foreground: oklch(0.98 0 0);
 
   --border: oklch(1 0 0 / 0.09);
@@ -176,7 +180,7 @@
 
   --aurora-1: oklch(0.74 0.15 277);
   --aurora-2: oklch(0.78 0.08 272);
-  --aurora-3: oklch(0.80 0.04 268);
+  --aurora-3: oklch(0.8 0.04 268);
 
   --glass: oklch(1 0 0 / 0.025);
   --hairline: oklch(1 0 0 / 0.09);
@@ -185,11 +189,11 @@
   --elevated: 0 1px 2px 0 oklch(0 0 0 / 0.3), 0 16px 40px -24px oklch(0 0 0 / 0.5);
   --elevated-hover: 0 2px 4px 0 oklch(0 0 0 / 0.38), 0 28px 56px -28px oklch(0 0 0 / 0.72);
 
-  --sidebar: oklch(0.15 0.010 265);
+  --sidebar: oklch(0.15 0.01 265);
   --sidebar-foreground: oklch(0.96 0.003 265);
   --sidebar-primary: oklch(0.74 0.15 277);
-  --sidebar-primary-foreground: oklch(0.13 0.010 265);
-  --sidebar-accent: oklch(0.19 0.010 265);
+  --sidebar-primary-foreground: oklch(0.13 0.01 265);
+  --sidebar-accent: oklch(0.19 0.01 265);
   --sidebar-accent-foreground: oklch(0.96 0.003 265);
   --sidebar-border: oklch(1 0 0 / 0.09);
   --sidebar-ring: oklch(0.74 0.15 277 / 0.6);
@@ -201,10 +205,12 @@
   }
 
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
+    scroll-padding-top: 76px;
   }
 
-  html, body {
+  html,
+  body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
@@ -214,7 +220,8 @@
 
   /* Cross-fade on theme toggle only — the no-flash script sets the class
      before first paint. */
-  html, body {
+  html,
+  body {
     transition:
       background-color 0.4s var(--ease-out-quint),
       color 0.4s var(--ease-out-quint);
@@ -225,7 +232,9 @@
     color: var(--foreground);
   }
 
-  h1, h2, h3 {
+  h1,
+  h2,
+  h3 {
     font-family: var(--font-display);
     letter-spacing: -0.02em;
     font-weight: 400;
@@ -239,12 +248,20 @@
 }
 
 @layer utilities {
-  .font-display { font-family: var(--font-display); }
-  .font-sans { font-family: var(--font-sans); }
-  .font-mono { font-family: var(--font-mono); }
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-sans {
+    font-family: var(--font-sans);
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
 
   /* One section rhythm for the whole site. */
-  .section-y { padding-block: var(--space-section); }
+  .section-y {
+    padding-block: var(--space-section);
+  }
 
   /* One glass recipe. No per-section variants. */
   .glass {
@@ -280,7 +297,9 @@
     opacity: var(--wash-opacity);
   }
 
-  .hairline { border-color: var(--hairline); }
+  .hairline {
+    border-color: var(--hairline);
+  }
 
   /* ── One hover recipe for every card on the site ──
      Four properties move together: the border warms toward the accent, the
@@ -316,10 +335,15 @@
   /* Only pointers that can actually hover get the lift — on touch, :hover
      sticks after a tap and leaves the card stranded in its hover state. */
   @media (hover: none) {
-    .card-hover:hover { transform: none; box-shadow: var(--elevated); }
+    .card-hover:hover {
+      transform: none;
+      box-shadow: var(--elevated);
+    }
   }
   @media (prefers-reduced-motion: reduce) {
-    .card-hover:hover { transform: none; }
+    .card-hover:hover {
+      transform: none;
+    }
   }
 
   /* Cursor-following border highlight. Exactly one surviving use: the
@@ -342,9 +366,13 @@
     transition: opacity 0.35s var(--ease-out-quint);
     pointer-events: none;
     z-index: 1;
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
     mask-composite: exclude;
   }
   .spotlight:hover::before {
@@ -353,7 +381,8 @@
 
   .noise::after {
     content: "";
-    position: absolute; inset: 0;
+    position: absolute;
+    inset: 0;
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.5'/></svg>");
     opacity: var(--grain-opacity);
     mix-blend-mode: overlay;
@@ -361,66 +390,27 @@
   }
 
   .scroll-progress {
-    position: fixed; top: 0; left: 0; right: 0; height: 2px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
     background: var(--accent);
     transform-origin: 0 50%;
     z-index: 100;
   }
 
-  /* Signature motion — the one animation on the site that is ours.
-     Headline lines rise out of an overflow-clipped track. Everything
-     else is a Reveal fade or a hover state. */
-  @keyframes line-rise {
-    from { transform: translateY(105%); }
-    to   { transform: translateY(0); }
-  }
-  .line-track { overflow: hidden; }
-  .line-rise {
-    display: block;
-    animation: line-rise 0.75s var(--ease-out-expo) both;
-  }
-
-  /* ── Hero cursor reveal ───────────────────────────────────────────
-     The name sits dimmed and a full-strength copy is revealed through a
-     radial mask that follows the pointer. */
-  .hero-name {
-    color: color-mix(in oklab, var(--foreground) 50%, transparent);
-  }
-  .dark .hero-name {
-    color: color-mix(in oklab, var(--foreground) 35%, transparent);
-  }
-  /* Coarse pointers have no cursor to reveal anything with, so the dimmed
-     state would simply be the final state. Show the name at full strength. */
-  @media (pointer: coarse) {
-    .hero-name,
-    .dark .hero-name {
-      color: var(--foreground);
-    }
-  }
-
-  /* The revealed layer. Additive blending and the brightness lift only make
-     sense against the near-black canvas — on light paper they blow the text
-     out to white, so there the crisper full-strength ink carries the reveal. */
-  .hero-bright {
-    mix-blend-mode: normal;
-  }
-  .dark .hero-bright {
-    mix-blend-mode: plus-lighter;
-    filter: brightness(1.3) drop-shadow(0 0 30px color-mix(in oklab, var(--accent) 40%, transparent));
-  }
-
-  /* Entrance fade for hero content below the headline. CSS rather than JS so
-     it plays off the SSR markup without waiting for hydration. */
-  @keyframes fade-up {
-    from { opacity: 0; transform: translateY(12px); }
-    to   { opacity: 1; transform: none; }
-  }
-  .fade-up { animation: fade-up 0.7s var(--ease-out-expo) both; }
-
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .line-rise { animation: none; transform: none; }
-    *, *::before, *::after {
+    html {
+      scroll-behavior: auto;
+    }
+    .line-rise {
+      animation: none;
+      transform: none;
+    }
+    *,
+    *::before,
+    *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
@@ -489,10 +479,16 @@
     opacity: 0;
     transition: opacity 0.55s var(--ease-out-quint);
   }
-  .plinth:hover .plinth-sheen { opacity: 1; }
+  .plinth:hover .plinth-sheen {
+    opacity: 1;
+  }
   @media (hover: none) {
-    .plinth:hover { box-shadow: var(--elevated); }
-    .plinth:hover .plinth-sheen { opacity: 0; }
+    .plinth:hover {
+      box-shadow: var(--elevated);
+    }
+    .plinth:hover .plinth-sheen {
+      opacity: 0;
+    }
   }
 
   /* The photograph's lower edge dissolves into the plinth so the torso
@@ -533,7 +529,9 @@
     z-index: 3;
     transition: opacity 0.5s var(--ease-out-quint);
   }
-  .plinth:hover .crop-mark { opacity: 1; }
+  .plinth:hover .crop-mark {
+    opacity: 1;
+  }
 }
 
 @layer utilities {
@@ -550,7 +548,11 @@
       transparent 190deg,
       transparent 360deg
     );
-    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+    -webkit-mask: radial-gradient(
+      farthest-side,
+      transparent calc(100% - 2px),
+      #000 calc(100% - 2px)
+    );
     mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
   }
 }

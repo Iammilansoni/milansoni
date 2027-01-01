@@ -17,10 +17,18 @@ const Schema = z.object({
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact Milan Soni | Hire GenAI & Full Stack Engineer" },
-      { name: "description", content: "Get in touch with Milan Soni. I'm actively open to Software Engineering, Full Stack, and GenAI roles. Let's build production-grade systems." },
-      { property: "og:title", content: "Contact Milan Soni | Hire GenAI & Full Stack Engineer" },
-      { property: "og:description", content: "Get in touch with Milan Soni. I'm actively open to Software Engineering, Full Stack, and GenAI roles. Let's build production-grade systems." },
+      { title: "Contact Milan Soni | Software, Backend & AI Engineering" },
+      {
+        name: "description",
+        content:
+          "Contact Milan Soni about software engineering, backend, AI and forward-deployed roles or freelance projects.",
+      },
+      { property: "og:title", content: "Contact Milan Soni | Software, Backend & AI Engineering" },
+      {
+        property: "og:description",
+        content:
+          "Contact Milan Soni about software engineering, backend, AI and forward-deployed roles or freelance projects.",
+      },
       { property: "og:url", content: "https://milansoni.vercel.app/contact" },
     ],
     links: [{ rel: "canonical", href: "https://milansoni.vercel.app/contact" }],
@@ -57,7 +65,7 @@ function ContactPage() {
         message: parsed.data.message,
         subject: `New Portfolio Contact from ${parsed.data.name}`,
         from_name: "Milan Soni Portfolio",
-        botcheck: false
+        botcheck: false,
       };
 
       const response = await fetch("https://api.web3forms.com/submit", {
@@ -68,16 +76,18 @@ function ContactPage() {
         },
         body: JSON.stringify(payload),
       });
-      
+
       const data = await response.json();
       console.log("Web3Forms response:", data);
-      
+
       if (data.success) {
         setIsSent(true);
         form.reset();
         setTimeout(() => setIsSent(false), 3000);
       } else {
-        toast.error(data.message || "Something went wrong. Please try again or reach out on LinkedIn.");
+        toast.error(
+          data.message || "Something went wrong. Please try again or reach out on LinkedIn.",
+        );
       }
     } catch (error) {
       console.error("Contact form error:", error);
@@ -111,7 +121,9 @@ function ContactPage() {
               zoom={1.45}
             />
             <div>
-              <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Contact</p>
+              <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+                Contact
+              </p>
               <p className="mt-1 text-sm text-foreground">
                 {SITE.name} <span className="text-muted-foreground">· {SITE.location}</span>
               </p>
@@ -121,7 +133,8 @@ function ContactPage() {
             Let's build <span className="text-aurora">something good.</span>
           </h1>
           <p className="mt-6 max-w-xl text-muted-foreground">
-            Roles, collaborations, or just a problem worth thinking about — I read everything that lands in my inbox.
+            Roles, collaborations, or just a problem worth thinking about — I read everything that
+            lands in my inbox.
           </p>
         </Reveal>
 
@@ -131,8 +144,14 @@ function ContactPage() {
               <Field label="Your name" name="name" placeholder="Ada Lovelace" />
               <Field label="Email" name="email" type="email" placeholder="ada@example.com" />
               <div>
-                <label className="text-xs uppercase tracking-widest text-muted-foreground">Message</label>
+                <label
+                  htmlFor="message"
+                  className="text-xs uppercase tracking-widest text-muted-foreground"
+                >
+                  Message
+                </label>
                 <textarea
+                  id="message"
                   name="message"
                   rows={6}
                   required
@@ -140,13 +159,13 @@ function ContactPage() {
                   placeholder="Tell me about the role, the company, or the problem…"
                 />
               </div>
-              
+
               <button
                 type="submit"
                 disabled={pending || isSent}
                 className={`relative overflow-hidden inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-all duration-300 disabled:opacity-50 min-w-[180px] ${
-                  isSent 
-                    ? "bg-green-500/20 text-green-400 border border-green-500/30" 
+                  isSent
+                    ? "bg-green-500/20 text-green-400 border border-green-500/30"
                     : "bg-foreground text-background hover:opacity-90"
                 }`}
               >
@@ -191,18 +210,30 @@ function ContactPage() {
 
           <Reveal delay={0.1} className="lg:col-span-2 space-y-3">
             {channels.map((c) => (
-              <a key={c.label} href={c.href} target={c.href.startsWith("mailto") ? undefined : "_blank"} rel="noreferrer" className="group flex items-center gap-4 glass rounded-2xl p-5 hover:bg-secondary/60 transition">
+              <a
+                key={c.label}
+                href={c.href}
+                target={c.href.startsWith("mailto") ? undefined : "_blank"}
+                rel="noreferrer"
+                className="group flex items-center gap-4 glass rounded-2xl p-5 hover:bg-secondary/60 transition"
+              >
                 <div className="h-10 w-10 grid place-items-center rounded-xl bg-secondary border border-hairline">
                   <c.icon className="h-4 w-4 text-aurora-1" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="text-xs uppercase tracking-widest text-muted-foreground">{c.label}</div>
-                  <div className="text-sm truncate group-hover:text-aurora transition">{c.value}</div>
+                  <div className="text-xs uppercase tracking-widest text-muted-foreground">
+                    {c.label}
+                  </div>
+                  <div className="text-sm truncate group-hover:text-aurora transition">
+                    {c.value}
+                  </div>
                 </div>
               </a>
             ))}
             <div className="glass rounded-2xl p-5">
-              <div className="text-xs uppercase tracking-widest text-muted-foreground">Based in</div>
+              <div className="text-xs uppercase tracking-widest text-muted-foreground">
+                Based in
+              </div>
               <div className="mt-1 text-sm">{SITE.location}</div>
             </div>
           </Reveal>
@@ -212,11 +243,27 @@ function ContactPage() {
   );
 }
 
-function Field({ label, name, type = "text", placeholder }: { label: string; name: string; type?: string; placeholder?: string }) {
+function Field({
+  label,
+  name,
+  type = "text",
+  placeholder,
+}: {
+  label: string;
+  name: string;
+  type?: string;
+  placeholder?: string;
+}) {
   return (
     <div>
-      <label className="text-xs uppercase tracking-widest text-muted-foreground">{label}</label>
+      <label
+        htmlFor={"contact-" + name}
+        className="text-xs uppercase tracking-widest text-muted-foreground"
+      >
+        {label}
+      </label>
       <input
+        id={"contact-" + name}
         name={name}
         type={type}
         required

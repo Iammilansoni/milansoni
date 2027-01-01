@@ -8,7 +8,7 @@ import {
   useLocation,
 } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { MotionConfig } from "framer-motion";
 
 import appCss from "../styles.css?url";
 import { Toaster } from "sonner";
@@ -32,12 +32,17 @@ function NotFoundComponent() {
     <div className="relative flex min-h-screen items-center justify-center px-4">
       <div className="aurora-bg" />
       <div className="relative max-w-md text-center">
-        <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Error 404</p>
+        <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+          Error 404
+        </p>
         <h1 className="mt-3 font-display text-6xl text-aurora">Page not found</h1>
         <p className="mt-4 text-sm text-muted-foreground">
-          The page drifted off into the aurora. Let's get you back.
+          This link may have moved. Let's get you back.
         </p>
-        <a href="/" className="mt-8 inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2 text-sm text-background hover:opacity-90 transition">
+        <a
+          href="/"
+          className="mt-8 inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2 text-sm text-background hover:opacity-90 transition"
+        >
           Return home →
         </a>
       </div>
@@ -45,7 +50,8 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error: cause, reset }: { error: unknown; reset: () => void }) {
+  const error = cause instanceof Error ? cause : new Error(String(cause));
   const router = useRouter();
 
   return (
@@ -60,12 +66,18 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
         </div>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
-            onClick={() => { router.invalidate(); reset(); }}
+            onClick={() => {
+              router.invalidate();
+              reset();
+            }}
             className="rounded-full bg-foreground px-5 py-2 text-sm text-background hover:opacity-90 transition"
           >
             Try again
           </button>
-          <a href="/" className="rounded-full border border-hairline px-5 py-2 text-sm hover:bg-secondary transition">
+          <a
+            href="/"
+            className="rounded-full border border-hairline px-5 py-2 text-sm hover:bg-secondary transition"
+          >
             Go home
           </a>
         </div>
@@ -82,11 +94,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: SITE.title },
       { name: "description", content: SITE.description },
       { name: "author", content: SITE.name },
-      { name: "theme-color", content: "#f9f9fb" },
+      { name: "theme-color", content: "#08090b" },
       { property: "og:site_name", content: SITE.name },
       { property: "og:type", content: "website" },
-      { property: "og:title", content: "Milan Soni Portfolio | Software Engineer & GenAI Engineer" },
-      { property: "og:description", content: "Explore Milan Soni's projects, achievements, AI applications, and software engineering experience." },
+      {
+        property: "og:title",
+        content: "Milan Soni Portfolio | Software Engineer & GenAI Engineer",
+      },
+      {
+        property: "og:description",
+        content:
+          "Explore Milan Soni's projects, achievements, AI applications, and software engineering experience.",
+      },
       { property: "og:image", content: "https://milansoni.vercel.app/og-image.png" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
@@ -104,21 +123,31 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       // its own, plus this one pointing at the homepage. Google resolves that
       // ambiguity by ignoring the signal, which suppresses the subpages.
       // Each route declares its own canonical instead.
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap",
+        rel: "preload",
+        href: "/fonts/inter.woff2",
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
       },
-      { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
-      { rel: "icon", href: "/ms-favicon.png", type: "image/png", sizes: "any" },
+      { rel: "icon", href: "/mark.svg", type: "image/svg+xml" },
       { rel: "apple-touch-icon", href: "/ms-favicon.png" },
       { rel: "manifest", href: "/site.webmanifest" },
       // Feed auto-discovery: readers, aggregators and Google Alerts pick this
       // up without anyone submitting anything.
-      { rel: "alternate", type: "application/rss+xml", href: "/rss.xml", title: "Milan Soni — AI Engineering Notes" },
+      {
+        rel: "alternate",
+        type: "application/rss+xml",
+        href: "/rss.xml",
+        title: "Milan Soni — AI Engineering Notes",
+      },
       { rel: "alternate", type: "text/plain", href: "/llms.txt", title: "LLM-friendly profile" },
-      { rel: "alternate", type: "text/plain", href: "/llms-full.txt", title: "LLM-friendly profile (full)" },
+      {
+        rel: "alternate",
+        type: "text/plain",
+        href: "/llms-full.txt",
+        title: "LLM-friendly profile (full)",
+      },
     ],
     scripts: [
       {
@@ -133,12 +162,37 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             url: "https://milansoni.vercel.app/",
             alumniOf: {
               "@type": "CollegeOrUniversity",
-              name: "Global Institute of Technology"
+              name: "Global Institute of Technology",
             },
             award: "Smart India Hackathon 2023 National Winner",
-            address: { "@type": "PostalAddress", addressLocality: "Churu", addressRegion: "Rajasthan", addressCountry: "IN" },
-            sameAs: [SITE.socials.github, SITE.socials.linkedin, SITE.socials.medium, SITE.socials.instagram],
-            knowsAbout: ["Full Stack Development", "Generative AI", "RAG", "Agentic AI", "LangChain", "FastAPI", "React", "TypeScript", "Python"],
+            address: {
+              "@type": "PostalAddress",
+              addressLocality: "Churu",
+              addressRegion: "Rajasthan",
+              addressCountry: "IN",
+            },
+            sameAs: [
+              SITE.socials.github,
+              SITE.socials.linkedin,
+              SITE.socials.medium,
+              SITE.socials.instagram,
+            ],
+            knowsAbout: [
+              "Backend Engineering",
+              "PostgreSQL",
+              "Pydantic",
+              "SQLAlchemy",
+              "AI Evaluation",
+              "Deployment Automation",
+              "Generative AI",
+              "RAG",
+              "Agentic AI",
+              "LangChain",
+              "FastAPI",
+              "React",
+              "TypeScript",
+              "Python",
+            ],
           },
           {
             "@context": "https://schema.org",
@@ -148,9 +202,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             description: SITE.description,
             author: {
               "@type": "Person",
-              name: SITE.name
-            }
-          }
+              name: SITE.name,
+            },
+          },
         ]),
       },
     ],
@@ -188,34 +242,24 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const location = useLocation();
   const [cmdOpen, setCmdOpen] = useState(false);
-  const reduce = useReducedMotion();
 
   // Content paints immediately. The previous build gated first paint behind a
   // simulated progress bar, holding the whole page at opacity:0 for ~1.2s.
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
-        <div className="fixed inset-0 z-50 pointer-events-none noise" aria-hidden="true" />
-        <CustomCursor />
-        <ScrollProgress />
-        <Nav onOpenCommand={() => setCmdOpen(true)} />
-        <CommandPalette open={cmdOpen} onOpenChange={setCmdOpen} />
-        <main id="main-content" className="pt-24">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={location.pathname}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: reduce ? 0 : 0.25 }}
-            >
-              <Outlet />
-            </motion.div>
-          </AnimatePresence>
-        </main>
-        <Footer />
-        {!location.pathname.startsWith("/blog/") && <AiChat />}
-        <ThemedToaster />
+        <MotionConfig reducedMotion="user">
+          <CustomCursor />
+          <ScrollProgress />
+          <Nav onOpenCommand={() => setCmdOpen(true)} />
+          <CommandPalette open={cmdOpen} onOpenChange={setCmdOpen} />
+          <main id="main-content" className={location.pathname === "/" ? undefined : "pt-24"}>
+            <Outlet />
+          </main>
+          <Footer />
+          {!location.pathname.startsWith("/blog/") && <AiChat />}
+          <ThemedToaster />
+        </MotionConfig>
       </ThemeProvider>
     </QueryClientProvider>
   );

@@ -1,11 +1,6 @@
+import { PortraitSpotlight } from "@/components/ui/portrait-spotlight";
 import { memo, useRef, type ReactNode } from "react";
-import {
-  motion,
-  useScroll,
-  useSpring,
-  useTransform,
-  useReducedMotion,
-} from "framer-motion";
+import { motion, useScroll, useSpring, useTransform, useReducedMotion } from "framer-motion";
 import { EASE_OUT_EXPO } from "@/lib/motion";
 
 /**
@@ -94,7 +89,7 @@ export const Portrait = memo(function Portrait({
 
   const captionNode = caption ? (
     <motion.figcaption
-      initial={reduce ? { opacity: 0 } : { opacity: 0, y: 8 }}
+      initial={false}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-12%" }}
       transition={{ duration: 0.7, ease: EASE_OUT_EXPO, delay: delay + 0.5 }}
@@ -115,14 +110,15 @@ export const Portrait = memo(function Portrait({
         {/* Reveal — the frame opens downward, so the face arrives first. */}
         <motion.div
           className="absolute inset-0"
-          initial={reduce ? { opacity: 0 } : { clipPath: "inset(0% 0% 100% 0%)" }}
+          initial={false}
           whileInView={reduce ? { opacity: 1 } : { clipPath: "inset(0% 0% 0% 0%)" }}
           viewport={{ once: true, margin: "-12%" }}
           transition={{ duration: reduce ? 0.4 : 1.2, ease: EASE_OUT_EXPO, delay }}
         >
           <motion.div
             className="h-full w-full scale-[1.12] will-change-transform"
-            style={reduce ? undefined : { y }}
+            style={{ y }}
+            data-drift=""
           >
             <motion.img
               src={src}
@@ -136,7 +132,7 @@ export const Portrait = memo(function Portrait({
               className={`portrait-grade h-full w-full object-cover object-top ${
                 fade === "deep" ? "portrait-fade-deep" : "portrait-fade"
               }`}
-              initial={reduce ? false : { scale: 1.08, filter: "blur(14px)" }}
+              initial={false}
               whileInView={{ scale: 1, filter: "blur(0px)" }}
               viewport={{ once: true, margin: "-12%" }}
               transition={{
@@ -152,7 +148,11 @@ export const Portrait = memo(function Portrait({
             picks up the same surface texture as every other panel. */}
         <div aria-hidden className="noise pointer-events-none absolute inset-0 z-[1]" />
 
-        <div aria-hidden className="plinth-sheen" />
+        {src === "/milan-portrait.jpg" ? (
+          <PortraitSpotlight />
+        ) : (
+          <div aria-hidden className="plinth-sheen" />
+        )}
 
         {/* Crop marks — registration, not a border. */}
         <span aria-hidden className="crop-mark left-4 top-4 border-l border-t" />

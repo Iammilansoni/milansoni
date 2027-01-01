@@ -54,10 +54,8 @@ const projectSlugs = [...siteTs.matchAll(/^\s{4}slug:\s*"([^"]+)"/gm)].map((m) =
 /* ── Sitemap ────────────────────────────────────────────────────────────── */
 const staticRoutes = [
   { path: "/", priority: "1.0", changefreq: "weekly" },
-  { path: "/work", priority: "0.9", changefreq: "monthly" },
   { path: "/blog", priority: "0.9", changefreq: "weekly" },
   { path: "/about", priority: "0.8", changefreq: "monthly" },
-  { path: "/experience", priority: "0.7", changefreq: "monthly" },
   { path: "/contact", priority: "0.6", changefreq: "yearly" },
 ];
 
@@ -71,7 +69,7 @@ const urls = [
     <lastmod>${today}</lastmod>
     <changefreq>${r.changefreq}</changefreq>
     <priority>${r.priority}</priority>
-  </url>`
+  </url>`,
   ),
   ...projectSlugs.map(
     (s) => `  <url>
@@ -79,7 +77,7 @@ const urls = [
     <lastmod>${today}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-  </url>`
+  </url>`,
   ),
   ...posts.map(
     (p) => `  <url>
@@ -87,7 +85,7 @@ const urls = [
     <lastmod>${iso(p.lastmod)}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-  </url>`
+  </url>`,
   ),
 ];
 
@@ -97,7 +95,7 @@ writeFileSync(
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.join("\n")}
 </urlset>
-`
+`,
 );
 
 /* ── RSS ────────────────────────────────────────────────────────────────── */
@@ -111,7 +109,7 @@ const items = posts
       <pubDate>${new Date(p.publishedAt).toUTCString()}</pubDate>
       <dc:creator>${esc(AUTHOR)}</dc:creator>
 ${(p.categories || []).map((c) => `      <category>${esc(c)}</category>`).join("\n")}
-    </item>`
+    </item>`,
   )
   .join("\n");
 
@@ -129,9 +127,9 @@ writeFileSync(
 ${items}
   </channel>
 </rss>
-`
+`,
 );
 
 console.log(
-  `[seo] sitemap: ${urls.length} urls (${posts.length} posts, ${projectSlugs.length} projects) · rss: ${posts.length} items`
+  `[seo] sitemap: ${urls.length} urls (${posts.length} posts, ${projectSlugs.length} projects) · rss: ${posts.length} items`,
 );

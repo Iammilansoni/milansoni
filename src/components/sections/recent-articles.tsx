@@ -1,25 +1,13 @@
+import { articles } from "@/lib/articles";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { useState, useEffect } from "react";
-import { SectionHeader } from "@/components/section-header";
-import { ArticleCard } from "@/components/blog/article-card";
+
 import type { Article } from "@/lib/blog";
 
 /* ─── Static recent articles (guaranteed to render) ─── */
 const STATIC_RECENT: Article[] = [
-  {
-    slug: "building-multi-agent-ai",
-    title: "How I Built a Production-Grade Multi-Agent AI System That Won a National Hackathon — and What It Taught Me About Real-World GenAI",
-    description:
-      "I built MiningNiti — an AI document intelligence platform for India's coal mining industry — using a multi-agent architecture, RAG-powered chat, and async background processing.",
-    publishedAt: "2024-03-12T00:00:00Z",
-    readingTime: "25 min read",
-    categories: ["AI", "GenAI", "Software Engineering"],
-    tags: ["LangChain", "FastAPI", "Next.js", "RAG"],
-    source: "local",
-    coverImage: "/miningniti-dashboard.png",
-    relatedProjectSlug: "miningniti",
-  },
+  articles.find((a) => a.slug === "building-multi-agent-ai")!,
   {
     slug: "i-built-and-shipped-many-ai-agents-heres-the-uncomfortable-truth-about-agentic-ai",
     title: "I Built & Shipped 10+ AI Agents. Here Is the Uncomfortable Truth About the Hype.",
@@ -35,7 +23,8 @@ const STATIC_RECENT: Article[] = [
   },
   {
     slug: "the-ai-tools-that-will-actually-matter-in-2026-from-a-cs-student-building-real-projects",
-    title: "The AI Tools That Will Actually Matter in 2026 (From a CS Student Building Real Projects)",
+    title:
+      "The AI Tools That Will Actually Matter in 2026 (From a CS Student Building Real Projects)",
     description:
       "Not every AI tool earns a place in your workflow. As a CS student building production projects, here are the tools I keep coming back to and why they stand out.",
     publishedAt: "2025-12-25T12:50:38Z",
@@ -52,7 +41,7 @@ const TAG_CORRECTIONS: Record<string, string> = {
   artificalintelligence: "artificial-intelligence",
   "artifical-intellegence": "artificial-intelligence",
   "artificial-intellegence": "artificial-intelligence",
-  "startupş": "startups",
+  startupş: "startups",
   startup: "startups",
 };
 
@@ -90,7 +79,7 @@ export function RecentArticles() {
   // Try to upgrade with live data from the user's browser
   useEffect(() => {
     const controller = new AbortController();
-    (async () => {
+    async function load() {
       try {
         const res = await fetch(
           "https://api.rss2json.com/v1/api.json?rss_url=https://medium.com/feed/@milansoni96946",
@@ -108,7 +97,10 @@ export function RecentArticles() {
             categories?: unknown;
           };
           const live: Article[] = json.items.slice(0, 2).map((item: MediumRssItem) => {
-            const slug = item.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+            const slug = item.title
+              .toLowerCase()
+              .replace(/[^a-z0-9]+/g, "-")
+              .replace(/(^-|-$)/g, "");
             const categories = normalizeTags(item.categories);
             return {
               slug,
@@ -128,38 +120,40 @@ export function RecentArticles() {
       } catch {
         // keep static
       }
-    })();
-    return () => controller.abort();
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          observer.disconnect();
+          void load();
+        }
+      },
+      { rootMargin: "700px" },
+    );
+    observer.observe(document.getElementById("articles")!);
+    return () => {
+      observer.disconnect();
+      controller.abort();
+    };
   }, []);
 
   return (
-    <section id="articles" className="section-y relative">
-      <div className="mx-auto max-w-6xl px-6">
-        <SectionHeader
-          index={7}
-          kicker="Writing"
-          title={<>Notes from building the systems.</>}
-          lead="Architecture decisions, trade-offs, and the numbers behind them — written up while they were still fresh."
-        />
-
-        <div className="mb-16 mt-8">
-          <Link
-            to="/blog"
-            className="group inline-flex items-center gap-2 text-sm font-medium text-foreground transition-colors hover:text-accent"
-          >
-            All articles
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-          </Link>
-        </div>
-
-        {/* Featured article spans the full row; the next two sit beside each
-            other beneath it. */}
-        <div className="grid gap-6 md:grid-cols-2">
-          {posts.slice(0, 3).map((p, i) => (
-            <ArticleCard key={p.slug} article={p} index={i} />
-          ))}
-        </div>
+    <section id="articles" className="chapter paper">
+      <div className="row">
+        <h2 className="headline">
+          Field <em>notes</em>
+        </h2>
+        <Link to="/blog" className="line-link">
+          All writing <ArrowRight size={18} />
+        </Link>
       </div>
+      {posts.map((p) => (
+        <a className="note-link" href={p.mediumUrl || "/blog/" + p.slug} key={p.slug}>
+          <span className="micro">{p.source === "medium" ? "Medium" : "Engineering"}</span>
+          <span>{p.title}</span>
+          <ArrowRight />
+        </a>
+      ))}
     </section>
   );
 }
