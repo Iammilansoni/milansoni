@@ -1,12 +1,9 @@
 import { EngineeringChecks } from "@/components/sections/engineering-checks";
 import { SystemsLab } from "@/components/sections/systems-lab";
 import { Benchmark } from "@/components/sections/benchmark";
-import { ProjectPipeline } from "@/components/sections/project-pipeline";
 import { ProjectMedia } from "@/components/project-media";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, Github, ExternalLink, FileText } from "lucide-react";
-import { Reveal } from "@/components/reveal";
-import { Magnetic } from "@/components/ui/magnetic";
 import { PROJECTS, type Project } from "@/lib/site";
 import { ArchitectureGraph } from "@/components/sections/architecture-graph";
 
@@ -21,9 +18,9 @@ export const Route = createFileRoute("/work/$slug")({
     if (!p) return { meta: [{ title: "Case study — Milan Soni" }] };
     return {
       meta: [
-        { title: `${p.name} | AI & Full Stack Case Study | Milan Soni` },
+        { title: `${p.name} | Engineering case study | Milan Soni` },
         { name: "description", content: p.blurb },
-        { property: "og:title", content: `${p.name} | AI & Full Stack Case Study | Milan Soni` },
+        { property: "og:title", content: `${p.name} | Engineering case study | Milan Soni` },
         { property: "og:description", content: p.blurb },
         { property: "og:type", content: "article" },
         { property: "og:url", content: `https://milansoni.vercel.app/work/${p.slug}` },
@@ -90,253 +87,218 @@ export const Route = createFileRoute("/work/$slug")({
   ),
 });
 
+const cases: Record<
+  string,
+  { area: string; intro: string; metrics: string[][]; evidence: string }
+> = {
+  miningniti: {
+    area: "Document intelligence",
+    intro:
+      "Mine safety teams can check a procedure against regulations and open the exact page behind an answer.",
+    metrics: [
+      ["5", "Agents for document review"],
+      ["12", "Test questions across 130 passages"],
+      ["95.8%", "Average recall in the top five"],
+    ],
+    evidence: "/blob/25eb01c056acf01999270c135c8f341b0831fe07/README.md#retrieval-quality-check",
+  },
+  "nlpforge-tester": {
+    area: "API tooling",
+    intro:
+      "Developers and QA teams can describe a task in plain English and inspect a proposed API request before sending it.",
+    metrics: [
+      ["80%", "Correct first choice over HTTP"],
+      ["96.7%", "Correct API in the top three over HTTP"],
+      ["98.4%", "Field precision in a separate extraction test"],
+    ],
+    evidence: "/blob/ec37e8bfb31f21fa219f7ceae84802ba379cd144/evals/results/BENCHMARK.md",
+  },
+  "hatf-lms-early-warning": {
+    area: "Machine learning research",
+    intro:
+      "A dashboard for academic advisors to spot students who may need support as early as week two of a course.",
+    metrics: [
+      ["500", "Simulated students over eight weeks"],
+      ["0.789", "Week two ROC-AUC on held-out data"],
+      ["28.4%", "Predictions sent for human review"],
+    ],
+    evidence:
+      "/blob/836ddc5b17176609eeca580f7268b6a9f1a61569/artifacts/metrics/weekwise_metrics.json",
+  },
+};
 function CaseStudy() {
   const { project: p } = Route.useLoaderData() as { project: Project };
+  const c = cases[p.slug],
+    mine = p.slug === "miningniti",
+    paper = p.research;
+  const next = PROJECTS[(PROJECTS.findIndex((item) => item.slug === p.slug) + 1) % PROJECTS.length];
   return (
-    <article className="relative overflow-x-clip">
-      <div className="aurora-bg opacity-50" />
-      <div className="relative mx-auto max-w-5xl px-6 pt-28 pb-20">
-        <Link
-          to="/"
-          hash="work"
-          className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
-        >
-          <ArrowLeft className="h-4 w-4" /> All work
+    <article className="reader" data-topic={p.slug}>
+      <div className="folio">
+        <Link className="return-link" to="/" hash="work">
+          <ArrowLeft size={17} /> All projects
         </Link>
-
-        <Reveal>
-          <span className="mt-10 inline-block text-xs font-mono border border-hairline rounded-full px-3 py-1 text-muted-foreground">
-            {p.tag}
-          </span>
-          <h1 className="mt-5 font-display text-5xl md:text-7xl leading-none">{p.name}</h1>
-          <div style={{ viewTransitionName: "art-" + p.slug }} className="case-art">
-            <ProjectMedia project={p} />
-          </div>
-          <p className="mt-6 text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed">
-            {p.description}
-          </p>
-
-          {(p.githubUrl || p.demoUrl || p.research?.paperUrl) && (
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              {p.githubUrl && (
-                <a
-                  href={p.githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-hairline bg-secondary/50 px-5 py-2.5 text-sm font-medium hover:bg-secondary transition"
-                >
-                  <Github className="w-4 h-4" /> View Source Code
-                </a>
-              )}
+        <header className="case-intro">
+          <div>
+            <p className="eyebrow">{c.area}</p>
+            <h1>{p.name}</h1>
+            <p className="deck">{c.intro}</p>
+            <div className="actions">
               {p.demoUrl && (
-                <a
-                  href={p.demoUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-foreground text-background px-5 py-2.5 text-sm font-medium hover:opacity-90 transition"
-                >
-                  <ExternalLink className="w-4 h-4" /> Visit Live Site
+                <a href={p.demoUrl} target="_blank" rel="noreferrer">
+                  Open demo <ExternalLink size={16} />
                 </a>
               )}
-              {p.research?.paperUrl && (
-                <a
-                  href={p.research.paperUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-hairline bg-secondary/50 px-5 py-2.5 text-sm font-medium hover:bg-secondary transition"
-                >
-                  <FileText className="w-4 h-4" /> Read the Paper
+              {p.githubUrl && (
+                <a href={p.githubUrl}>
+                  <Github size={17} /> Source code
+                </a>
+              )}
+              {paper && (
+                <a href={paper.paperUrl}>
+                  <FileText size={16} /> Paper
                 </a>
               )}
             </div>
-          )}
-
-          {/* A cold start should not read as a broken deployment. */}
-          {p.demoNote && (
-            <p className="mt-3 font-mono text-xs text-muted-foreground">{p.demoNote}</p>
-          )}
-
-          {/* The publication this project implements, with the honest caveat
-              about how the shipped numbers relate to the published ones. */}
-          {p.research && (
-            <div className="mt-10 rounded-2xl border border-hairline bg-secondary/30 p-6">
-              <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                <FileText className="h-3.5 w-3.5" /> Based on peer-reviewed research
-              </p>
-              <h2 className="mt-4 font-display text-xl leading-snug">{p.research.title}</h2>
-              <p className="mt-3 text-sm text-muted-foreground">{p.research.authors}</p>
-              <p className="mt-2 text-sm text-muted-foreground">{p.research.venue}</p>
-              <div className="mt-4 flex flex-wrap items-center gap-2 font-mono text-xs">
-                <span className="rounded-full border border-hairline px-3 py-1 text-muted-foreground">
-                  {p.research.status}
-                </span>
-                <span className="rounded-full border border-hairline px-3 py-1 text-muted-foreground">
-                  Paper ID {p.research.paperId}
-                </span>
-                {p.research.certificateUrl && (
-                  <a
-                    href={p.research.certificateUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="rounded-full border border-hairline px-3 py-1 text-muted-foreground hover:text-foreground transition"
-                  >
-                    Certificate ↗
-                  </a>
-                )}
-              </div>
-              <p className="mt-5 border-t border-hairline pt-5 text-sm leading-relaxed text-muted-foreground">
-                <span className="font-medium text-foreground">Paper vs. this implementation. </span>
-                {p.research.relationship}
-              </p>
+            {p.demoNote && <small>{p.demoNote}</small>}
+          </div>
+          <figure style={{ viewTransitionName: "art-" + p.slug }}>
+            <ProjectMedia project={p} />
+          </figure>
+        </header>
+        <dl className="stat-line">
+          {c.metrics.map(([value, label]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
             </div>
-          )}
-        </Reveal>
-
+          ))}
+        </dl>
         <nav className="study-links" aria-label="In this case study">
-          {p.slug === "nlpforge-tester" && <a href="#evaluation">Evaluation</a>}
-          {p.slug === "miningniti" && <a href="#lab">AI Systems Lab</a>}
           <a href="#architecture">Architecture</a>
-          {p.slug !== "hatf-lms-early-warning" && <a href="#checks">Reliability checks</a>}
-          <a href="#decisions">Engineering decisions</a>
+          {mine && <a href="#lab">AI Systems Lab</a>}
+          <a href="#evaluation">Evaluation</a>
+          {!paper && <a href="#checks">Reliability checks</a>}
+          <a href="#decisions">Decisions & limits</a>
+          {paper && <a href="#research">Research paper</a>}
         </nav>
-        {p.slug === "nlpforge-tester" && <Benchmark />}
-        <div className="mt-16 space-y-9">
-          <Section title="The problem">{p.problem}</Section>
-          <Section title="My approach">{p.solution}</Section>
-          <EngineeringChecks slug={p.slug} />
-          <section id="architecture" aria-label="Architecture">
-            <h2 className="font-display text-4xl mb-5">Architecture</h2>
-            {p.slug === "miningniti" ? <ArchitectureGraph /> : <ProjectPipeline slug={p.slug} />}
-            {p.architecture && (
-              <details className="implementation">
-                <summary>Implementation notes</summary>
-                <ul className="space-y-4 text-muted-foreground">
-                  {p.architecture.map((a) => (
-                    <li key={a}>{a}</li>
+        <section className="spread">
+          <div>
+            <p className="eyebrow">The problem</p>
+            <p>{p.problem}</p>
+          </div>
+          <div>
+            <p className="eyebrow">My approach</p>
+            <p>{p.solution}</p>
+            {mine && <p className="aside-note">{p.description}</p>}
+          </div>
+        </section>
+        <section id="architecture" className="chapter-block">
+          <h2>System architecture</h2>
+          <ArchitectureGraph key={p.slug} slug={p.slug} />
+          <details className="stack-list">
+            <summary>Technology stack</summary>
+            <p>{p.tech.join(" · ")}</p>
+          </details>
+        </section>
+      </div>
+      {mine && <SystemsLab />}
+      <div className="folio">
+        {p.slug === "nlpforge-tester" ? (
+          <Benchmark />
+        ) : (
+          <section id="evaluation" className="chapter-block spread">
+            <div>
+              <p className="eyebrow">Evaluation</p>
+              <h2>
+                {mine ? "Did search find the right evidence?" : "Who gets flagged in week two?"}
+              </h2>
+              <p>{p.results}</p>
+              <a className="text-link" href={p.githubUrl + c.evidence}>
+                {mine ? "See the measured scores" : "See the weekly results"} ↗
+              </a>
+            </div>
+            {mine ? (
+              <div className="score-sheet">
+                <h3>How to read the score</h3>
+                <p>
+                  Each test question has a list of relevant passages. If two passages matter and
+                  search returns one of them in its first five results, recall for that question is
+                  50%.
+                </p>
+                <p>
+                  The build checks the average across all 12 questions using local embeddings. The
+                  minimum is 85%.
+                </p>
+              </div>
+            ) : (
+              <figure className="score-sheet">
+                <h3>Ranking quality by week</h3>
+                <div className="week-bars">
+                  {[789, 804, 831, 847, 862, 875, 876].map((v, i) => (
+                    <div key={i}>
+                      <span>Week {i + 2}</span>
+                      <i style={{ width: v / 10 + "%" }} />
+                      {(v / 1000).toFixed(3)}
+                    </div>
                   ))}
-                </ul>
-              </details>
+                </div>
+                <figcaption>
+                  ROC-AUC measures how often a student who leaves ranks above one who stays. A
+                  random ranking scores 0.5.
+                </figcaption>
+              </figure>
             )}
           </section>
-        </div>
-        <div className="mt-16 grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-9">
-          <div className="lg:col-span-8 min-w-0 space-y-16">
-            <section id="decisions">
-              <h2 className="font-display text-4xl mb-6">Engineering decisions</h2>
-              {p.decisions.map(({ title, detail }, i) => (
-                <details open={i === 0} key={title}>
-                  <summary>
-                    <span>0{i + 1}</span>
-                    {title}
-                  </summary>
-                  <p>{detail}</p>
-                </details>
-              ))}
-            </section>
-            <Section title="Impact & Results">{p.results}</Section>
-
-            {p.limits && p.limits.length > 0 && (
-              <Reveal>
-                <h2 className="font-display text-3xl mb-4 flex items-center gap-4">
-                  <span className="h-px flex-1 bg-hairline" />
-                  Known Limits
-                  <span className="h-px flex-1 bg-hairline" />
-                </h2>
-                <p className="mb-8 text-sm text-muted-foreground">
-                  What this system does not do yet, stated plainly. All of it is tracked as next
-                  work.
-                </p>
-                <ul className="space-y-3">
-                  {p.limits.map((l, i) => (
-                    /* Static content — border warm only. A lift here would
-                       imply the card is clickable when it isn't. */
-                    <li
-                      key={i}
-                      className="flex gap-4 rounded-2xl border border-hairline p-5 transition-colors duration-300 hover:border-accent/30"
-                    >
-                      <span className="font-mono text-xs text-muted-foreground pt-0.5">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <span className="text-muted-foreground leading-relaxed">{l}</span>
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
-            )}
+        )}
+        <EngineeringChecks slug={p.slug} />
+        <section id="decisions" className="chapter-block spread">
+          <div>
+            <h2>Engineering decisions</h2>
+            {p.decisions.map(({ title, detail }, i) => (
+              <details open={i === 0} key={title}>
+                <summary>
+                  <span>0{i + 1}</span>
+                  {title}
+                </summary>
+                <p>{detail}</p>
+              </details>
+            ))}
           </div>
-
-          <div className="lg:col-span-4 min-w-0">
-            <div className="sticky top-32 space-y-12">
-              <Reveal delay={0.1}>
-                <div className="space-y-6">
-                  <h3 className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
-                    Impact
-                  </h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
-                    {p.metrics.map((m) => (
-                      <div
-                        key={m.label}
-                        className="glass rounded-2xl p-5 border-l-2 border-l-aurora-2"
-                      >
-                        <div className="font-display text-3xl text-aurora">{m.value}</div>
-                        <div className="mt-1 text-[11px] uppercase tracking-wider text-muted-foreground">
-                          {m.label}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </Reveal>
-
-              <Reveal delay={0.2}>
-                <div className="space-y-6 pt-8 border-t border-hairline">
-                  <h3 className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
-                    Stack
-                  </h3>
-                  <div className="flex flex-wrap gap-2">
-                    {p.tech.map((t) => (
-                      <span
-                        key={t}
-                        className="px-3 py-1.5 rounded-full border border-hairline text-sm text-muted-foreground hover:text-foreground hover:border-aurora-1 transition-colors"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </Reveal>
+          <div>
+            <h2>Current limits</h2>
+            {p.limits?.map((l) => (
+              <p className="limit" key={l}>
+                {l}
+              </p>
+            ))}
+          </div>
+        </section>
+        {paper && (
+          <section id="research" className="chapter-block">
+            <p className="eyebrow">
+              {paper.status} · {paper.paperId}
+            </p>
+            <h2>{paper.title}</h2>
+            <p>{paper.relationship}</p>
+            <p className="aside-note">
+              {paper.authors}
+              <br />
+              {paper.venue}
+            </p>
+            <div className="actions">
+              <a href={paper.paperUrl}>Read paper ↗</a>
+              <a href={paper.certificateUrl}>Certificate ↗</a>
             </div>
-          </div>
-        </div>
-      </div>
-      {p.slug === "miningniti" && <SystemsLab />}
-      <div className="relative mx-auto max-w-5xl px-6 pb-20" id="case-contact">
-        <Reveal>
-          <div className="mt-12 border-t border-hairline pt-12 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
-            <div>
-              <h3 className="font-display text-3xl">Want something similar?</h3>
-              <p className="mt-2 text-muted-foreground">Let's build a production-grade system.</p>
-            </div>
-            <Magnetic strength={20}>
-              <Link
-                to="/contact"
-                className="rounded-full bg-foreground text-background px-8 py-4 font-medium hover:opacity-90 transition"
-              >
-                Start a conversation
-              </Link>
-            </Magnetic>
-          </div>
-        </Reveal>
+          </section>
+        )}
+        <nav className="end-links" id="case-contact">
+          <Link to="/contact">Contact Milan ↗</Link>
+          <Link to="/work/$slug" params={{ slug: next.slug }}>
+            Next project · {next.name} →
+          </Link>
+        </nav>
       </div>
     </article>
-  );
-}
-
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <Reveal>
-      <h2 className="font-display text-3xl">{title}</h2>
-      <p className="mt-5 text-muted-foreground text-lg leading-relaxed">{children}</p>
-    </Reveal>
   );
 }

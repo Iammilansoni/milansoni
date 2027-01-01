@@ -5,62 +5,55 @@
     <link>https://milansoni.vercel.app/blog</link>
     <description>Architecture decisions, trade-offs, and measured results from building production RAG pipelines and multi-agent LLM systems.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 29 Nov 2026 15:30:03 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 07:30:34 GMT</lastBuildDate>
     <atom:link href="https://milansoni.vercel.app/rss.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>OpenTelemetry for FastAPI: How I Traced an Async Backend That Looked Fast and Wasn't</title>
+      <title>Why a fast query can slow down FastAPI</title>
       <link>https://milansoni.vercel.app/blog/opentelemetry-fastapi-async-tracing</link>
       <guid isPermaLink="true">https://milansoni.vercel.app/blog/opentelemetry-fastapi-async-tracing</guid>
-      <description>A hands-on guide to instrumenting a FastAPI service with OpenTelemetry — auto-instrumentation, custom spans, event-loop lag metrics, trace-correlated logs, and sampling. Including the blocking database call that only a trace waterfall could find.</description>
+      <description>A practical guide to tracing database waits and checking whether synchronous work is blocking an async worker.</description>
       <pubDate>Thu, 03 Sep 2026 00:00:00 GMT</pubDate>
       <dc:creator>Milan Soni</dc:creator>
-      <category>Observability</category>
-      <category>Python</category>
       <category>Backend</category>
     </item>
     <item>
-      <title>Stop Overpaying for Vector DBs: Building a Production-Ready Hybrid RAG Pipeline for $0/Month</title>
+      <title>How a broken search passed my tests</title>
       <link>https://milansoni.vercel.app/blog/hybrid-rag-pipeline-zero-cost</link>
       <guid isPermaLink="true">https://milansoni.vercel.app/blog/hybrid-rag-pipeline-zero-cost</guid>
-      <description>I replaced Pinecone and Weaviate with pgvector on Supabase's free tier and built a hybrid search pipeline pairing lexical scoring with cosine similarity via Reciprocal Rank Fusion. Here's the architecture, the code, and the gotchas nobody talks about — including why the keyword half was eventually rewritten.</description>
+      <description>MiningNiti could find the right page even when keyword search returned nothing. Here’s the test that exposed the problem.</description>
       <pubDate>Mon, 29 Jun 2026 00:00:00 GMT</pubDate>
       <dc:creator>Milan Soni</dc:creator>
-      <category>AI</category>
-      <category>RAG</category>
-      <category>PostgreSQL</category>
+      <category>Search</category>
+      <category>Backend</category>
     </item>
     <item>
-      <title>The State Machine Paradigm: Why I Ditched Linear LLM Chains for LangGraph Multi-Agent Workflows</title>
+      <title>When does an AI workflow need a graph?</title>
       <link>https://milansoni.vercel.app/blog/langgraph-multi-agent-state-machine</link>
       <guid isPermaLink="true">https://milansoni.vercel.app/blog/langgraph-multi-agent-state-machine</guid>
-      <description>LangChain's sequential chains broke down the moment I needed five AI agents to collaborate, retry on failure, and share state. LangGraph's state machine model gave me explicit control over agent orchestration. Here's the architecture, the code, and why it matters.</description>
+      <description>Compare a fixed set of Python tasks with a LangGraph workflow that has to pause for missing information.</description>
       <pubDate>Mon, 29 Jun 2026 00:00:00 GMT</pubDate>
       <dc:creator>Milan Soni</dc:creator>
-      <category>AI</category>
-      <category>Agents</category>
-      <category>LangGraph</category>
+      <category>AI agents</category>
     </item>
     <item>
-      <title>RSC + Streaming LLMs: Designing a Zero-Latency AI Dashboard with Next.js Server Actions</title>
+      <title>What streams first in an AI dashboard?</title>
       <link>https://milansoni.vercel.app/blog/rsc-streaming-llms-nextjs</link>
       <guid isPermaLink="true">https://milansoni.vercel.app/blog/rsc-streaming-llms-nextjs</guid>
-      <description>Server Components eliminate the waterfall. Streaming responses eliminate the waiting. Combined, they create AI dashboards that feel instant even when the backend is calling multiple LLM providers. Here's how I built one.</description>
+      <description>React can reveal a page in pieces. A separate HTTP stream delivers an answer. Here’s how to tell which one is making a reader wait.</description>
       <pubDate>Mon, 29 Jun 2026 00:00:00 GMT</pubDate>
       <dc:creator>Milan Soni</dc:creator>
-      <category>AI</category>
-      <category>Next.js</category>
-      <category>Performance</category>
+      <category>Frontend</category>
+      <category>Backend</category>
     </item>
     <item>
-      <title>How I Built a Production-Grade Multi-Agent AI System That Won a National Hackathon — and What It Taught Me About Real-World GenAI</title>
+      <title>Why MiningNiti runs its agents in stages</title>
       <link>https://milansoni.vercel.app/blog/building-multi-agent-ai</link>
       <guid isPermaLink="true">https://milansoni.vercel.app/blog/building-multi-agent-ai</guid>
-      <description>I built MiningNiti — an AI document intelligence platform for India's coal mining industry — using a multi-agent architecture, RAG-powered chat, and async background processing. Here's every technical and architectural decision that got us there.</description>
+      <description>A document can be searchable while part of its analysis is missing. Here’s how I separate those outcomes for a reviewer.</description>
       <pubDate>Tue, 12 Mar 2024 00:00:00 GMT</pubDate>
       <dc:creator>Milan Soni</dc:creator>
-      <category>AI</category>
-      <category>GenAI</category>
-      <category>Software Engineering</category>
+      <category>AI agents</category>
+      <category>Backend</category>
     </item>
   </channel>
 </rss>

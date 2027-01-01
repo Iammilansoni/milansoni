@@ -97,11 +97,12 @@ KEY PROJECTS:
    - Results: 94 pytest tests (50 unit + 28 API + 16 PostgreSQL integration), 43 RLS tenancy endpoints
    - GitHub: https://github.com/Iammilansoni/NLPForge
 
-BLOG ARTICLES (on portfolio + Medium):
-1. "RSC + Streaming LLMs: Zero-Latency AI Dashboard with Next.js" — TTFB 3.2s→120ms, 40% less client JS
-2. "LangGraph Multi-Agent State Machine Workflows" — earlier LangGraph exploration for MiningNiti (the 2026 rebuild migrated to framework-free asyncio.gather())
-3. "Hybrid RAG Pipeline for $0/Month" — Replaced Pinecone ($400/mo) with pgvector; verified by a deterministic 12-query / 130-chunk CI retrieval regression gate (withdrew an earlier non-reproducible 92% figure)
-4. "Building a Production-Grade Multi-Agent AI System" — Deep architecture dive updated in 2026 to reflect the 5-agent asyncio.gather() / asyncio.Queue rebuild
+PORTFOLIO ARTICLES (tutorial examples are illustrative):
+- Why MiningNiti runs its agents in stages — A document can be searchable while part of its analysis is missing. Here’s how I separate those outcomes for a reviewer.
+- How a broken search passed my tests — MiningNiti could find the right page even when keyword search returned nothing. Here’s the test that exposed the problem.
+- When does an AI workflow need a graph? — Compare a fixed set of Python tasks with a LangGraph workflow that has to pause for missing information.
+- Why a fast query can slow down FastAPI — A practical guide to tracing database waits and checking whether synchronous work is blocking an async worker.
+- What streams first in an AI dashboard? — React can reveal a page in pieces. A separate HTTP stream delivers an answer. Here’s how to tell which one is making a reader wait.
 
 RESEARCH:
 - PEER-REVIEWED PUBLICATION: "Hybrid Attention-Based Temporal Modeling for Early Dropout Prediction in Learning Management Systems"

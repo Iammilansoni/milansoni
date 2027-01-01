@@ -34,7 +34,6 @@ export type Project = {
   tech: string[];
   problem: string;
   solution: string;
-  architecture?: string[];
   decisions: { title: string; detail: string }[];
   results: string;
   githubUrl?: string;
@@ -92,17 +91,6 @@ export const PROJECTS: Project[] = [
       "Before an inspection, a mine safety officer needs the exact clause behind a checklist item. A compliance reviewer needs to see which requirements an operating procedure covers and where the evidence is missing.",
     solution:
       "I built a document pipeline that classifies uploads and runs the relevant checks in parallel. A reviewer can ask a question, open the cited page and compare a procedure with individual clauses. The audit flags gaps for a person to investigate.",
-    architecture: [
-      "The Next.js and React dashboard supports authentication, analytics and a viewer for PDFs, text and images.",
-      "API: FastAPI 0.128+ (Python 3.14, uv) with 11 routers (38 endpoints) under /api/v1, Clerk JWT verification via JWKS (PyJWT) with RS256 pinned, JWKS cached and azp validation, URL validation on ingestion, slowapi rate limiting at 120 req/min per IP, Pydantic v2 validation and audit logging.",
-      "Agents: Classifier (Groq gpt-oss-120b ↔ NVIDIA NIM) runs first because its category feeds the rest; Safety Analyzer (Mistral magistral-small ↔ NVIDIA NIM/Groq), Entity Extractor and Summarizer (NVIDIA NIM nemotron-3.5-super-vl-120b-a12b ↔ Groq) run concurrently; Compliance Auditor (Groq ↔ NVIDIA NIM) runs on demand.",
-      "Orchestration: no agent framework. Coordination is hand-written on asyncio.gather() with per-agent error isolation, per-call quota-aware provider failover (disabling thinking tokens on NIM for fast JSON), and a content-addressed Redis cache keyed by SHA-256 + PIPELINE_VERSION. Failure is loud: a degraded section lands on Document.processing_error and metadata.degraded_sections rather than a silent empty result.",
-      "Ingestion: pdfplumber for layout and tables with a Tesseract OCR fallback for pages yielding almost no extractable text (capped at 50 pages/doc at 200 DPI); chunks of ~1000 words with 200 overlap under a hard 4,000-character ceiling, embedded 100 at a time.",
-      "Retrieval: Input filtering and a 1,500-character query cap → Gemini gemini-embedding-001 (768-dim) → pgvector cosine (HNSW) fused with PostgreSQL full-text ts_rank_cd over a STORED GIN tsvector via Reciprocal Rank Fusion (k=60) → over-fetch 20 → ms-marco-MiniLM-L-6-v2 cross-encoder rerank to top 5 → generation streamed over SSE with inline [Document, Page X] citations.",
-      "Data: Supabase PostgreSQL 16 with pgvector HNSW + GIN, Supabase Storage for durable uploads, Upstash Redis caching completed analyses — failed or degraded runs are never cached.",
-      "CI: blocking checks for backend lint (black, isort), pytest unit & PostgreSQL integration suites, deterministic retrieval regression gate, frontend ESLint + Next.js production build, and Docker image validation, with Alembic migrations running before server startup and interrupted-job recovery on restart.",
-      "Evaluation & observability: retrieval and generation are scored separately, because a blended number hides which half failed. Retrieval runs in CI as a blocking gate on a local sentence-transformers model — deterministic, no API keys. Generation quality (faithfulness and relevancy, 0.70 thresholds) is Gemini-judged on demand. LangSmith traces the orchestrator, hybrid search and chat generation end to end.",
-    ],
     decisions: [
       {
         title: "Why did a 400-row table disappear from search?",
@@ -134,8 +122,8 @@ export const PROJECTS: Project[] = [
       "The independent rebuild retrieves relevant passages with 0.958 Recall@5 on a small labelled test set. The test guards against search regressions. It does not measure how often a generated answer is correct or certify compliance.",
     limits: [
       "Database access is synchronous inside async endpoints, so a query blocks the event loop and throughput per worker is bounded.",
-      "The background queue is an in-process asyncio.Queue: queued work does not scale across replicas (startup Postgres advisory locks recover interrupted rows on restart).",
-      "Analysis agents see roughly 15K characters of head and tail rather than the whole document. Retrieval still indexes the full text — the limit applies to the agents only.",
+      "Each server process has its own job queue. Restart recovery picks up interrupted work, but replicas cannot share a queue.",
+      "Agents read about 15,000 characters from the start and end of long documents. Search indexes the full text, so it can find passages the agents missed.",
     ],
     githubUrl: "https://github.com/Iammilansoni/MiningNiti",
     demoUrl: "https://miningniti.vercel.app/",
@@ -171,9 +159,9 @@ export const PROJECTS: Project[] = [
       "Vercel",
     ],
     problem:
-      "Roughly one in three students who enrol in an online course never finish, and institutions usually notice too late to help. The problem has an awkward shape most tutorials skip: the prediction has to be early to matter, time flows one way so leakage is silent and fatal, the costs are asymmetric (a missed student is real harm, an unnecessary check-in costs five minutes), advisor time is finite, and a risk score without a reason is something no educator can act on, argue with, or overrule.",
+      "By the end of an eight-week course, there is little time to help someone who has fallen behind. In week two an advisor has time to act, but very little evidence to go on.",
     solution:
-      "A single 59,951-parameter HATF model — multi-scale causal convolutions (kernels 1/3/7), a unidirectional LSTM, masked temporal attention, and prediction-week embeddings — serves every prediction week from one checkpoint. Causality is structural rather than conventional: convolutions are left-padded and the LSTM is unidirectional, so future weeks are physically unreachable, proved by tests that overwrite masked weeks with noise 50×. Monte Carlo Dropout over 30 stochastic passes produces a posterior that escalates uncertain cases to a human instead of guessing, and Platt scaling puts the outputs back on a scale where 0.30 means roughly a 30% chance.",
+      "I built a dashboard that lets an advisor pick a week, check which behaviours contributed to a risk score and see where the model is uncertain. I used simulated activity so anyone can explore the workflow without seeing student records.",
     decisions: [
       {
         title: "Why keep a model that finished last?",
@@ -183,7 +171,7 @@ export const PROJECTS: Project[] = [
       {
         title: "How many alerts can an advisor use?",
         detail:
-          "Optimising the F2 score alone flagged 59% of the cohort. I capped the flag rate at 40% to limit the review queue while still giving extra weight to missed cases.",
+          "I chose a threshold that flagged at most 40% of the validation group. In week two of the separate test group it flagged 44 of 82 students. The threshold alone cannot guarantee a manageable queue.",
       },
       {
         title: "Did the fairness adjustment work?",
@@ -192,7 +180,11 @@ export const PROJECTS: Project[] = [
       },
     ],
     results:
-      "ROC-AUC rises from 0.789 at week 2 to 0.876 by week 8 (pooled 0.845, 95% CI 0.751–0.924) on held-out test students, with expected calibration error of 0.038 and 28.4% of predictions escalated for human review. Counterfactual invariance measures exactly 0.000000 — every sensitive attribute of every test student rewritten and the model re-run, verifying rather than asserting that demographics are excluded. 110 tests, a 240 KB checkpoint that trains on a laptop CPU, and the full API and dashboard live in production.",
+      "In week two, the model flagged 44 of the 82 simulated students in the test group. It caught 23 of the 28 who would leave, missed five and raised 21 false alarms. That’s why the dashboard shows the behaviour behind each alert for an advisor to check.",
+    limits: [
+      "The demo uses synthetic data. Its results cannot tell us whether an intervention will help real students.",
+      "Only 82 students were held out for testing. The scores are too close to call a clear winner among the eleven models.",
+    ],
     githubUrl: "https://github.com/Iammilansoni/hatf-lms-early-warning-poc",
     demoUrl: "https://hatf-lms-early-warning-poc.vercel.app/",
     research: {
@@ -209,7 +201,7 @@ export const PROJECTS: Project[] = [
       certificateUrl:
         "https://drive.google.com/file/d/1TbxYA73JiKCRnVgqTIqLMfLdVtKWDX_l/view?usp=sharing",
       relationship:
-        "The paper evaluates HATF on three real LMS datasets totalling 7,935 students across 45 courses, reporting F1 94.2% and AUC 96.1%. This implementation runs on synthetic data and reports its own, independently measured numbers — the two are not comparable, and nothing here reproduces the paper's results. What it adds is the other half of the job: the explanation layer, the uncertainty escalation, the fairness audit, and an interface a non-ML educator can actually use.",
+        "The study used three learning management datasets covering 7,935 students in 45 courses. I built the dashboard separately with synthetic data. All scores on this page come from the demo.",
     },
   },
   {
@@ -260,10 +252,14 @@ export const PROJECTS: Project[] = [
       },
     ],
     results:
-      "The live API selected the correct endpoint first for four out of five requests. I also tested access across 43 endpoints using different users and wrote 94 tests covering individual functions, API behaviour and PostgreSQL integration.",
+      "In an HTTP test with 180 queries, the right endpoint ranked first 80% of the time. Showing the first three options put it within reach 96.7% of the time. A shortlist gives the developer a way to catch a near miss.",
+    limits: [
+      "The offline test covers 20 API templates. A larger catalogue with similar operations needs its own benchmark.",
+      "A request can pass a schema check and still target the wrong order. The developer needs to confirm the action and values.",
+    ],
     githubUrl: "https://github.com/Iammilansoni/NLPForge",
     demoNote:
-      "Full stack runs locally via docker compose up (Ollama + PostgreSQL/pgvector, zero API keys required); architecture, CI gates, and 13 product screenshots are documented in the repository.",
+      "Run locally with Docker Compose and Ollama. Setup instructions are in the repository.",
     heroImage: "/nlpforge-ui.webp",
   },
 ];

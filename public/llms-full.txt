@@ -206,51 +206,25 @@ Diagnosed why strict LLM providers (e.g., Xiaomi MiMo) reject requests with HTTP
 
 ## Blog Articles
 
-### RSC + Streaming LLMs: Designing a Zero-Latency AI Dashboard with Next.js Server Actions
+### Why MiningNiti runs its agents in stages
+A document can be searchable while part of its analysis is missing. Here’s how I separate those outcomes for a reviewer.
+https://milansoni.vercel.app/blog/building-multi-agent-ai
 
-React Server Components + chunked streaming for AI dashboards. Instead of the user staring at a spinner for 3-8 seconds, partial HTML arrives progressively — Agent 1's card appears at 1.2s, Agent 2 at 2.1s.
+### How a broken search passed my tests
+MiningNiti could find the right page even when keyword search returned nothing. Here’s the test that exposed the problem.
+https://milansoni.vercel.app/blog/hybrid-rag-pipeline-zero-cost
 
-**Performance**: TTFB dropped from 3.2s to 120ms. Client JS reduced by 40%. Perceived load under 500ms through progressive rendering.
+### When does an AI workflow need a graph?
+Compare a fixed set of Python tasks with a LangGraph workflow that has to pause for missing information.
+https://milansoni.vercel.app/blog/langgraph-multi-agent-state-machine
 
-**Architecture**: Server Component shell (zero client JS) → Server Action (concurrent LLM calls via Vercel AI SDK's createStreamableValue) → Client Component (Framer Motion animations).
+### Why a fast query can slow down FastAPI
+A practical guide to tracing database waits and checking whether synchronous work is blocking an async worker.
+https://milansoni.vercel.app/blog/opentelemetry-fastapi-async-tracing
 
-**Pitfalls covered**: No hooks in server components, mandatory Suspense boundaries, 1MB Server Action body cap, hydration mismatches, uneven framework maturity.
-
-**Tooling**: React Server Components, Next.js App Router, Vercel AI SDK (streamText, createStreamableValue), Groq, NVIDIA NIM, Google Gemini, Framer Motion.
-
-**Related project**: MiningNiti
-
----
-
-### The State Machine Paradigm: Why I Ditched Linear LLM Chains for LangGraph Multi-Agent Workflows
-
-Covers an earlier LangGraph state-machine stage of MiningNiti's five-agent document pipeline (conditional edges, per-agent error isolation, provider fallback routed by token budget). Note: an earlier version quoted 72% → 98.7% completion and 14s → 3.2s latency; those were non-reproducible and withdrawn. In the current 2026 rebuild, agent-framework overhead was removed altogether in favor of hand-written `asyncio.gather()`.
-
----
-
-### Stop Overpaying for Vector DBs: Building a Production-Ready Hybrid RAG Pipeline for $0/Month
-
-Replaced Pinecone ($400/mo) with pgvector on Supabase free tier.
-
-**Architecture**: User Query → PostgreSQL full-text search (ts_rank_cd over GIN tsvector) + Vector Search (pgvector cosine, HNSW) → Reciprocal Rank Fusion (k=60) → over-fetch 20 → cross-encoder reranking (ms-marco-MiniLM-L-6-v2) → Top-5 chunks → LLM generation.
-
-**Key insight**: Reciprocal Rank Fusion (RRF) works on rank positions, not scores. Formula: RRF_score = Σ (weight_i / (k + rank_i)) where k=60. Score-agnostic — doesn't matter if systems return different score ranges.
-
-**Schema**: PostgreSQL with pgvector extension (HNSW index) + a GIN tsvector index for full-text search. The original build used a pg_trgm trigram index and was migrated: trigram similarity scored short queries (e.g. "methane limits?") too low to contribute.
-
-**Results**: $0/month cost. Retrieval scored in CI against a labelled golden set (12 queries, 130-chunk corpus): Hit Rate@5 1.000, MRR 1.000, Recall@5 0.958, nDCG@5 0.968, against floors of 0.90 / 0.75 / 0.85 / 0.75. NOTE: an earlier version of this article reported 92% top-5 accuracy and ~120ms end-to-end latency; those were one-off measurements that could not be reproduced and have been withdrawn.
-
-**Gotchas**: pg_trgm is not BM25 and neither is Postgres full-text search (real BM25 needs an extension like pg_search); trigram similarity collapses on short queries; embedding dimension affects HNSW build time; Supabase free tier has a 50-connection limit; RRF k=60 may need tuning per domain; cross-encoder reranking can fully mask a dead lexical arm, so test retrieval components directly rather than trusting aggregate scores.
-
----
-
-### How I Built a Production-Grade Multi-Agent AI System That Won a National Hackathon
-
-Architecture write-up for MiningNiti, updated in 2026 to match the current shipped rebuild: Classifier runs first (sorting into 4 load-bearing categories: safety, regulatory, equipment, geological), Safety Analyzer / Entity Extractor / Summarizer fan out via `asyncio.gather()`, Compliance Auditor runs on demand, background ingestion uses an in-process `asyncio.Queue` recovered by PostgreSQL advisory locks (rather than Celery), and retrieval quality is enforced by a blocking CI evaluation gate.
-
-**Links**: See the live [MiningNiti case study](https://milansoni.vercel.app/work/miningniti).
-
----
+### What streams first in an AI dashboard?
+React can reveal a page in pieces. A separate HTTP stream delivers an answer. Here’s how to tell which one is making a reader wait.
+https://milansoni.vercel.app/blog/rsc-streaming-llms-nextjs
 
 ## Research
 
