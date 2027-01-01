@@ -95,7 +95,7 @@ export function AiChat({ articleContext }: { articleContext?: string }) {
         setIsLoading(false);
       }
     },
-    [chat, isLoading, messages],
+    [chat, isLoading, messages, articleContext],
   );
 
   const handleKeyDown = (e: React.KeyboardEvent) => {

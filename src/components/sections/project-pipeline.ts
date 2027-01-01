@@ -8,9 +8,9 @@ import {
   BrainCircuit,
   MessagesSquare,
 } from "lucide-react";
-import { Pipeline, type Stage } from "./pipeline";
+import type { Stage } from "./pipeline";
 
-const paths: Record<string, { label: string; stages: Stage[] }> = {
+export const paths: Record<string, { label: string; stages: Stage[] }> = {
   "nlpforge-tester": {
     label: "API routing",
     stages: [
@@ -78,8 +78,3 @@ const paths: Record<string, { label: string; stages: Stage[] }> = {
     ],
   },
 };
-
-export function ProjectPipeline({ slug }: { slug: string }) {
-  const path = paths[slug];
-  return path ? <Pipeline key={slug} {...path} /> : null;
-}

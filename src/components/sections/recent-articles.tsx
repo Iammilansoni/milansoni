@@ -1,3 +1,4 @@
+import { articles } from "@/lib/articles";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { useState, useEffect } from "react";
@@ -6,20 +7,7 @@ import type { Article } from "@/lib/blog";
 
 /* ─── Static recent articles (guaranteed to render) ─── */
 const STATIC_RECENT: Article[] = [
-  {
-    slug: "building-multi-agent-ai",
-    title:
-      "How I Built a Production-Grade Multi-Agent AI System That Won a National Hackathon — and What It Taught Me About Real-World GenAI",
-    description:
-      "I built MiningNiti — an AI document intelligence platform for India's coal mining industry — using a multi-agent architecture, RAG-powered chat, and async background processing.",
-    publishedAt: "2024-03-12T00:00:00Z",
-    readingTime: "25 min read",
-    categories: ["AI", "GenAI", "Software Engineering"],
-    tags: ["LangChain", "FastAPI", "Next.js", "RAG"],
-    source: "local",
-    coverImage: "/miningniti-dashboard.webp",
-    relatedProjectSlug: "miningniti",
-  },
+  articles.find((a) => a.slug === "building-multi-agent-ai")!,
   {
     slug: "i-built-and-shipped-many-ai-agents-heres-the-uncomfortable-truth-about-agentic-ai",
     title: "I Built & Shipped 10+ AI Agents. Here Is the Uncomfortable Truth About the Hype.",
@@ -162,11 +150,7 @@ export function RecentArticles() {
       {posts.map((p) => (
         <a className="note-link" href={p.mediumUrl || "/blog/" + p.slug} key={p.slug}>
           <span className="micro">{p.source === "medium" ? "Medium" : "Engineering"}</span>
-          <span>
-            {p.slug === "building-multi-agent-ai"
-              ? "Inside MiningNiti’s multi-agent architecture"
-              : p.title}
-          </span>
+          <span>{p.title}</span>
           <ArrowRight />
         </a>
       ))}

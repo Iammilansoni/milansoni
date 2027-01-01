@@ -6,6 +6,7 @@
 @import "./career.css";
 @import "./tool-keys.css";
 @import "./engineering.css";
+@import "./reading.css";
 @plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:is(.dark *));

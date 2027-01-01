@@ -95,17 +95,25 @@ A natural-language to validated REST API request router matching plain-English r
 
 ## Blog Articles
 
-### RSC + Streaming LLMs: Designing a Zero-Latency AI Dashboard with Next.js Server Actions
-React Server Components + chunked streaming for AI dashboards. TTFB dropped from 3.2s to 120ms. Client JS reduced by 40%. Covers Server Actions, Vercel AI SDK, progressive rendering with Framer Motion.
+### Why MiningNiti runs its agents in stages
+A document can be searchable while part of its analysis is missing. Here’s how I separate those outcomes for a reviewer.
+https://milansoni.vercel.app/blog/building-multi-agent-ai
 
-### The State Machine Paradigm: Why I Ditched Linear LLM Chains for LangGraph Multi-Agent Workflows
-Covers the earlier LangGraph state-machine stage for MiningNiti (conditional edges, per-agent error isolation, provider fallback). The shipped 2026 rebuild later replaced LangGraph with hand-written `asyncio.gather()`.
+### How a broken search passed my tests
+MiningNiti could find the right page even when keyword search returned nothing. Here’s the test that exposed the problem.
+https://milansoni.vercel.app/blog/hybrid-rag-pipeline-zero-cost
 
-### Stop Overpaying for Vector DBs: Building a Production-Ready Hybrid RAG Pipeline for $0/Month
-Replaced Pinecone ($400/mo) with pgvector on Supabase free tier. Hybrid retrieval (PostgreSQL full-text + cosine) fused with Reciprocal Rank Fusion, then cross-encoder reranking. Documents why the keyword arm was rewritten from pg_trgm trigram similarity to full-text search, and why neither should be called BM25.
+### When does an AI workflow need a graph?
+Compare a fixed set of Python tasks with a LangGraph workflow that has to pause for missing information.
+https://milansoni.vercel.app/blog/langgraph-multi-agent-state-machine
 
-### How I Built a Production-Grade Multi-Agent AI System That Won a National Hackathon
-Deep dive into MiningNiti's architecture, updated in 2026 to reflect the 5-agent `asyncio.gather()` pipeline, `asyncio.Queue` with Postgres advisory locks, and CI-gated retrieval evals.
+### Why a fast query can slow down FastAPI
+A practical guide to tracing database waits and checking whether synchronous work is blocking an async worker.
+https://milansoni.vercel.app/blog/opentelemetry-fastapi-async-tracing
+
+### What streams first in an AI dashboard?
+React can reveal a page in pieces. A separate HTTP stream delivers an answer. Here’s how to tell which one is making a reader wait.
+https://milansoni.vercel.app/blog/rsc-streaming-llms-nextjs
 
 ## Research
 
