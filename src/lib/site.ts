@@ -128,8 +128,8 @@ export const PROJECTS: Project[] = [
     githubUrl: "https://github.com/Iammilansoni/MiningNiti",
     demoUrl: "https://miningniti.vercel.app/",
     demoNote:
-      "The live API can take up to a minute to wake up. You can watch the walkthrough without signing in.",
-    heroImage: "/miningniti-dashboard.webp",
+      "Watch the 66-second demo without signing in. The live API can take up to a minute to wake up.",
+    heroImage: "/miningniti-preview.webp",
   },
   {
     slug: "hatf-lms-early-warning",

@@ -175,12 +175,13 @@ function CaseStudy() {
                   src="/miningniti-demo.mp4"
                 />
                 <figcaption className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm">
-                  <span>51 seconds · Silent with captions</span>
+                  <span>1 min 6 sec · Silent with captions</span>
                   <a className="underline underline-offset-4" href="/miningniti-demo.mp4" download>
                     Download MP4
                   </a>
                   <span className="w-full text-muted-foreground">
-                    Recorded with sample inspection data and scripted API responses.
+                    Choose a Prompt Library template, check a late log entry against the report and export the audit.
+                    The walkthrough uses sample data and scripted API responses.
                   </span>
                 </figcaption>
               </>
